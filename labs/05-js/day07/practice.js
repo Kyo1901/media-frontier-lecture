@@ -10,33 +10,33 @@
 // ============================================================
 
 // 여러 곳에서 쓸 「기다리기」입니다 (그대로 두세요)
-function 잠깐(ms) {
+function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 // ── 🔴 뼈대 (그대로 두고, 각 함수 «안»을 채우세요) ─────────
 // [1] 은 맨 아래에서 시작합니다. 각 문항이 끝나면 다음 문항을 부릅니다.
 //
-//   async function 이어서() { /* [2] */  await 셋(); }
-//   async function 셋()     { /* [3] */  await 넷(); }
-//   async function 넷()     { /* [4] */  await 다섯(); }
-//   async function 다섯()   { /* [5] */  await 여섯(); }
-//   async function 여섯()   { /* [6] */  await 일곱(); }
-//   async function 일곱()   { /* ★[7] */ }
+//   async function step2() { /* [2] */  await step3(); }
+//   async function step3()     { /* [3] */  await step4(); }
+//   async function step4()     { /* [4] */  await step5(); }
+//   async function step5()   { /* [5] */  await step6(); }
+//   async function step6()   { /* [6] */  await step7(); }
+//   async function step7()   { /* ★[7] */ }
 //
-// 🔴 함수를 «먼저 다 만들어 두고», [1] 의 setTimeout 안에서 이어서() 를
+// 🔴 함수를 «먼저 다 만들어 두고», [1] 의 setTimeout 안에서 step2() 를
 //    부르면 됩니다. 함수 선언은 위아래 순서를 안 탑니다.
 
 
 // ── [1] 적힌 순서와 «도는» 순서가 다릅니다 ─────────────────
 //  빈 배열 순서 를 만들고 아래를 «이 순서대로» 쓰세요.
 //
-//    순서.push("A");
-//    setTimeout(() => 순서.push("C"), 0);            ← 0 입니다
-//    Promise.resolve().then(() => 순서.push("B"));
-//    순서.push("D");
+//    order.push("A");
+//    setTimeout(() => order.push("C"), 0);            ← 0 입니다
+//    Promise.resolve().then(() => order.push("B"));
+//    order.push("D");
 //
-//  그다음 setTimeout 으로 20ms 뒤에 순서.join("") 을 찍으세요.
+//  그다음 setTimeout 으로 20ms 뒤에 order.join("") 을 찍으세요.
 //
 //  🔴 찍기 «전»에 네 글자를 종이에 적으세요. 대부분 틀립니다.
 //  출력 형식:  [1] ????
@@ -45,7 +45,7 @@ function 잠깐(ms) {
 
 
 // ── [2] async 함수는 «언제나» Promise 를 줍니다 ────────────
-//  async function 하나() { return 1; } 을 만드세요.
+//  async function one() { return 1; } 을 만드세요.
 //
 //    · 그냥 부른 것이 Promise 인지 (instanceof Promise)
 //    · typeof 그것.then
@@ -60,8 +60,8 @@ function 잠깐(ms) {
 
 
 // ── [3] 🔴 await 를 빠뜨리면 ───────────────────────────────
-//    · String(하나())      ← await 없이 문자열로 만들면?
-//    · await 하나()
+//    · String(one())      ← await 없이 문자열로 만들면?
+//    · await one()
 //
 //  두 값을 한 줄에 찍으세요.
 //
@@ -72,18 +72,18 @@ function 잠깐(ms) {
 
 
 // ── [4] 🔴 try/catch 는 await 가 있어야 잡습니다 ───────────
-//  async function 실패() { throw new Error("펑"); } 을 만드세요.
+//  async function fail() { throw new Error("펑"); } 을 만드세요.
 //
-//  ① try 안에서 await «없이» 실패() 를 부르세요.
+//  ① try 안에서 await «없이» fail() 를 부르세요.
 //     🔴 try 의 «끝»에 "try끝" 을, catch 안에는 "catch" 를 더하세요 —
 //        어느 쪽이 찍히는지가 이 문항의 답입니다.
 //
 //     🔴 여기서 한 줄이 «반드시» 필요합니다:
-//          const 약속 = 실패();
-//          약속.catch(() => {});      ← 이게 없으면 프로그램이 «죽습니다»
+//          const promise = fail();
+//          promise.catch(() => {});      ← 이게 없으면 프로그램이 «죽습니다»
 //        아무도 안 받은 실패는 「처리 안 된 거절」이 되어 node 를 멈춥니다.
 //
-//  ② try 안에서 await «있게» 실패() 를 부르고,
+//  ② try 안에서 await «있게» fail() 를 부르고,
 //     catch 에서 " / catch:" + e.message 를 더하세요
 //
 //  이어 붙인 문자열을 찍으세요.
@@ -93,10 +93,10 @@ function 잠깐(ms) {
 
 
 // ── [5] 🔴 forEach 는 안 기다립니다 — 4일차 그 forEach ─────
-//  async function 담기(통, n) { await 잠깐(10); 통.push(n); } 을 만드세요.
+//  async function addItem(bucket, n) { await sleep(10); bucket.push(n); } 을 만드세요.
 //
-//    · 빈 배열 a 에 [1,2,3].forEach(async n => await 담기(a, n)) 한 «직후» 길이
-//    · 빈 배열 b 에 for...of 로 await 담기(b, n) 한 «뒤» 길이
+//    · 빈 배열 a 에 [1,2,3].forEach(async n => await addItem(a, n)) 한 «직후» 길이
+//    · 빈 배열 b 에 for...of 로 await addItem(b, n) 한 «뒤» 길이
 //    · 40ms 더 기다린 «뒤» a 의 길이
 //
 //  세 값을 한 줄에 찍으세요.
@@ -109,13 +109,13 @@ function 잠깐(ms) {
 
 
 // ── [6] 하나씩 vs 한꺼번에 ─────────────────────────────────
-//  늦게(ms, 이름, 통) 를 만드세요 — ms 만큼 기다린 뒤 통에 이름을 넣고
+//  delayed(ms, name, bucket) 를 만드세요 — ms 만큼 기다린 뒤 bucket 에 name 을 넣고
 //  그 이름을 «반환»합니다.
 //
-//    const 결과 = await Promise.all([
-//      늦게(30, "가", 끝난순서),
-//      늦게(10, "나", 끝난순서),
-//      늦게(20, "다", 끝난순서),
+//    const result = await Promise.all([
+//      delayed(30, "가", finishOrder),
+//      delayed(10, "나", finishOrder),
+//      delayed(20, "다", finishOrder),
 //    ]);
 //
 //  «끝난 순서»와 «결과»를 각각 join("") 해서 한 줄에 찍으세요.
@@ -129,7 +129,7 @@ function 잠깐(ms) {
 // ── ★[7] 서버에서 받아오는 흉내 ────────────────────────────
 //  🔴 진짜 fetch 는 «내일»입니다. 오늘은 setTimeout 으로 흉내 냅니다.
 //
-//  기사받기() 를 만드세요 — 30ms 기다린 뒤 아래 세 건을 «반환»합니다.
+//  getArticles() 를 만드세요 — 30ms 기다린 뒤 아래 세 건을 «반환»합니다.
 //
 //    { title: "여야 예산안 놓고 공방", views: 3562 }
 //    { title: "미술관 전시 개막",     views: 12217 }

@@ -36,8 +36,8 @@
 //
 //    · Array.isArray(cards)                    ← 배열입니까?
 //    · typeof cards.map === "function" 이면 "된다", 아니면 "없다"
-//    · const 진짜배열 = [...cards];  →  Array.isArray(진짜배열)
-//    · 진짜배열.map(...) 로 제목을 뽑은 «개수»
+//    · const realArray = [...cards];  →  Array.isArray(realArray)
+//    · realArray.map(...) 로 제목을 뽑은 «개수»
 //
 //  네 값을 한 줄에 찍으세요.
 //
@@ -123,7 +123,7 @@
 // ── [8] 🔴 textContent 와 innerHTML — 제목에 태그가 들어 있으면 ──
 //  기자가 제목을 이렇게 써 보냈습니다.
 //
-//    const 제목 = "<b>속보</b> 예산안 통과";
+//    const titleText = "<b>속보</b> 예산안 통과";
 //
 //    · a 를 둘 만드세요 (createElement("a")) — a1 · a2
 //    · a1 에는 textContent 로, a2 에는 innerHTML 로 제목을 넣으세요
@@ -138,15 +138,15 @@
 // ← 여기
 
 
-// ── ★[9] 함수 둘로 다시 씁니다 — 카드() 와 그리기() ─────────
+// ── ★[9] 함수 둘로 다시 씁니다 — createCard() 와 render() ─────────
 //  [7] 의 for 안에서 하던 일을 «함수 둘»로 가릅니다.
 //
-//    function 카드({ section, title, views }) {
+//    function createCard({ section, title, views }) {
 //      // [7] 의 for 안 그대로 — li 를 만들어 «돌려주세요» (return)
-//      // 🔴 붙이지 마세요. 붙이는 것은 그리기() 가 합니다
+//      // 🔴 붙이지 마세요. 붙이는 것은 render() 가 합니다
 //    }
 //
-//    function 그리기(rows) {
+//    function render(rows) {
 //      // ① list 를 비우고
 //      // ② rows.map(카드) 로 li 배열을 만들어
 //      // ③ list.append(...) 로 한꺼번에 붙이세요 (3일차 전개)
@@ -154,9 +154,9 @@
 //
 //  그다음 이렇게 부르고, 부를 «때마다» 화면의 카드 수를 세세요.
 //
-//    그리기(rows);                                  ← 첫째
-//    그리기(rows);                                  ← 🔴 한 번 더
-//    그리기(rows.filter((r) => r.views !== null));  ← 조회수 있는 것만
+//    render(rows);                                  ← 첫째
+//    render(rows);                                  ← 🔴 한 번 더
+//    render(rows.filter((r) => r.views !== null));  ← 조회수 있는 것만
 //
 //  세 번의 카드 수와, 마지막 화면의 배지 글자들을 " / " 로 이어 한 줄에.
 //    (카드 수는 document.querySelectorAll("#list .card").length)

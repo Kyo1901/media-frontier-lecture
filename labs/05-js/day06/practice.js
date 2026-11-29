@@ -76,20 +76,20 @@ const reset = document.querySelector("#reset");
 
 
 // ── [5] 검색 — 걸러서 숨깁니다 ─────────────────────────────
-//  검색(말) 함수를 만드세요.
+//  search(word) 함수를 만드세요.
 //
 //    · 말을 trim() 합니다
 //    · 🔴 «지금» 있는 카드를 다시 찾습니다 (document.querySelectorAll)
 //    · 카드마다 «제목 + 섹션» 에 그 말이 들어 있는지 봅니다
 //      제목은 a 의 글자, 섹션은 card.dataset.section (HTML 의 data-section)
 //      🔴 제목«만» 보면 화면에 배지로 붙어 있는 "정치" 를 쳐도 0건이 됩니다
-//      (문자열.includes(찾을것))
+//      (문자열.includes(keyword))
 //    · 빈 말이면 «전부» 보입니다
 //    · card.classList.toggle("hidden", 숨길까?) 로 숨기거나 보입니다
 //    · #count 에 `N건` 을 씁니다
 //    · 보인 개수를 return 합니다
 //
-//  검색("국회") · 검색("없는말") · 검색("   ") 셋을 부르고,
+//  search("국회") · search("없는말") · search("   ") 셋을 부르고,
 //  세 결과와 count 의 글자를 한 줄에 찍으세요.
 //
 //  🔴 toggle 의 두 번째 인자가 참이면 «넣고» 거짓이면 «뺍니다».
@@ -101,7 +101,7 @@ const reset = document.querySelector("#reset");
 // ── [6] 🔴 나중에 만든 것에는 안 걸립니다 ──────────────────
 //  · 카드 «하나하나»에 클릭 리스너를 달아 세는 변수를 만드세요
 //  · 어제 배운 createElement 로 카드를 «새로 하나» 만들어 붙이세요
-//      새카드.innerHTML = '<a href="#">새로 붙인 기사</a>';
+//      newCard.innerHTML = '<a href="#">새로 붙인 기사</a>';
 //  · 새 카드를 눌러 보세요 — 세는 변수가 오릅니까?
 //  · 이번엔 #list 에 «한 번만» 리스너를 달고 다시 눌러 보세요
 //      (안에서 e.target.closest(".card") 로 카드인지 확인)
@@ -117,9 +117,9 @@ const reset = document.querySelector("#reset");
 // ── ★[7] 검색창을 «실제로» 동작시킵니다 ────────────────────
 //  세 가지를 답니다.
 //
-//    · form 의 submit  → preventDefault 하고 검색(q.value)
-//    · q 의 input      → 칠 때마다 검색(q.value)
-//    · reset 의 click  → q 를 비우고 검색("")
+//    · form 의 submit  → preventDefault 하고 search(q.value)
+//    · q 의 input      → 칠 때마다 search(q.value)
+//    · reset 의 click  → q 를 비우고 search("")
 //
 //  그다음 코드로 확인하세요.
 //

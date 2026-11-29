@@ -26,9 +26,9 @@ const msg  = document.getElementById("msg");
 const list = document.getElementById("list");
 const stat = document.getElementById("stat");
 
-// 카드 한 장 (5일차 ★[9] 에서 만든 그 카드() 입니다 — 그대로 두고 쓰세요)
+// 카드 한 장 (5일차 ★[9] 에서 만든 그 createCard() 입니다 — 그대로 두고 쓰세요)
 //   구조 분해 대신 a.section 처럼 꺼내 쓰고, 섹션 표시(data-section) 한 줄을 더했습니다
-function 카드(a) {
+function createCard(a) {
   const li = document.createElement("li");
   li.className = "card";
   li.dataset.section = a.section;
@@ -58,7 +58,7 @@ function 카드(a) {
   //
   //  🔴 await 가 «두 번» 필요합니다. 한 번만 쓰면 Promise 가 찍힙니다.
   //       const res  = await fetch("popular.json");
-  //       const 기사 = await res.json();          ← 이것도 비동기입니다
+  //       const article = await res.json();          ← 이것도 비동기입니다
   //
   //  출력 형식:  [1] ? ?
 
@@ -86,7 +86,7 @@ function 카드(a) {
   //  res.json() 이 대신 해 주던 일을 손으로 해 봅니다.
   //  popular.json 을 받아 .text() 로 «원문»을 얻고 —
   //
-  //    · typeof 원문
+  //    · typeof rawText
   //    · typeof JSON.parse(원문)
   //    · JSON.parse(원문).length
   //    · JSON.stringify({ a: 1 })
@@ -143,11 +143,11 @@ function 카드(a) {
   //  🔴 오늘은 «함수로 묶어» 두 번 돌립니다 — 되는 주소로 한 번,
   //     없는 주소로 한 번. 실패까지 확인하는 것이 오늘의 값입니다.
   //
-  //    async function 종합(주소) {
+  //    async function summarize(url) {
   //      ① msg 의 error 를 떼고 "불러오는 중…" 으로 되돌립니다
   //      ② try 안에서 Promise.all 로 주소 와 sections.json 을 같이 받습니다
   //      ③ 🔴 인기 쪽 응답의 .ok 가 아니면
-  //           throw new Error("HTTP " + 응답.status)   ← 내가 던집니다
+  //           throw new Error("HTTP " + response.status)   ← 내가 던집니다
   //      ④ 섹션마다 «기사 한 건당 평균 조회수»(views / count)를 내어
   //         가장 높은 섹션과 그 값을 구합니다.
   //         🔴 소수 «한 자리»로 반올림하십시오 — 식은 어제 ★[7] 에 있습니다
@@ -158,10 +158,10 @@ function 카드(a) {
   //    }
   //
   //  그다음 —
-  //    · 종합("popular.json") 의 반환값
+  //    · summarize("popular.json") 의 반환값
   //    · 그때 그려진 카드 수
   //    · 가장 높은 섹션 이름 · 그 평균
-  //    · 종합("없는파일.json") 의 반환값
+  //    · summarize("없는파일.json") 의 반환값
   //    · msg.className
   //
   //  여섯 값을 한 줄에 찍으세요.

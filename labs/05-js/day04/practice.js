@@ -34,10 +34,10 @@ const rows = [
 // ── [2] 🔴 return 을 빠뜨리면 — 2일차 그 이야기 ────────────
 //  일부러 틀려 보세요.
 //
-//    const 빠뜨림 = rows.map((r) => { r.title; });     ← 중괄호 쓰고 return 없음
-//    const forEach결과 = rows.forEach((r) => r.title);
+//    const missingReturn = rows.map((r) => { r.title; });     ← 중괄호 쓰고 return 없음
+//    const forEachResult = rows.forEach((r) => r.title);
 //
-//  빠뜨림의 «개수» · 빠뜨림[0] · forEach결과 를 한 줄에 찍으세요.
+//  missingReturn 의 «개수» · missingReturn[0] · forEachResult 를 한 줄에 찍으세요.
 //
 //  🔴 개수는 몇 개일까요? 내용은요? 찍기 전에 적어 보세요.
 //  출력 형식:  [2] ? ? ?
@@ -87,10 +87,10 @@ const rows = [
 
 
 // ── [6] 🔴 sort 는 원본을 바꿉니다 ─────────────────────────
-//    const 원본 = [3, 1, 2];
-//    const 결과 = 원본.sort();
+//    const original = [3, 1, 2];
+//    const result = original.sort();
 //
-//  원본을 join(",") 한 것과, (원본 === 결과) 를 한 줄에 찍으세요.
+//  original 을 join(",") 한 것과, (original === result) 를 한 줄에 찍으세요.
 //
 //  🔴 map·filter 와 무엇이 다릅니까? 어제 배운 것과 이어집니다.
 //  출력 형식:  [6] ? ?
@@ -101,10 +101,10 @@ const rows = [
 // ── ★[7] 어제 과제 3번을 «한 줄»로 ─────────────────────────
 //  어제 for...of 로 다섯 줄 걸렸던 것입니다.
 //
-//    · null 을 걷어낸 배열 있는것 을 만들고, 조회수 «합계» 를 reduce 로
+//    · null 을 걷어낸 배열 withViews 를 만들고, 조회수 «합계» 를 reduce 로
 //    · 🔴 평균을 «두 가지»로 내 보세요
 //         합계 / rows.length      ← 10 으로 나눈다
-//         합계 / 있는것.length     ← 9 로 나눈다
+//         total / withViews.length     ← 9 로 나눈다
 //         (소수 한 자리로: Math.round(x * 10) / 10)
 //    · 조회수가 «가장 높은» 기사의 제목
 //
