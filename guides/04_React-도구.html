@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>React 도구 가이드 — 확장 · 패키지 — 미디어 프론티어</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--paper:#121B23;--panel:#1A2630;--line:#2B3B47;--text:#DDE7ED;--muted:#9DB0BE;--accent:#5CC6DE;--warn:#F2C879;
+--sans:"Pretendard Variable",Pretendard,-apple-system,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+--mono:"D2Coding","Cascadia Code",Consolas,"JetBrains Mono",Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font-family:var(--sans);line-height:1.7;font-size:17px}
+main{max-width:920px;margin:0 auto;padding:40px 16px 80px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:34px;margin:6px 0 4px;font-weight:700}h2{font-size:22px;margin:40px 0 14px;font-weight:700;border-bottom:2px solid var(--accent);padding-bottom:6px}
+h3{font-size:19px;margin:28px 0 10px}
+.kicker{color:var(--muted);margin:0;font-size:15px}.sub{color:var(--muted);margin:0}
+.cards{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;height:100%}
+.card:hover{border-color:var(--accent);text-decoration:none}
+.card .t{display:block;color:var(--text);font-weight:600}.card .s{display:block;color:var(--muted);font-size:14px}
+.days{list-style:none;padding:0;margin:0}
+.days li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+.days .when{display:block;color:var(--muted);font-size:14px}
+.days .deck{font-weight:600;font-size:18px}.days .s{display:block;color:var(--muted);font-size:15px}
+.days .labs{display:block;margin-top:6px;font-size:14px;word-break:break-all}
+.note{color:var(--muted);font-size:15px}.next strong{color:var(--warn)}
+footer{margin-top:48px;color:var(--muted);font-size:14px}
+kbd{font-family:var(--mono);border:1px solid var(--line);border-radius:4px;padding:0 5px}
+code{font-family:var(--mono);background:#0C1318;border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:.92em}
+pre{background:#0C1318;border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto}pre code{border:0;padding:0;background:none}
+blockquote{margin:16px 0;padding:8px 16px;border-left:4px solid var(--accent);background:var(--panel);border-radius:0 8px 8px 0}
+table{border-collapse:collapse;width:100%;margin:12px 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}th{background:var(--panel)}
+img{max-width:100%;height:auto;border-radius:6px}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.back{margin:0 0 8px}
+</style>
+</head>
+<body><main>
+<p class="back"><a href="../index.html">← 처음으로</a></p>
+<article class="guide"><h1 id="react-도구-가이드--확장--패키지">React 도구 가이드 — 확장 · 패키지</h1>
+<p><strong>React 1일차에 <code>news-app</code> 을 만든 뒤에 하세요.</strong> Node 설치(<a href="03_Node-%EC%84%A4%EC%B9%98.html"><code>03_Node-설치.md</code></a>)가 먼저입니다.</p>
+<p>소요 시간: 확장 넷 5분 · 패키지 5분</p>
+<blockquote>
+<p>🔴 <strong>확장과 패키지는 다릅니다.</strong>
+<strong>확장</strong>은 내 VS Code · 내 브라우저에 <strong>한 번</strong> 깔면 끝입니다.
+<strong>패키지</strong>는 <strong>프로젝트마다</strong> <code>npm install</code> 로 넣습니다 — <code>package.json</code> 에 적혀서, 같은 프로젝트를 받는 사람도 같은 도구를 씁니다.</p>
+</blockquote>
+<hr>
+<h2 id="한눈에-보기">한눈에 보기</h2>
+<table>
+<thead>
+<tr>
+<th>종류</th>
+<th>이름</th>
+<th>어디서 설치</th>
+<th>무엇을 해 주나</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>VS Code 확장</td>
+<td><strong>ES7+ React/Redux/React-Native snippets</strong></td>
+<td>VS Code 확장(<code>Ctrl+Shift+X</code>)</td>
+<td><code>rafce</code> 같은 <strong>약어</strong>로 컴포넌트 뼈대를 한 번에 입력</td>
+</tr>
+<tr>
+<td>VS Code 확장</td>
+<td><strong>Oxc</strong></td>
+<td>VS Code 확장</td>
+<td>코드의 실수를 <strong>밑줄</strong>로 바로 표시 (아래 oxlint 패키지가 있어야 동작)</td>
+</tr>
+<tr>
+<td>VS Code 확장</td>
+<td><strong>Tailwind CSS IntelliSense</strong></td>
+<td>VS Code 확장</td>
+<td>Tailwind 클래스 이름 <strong>자동 완성</strong> · 마우스를 올리면 실제 CSS 표시 (아래 Tailwind 패키지가 있어야 동작)</td>
+</tr>
+<tr>
+<td>브라우저 확장</td>
+<td><strong>React Developer Tools</strong></td>
+<td>Chrome 웹 스토어</td>
+<td>개발자 도구(F12)에 <strong>⚛️ Components · ⚛️ Profiler</strong> 탭 — 화면이 어떤 컴포넌트로 되어 있고 props · state 가 무엇인지 봄</td>
+</tr>
+<tr>
+<td>패키지</td>
+<td><strong>oxlint</strong></td>
+<td>🔴 <strong>이미 들어 있음</strong>(Vite 기본)</td>
+<td>실수를 찾는 <strong>검사기 본체</strong> — <code>npm run lint</code> 로 프로젝트 전체를 검사</td>
+</tr>
+<tr>
+<td>패키지</td>
+<td><strong>tailwindcss</strong></td>
+<td>터미널 <code>npm install</code></td>
+<td><code>className=&quot;text-3xl font-bold&quot;</code> 처럼 <strong>클래스 이름만으로</strong> 스타일을 입히는 CSS 도구</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>🔴 <strong>확장 둘(Oxc · Tailwind IntelliSense)은 «짝 패키지»가 프로젝트에 있어야 일합니다.</strong>
+확장만 깔고 패키지가 없으면 <strong>아무 일도 안 일어납니다</strong> — 오류도 안 납니다.</p>
+</blockquote>
+<blockquote>
+<p><strong>검사기는 왜 ESLint 가 아니라 Oxlint 인가</strong> — Vite 가 프로젝트를 만들 때 <strong>기본으로 넣어 주는 것</strong>이 Oxlint 입니다.
+규칙 이름과 설명이 ESLint 와 <strong>똑같아서</strong>(<code>eslint(no-unused-vars)</code> · <code>react-hooks(rules-of-hooks)</code>) 회사에서 ESLint 를 만나도 그대로 읽힙니다.
+ESLint 로 바꾸는 법은 맨 아래 <a href="#%EC%B0%B8%EA%B3%A0--eslint-%EB%A1%9C-%EB%B0%94%EA%BE%B8%EB%A0%A4%EB%A9%B4">참고</a>에 있습니다.</p>
+</blockquote>
+<hr>
+<h2 id="1-vs-code-확장">1. VS Code 확장</h2>
+<p><strong>설치 방법은 셋 다 같습니다.</strong></p>
+<ol>
+<li>VS Code 왼쪽 세로 막대의 <strong>네모 네 개 아이콘</strong>(확장) — 또는 <code>Ctrl + Shift + X</code></li>
+<li>검색창에 아래 <strong>검색어</strong>를 입력</li>
+<li><strong>만든 곳(게시자)이 맞는지</strong> 확인하고 <code>Install</code></li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>확장</th>
+<th>검색어</th>
+<th>🔴 게시자 확인</th>
+<th>확장 ID</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ES7+ React/Redux/React-Native snippets</td>
+<td><code>ES7 React</code></td>
+<td><strong>dsznajder</strong></td>
+<td><code>dsznajder.es7-react-js-snippets</code></td>
+</tr>
+<tr>
+<td>Oxc</td>
+<td><code>Oxc</code></td>
+<td><strong>oxc</strong></td>
+<td><code>oxc.oxc-vscode</code></td>
+</tr>
+<tr>
+<td>Tailwind CSS IntelliSense</td>
+<td><code>Tailwind</code></td>
+<td><strong>Tailwind Labs</strong></td>
+<td><code>bradlc.vscode-tailwindcss</code></td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>비슷한 이름의 확장이 여러 개 나옵니다. <strong>게시자</strong>와 <strong>확장 ID</strong> 가 위와 같은 것을 고르세요.
+(<code>Oxc (nkt)</code> 같은 비공식판과 함께 깔면 서로 부딪힙니다)</p>
+</blockquote>
+<h3 id="es7-reactreduxreact-native-snippets--약어로-뼈대-입력">ES7+ React/Redux/React-Native snippets — 약어로 뼈대 입력</h3>
+<p><code>.jsx</code> 파일에서 약어를 치고 <code>Tab</code>(또는 <code>Enter</code>)을 누르면 뼈대가 들어갑니다.</p>
+<table>
+<thead>
+<tr>
+<th>약어</th>
+<th>들어가는 것</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>rafce</code></td>
+<td><strong>화살표 함수</strong> 컴포넌트 + 맨 아래 <code>export default</code></td>
+</tr>
+<tr>
+<td><code>rfce</code></td>
+<td><strong><code>function</code></strong> 컴포넌트 + 맨 아래 <code>export default</code></td>
+</tr>
+</tbody></table>
+<p><code>NewsCard.jsx</code> 에서 <code>rafce</code> 를 치면 파일 이름을 따서 이렇게 들어갑니다:</p>
+<pre><code class="language-jsx">import React from &#39;react&#39;
+
+const NewsCard = () =&gt; {
+  return &lt;div&gt;NewsCard&lt;/div&gt;
+}
+
+export default NewsCard
+</code></pre>
+<p>🔴 <strong>첫 줄 <code>import React from &#39;react&#39;</code> 는 지금 React(19)에서는 필요 없습니다.</strong> 있어도 돌아가지만 쓸데없는 줄입니다.</p>
+<ul>
+<li>🔴 <strong>확장 설정에서 끄기(권장)</strong> — <code>Ctrl + ,</code>(설정) → 검색창에 <strong><code>importReactOnTop</code></strong> → 체크 해제. 그 뒤로는 안 들어갑니다</li>
+<li>또는 들어올 때마다 그 줄을 지웁니다</li>
+</ul>
+<blockquote>
+<p>🔴 약어는 <strong>입력을 빠르게</strong> 해 줄 뿐입니다. 2일차까지는 컴포넌트를 <strong>손으로 쳐 보고</strong>, 모양이 익숙해진 뒤에 쓰세요.</p>
+</blockquote>
+<h3 id="oxc--실수를-밑줄로">Oxc — 실수를 밑줄로</h3>
+<p>코드를 <strong>실행하기 전에</strong> 실수를 짚어 줍니다. 수업에서 실제로 잘 나는 실수들입니다(실제로 돌려 봤습니다):</p>
+<table>
+<thead>
+<tr>
+<th>이렇게 쓰면</th>
+<th>이렇게 알려 줍니다</th>
+<th>배우는 날</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>만들어 놓고 안 쓴 변수</td>
+<td><code>eslint(no-unused-vars)</code> — Variable &#39;unused&#39; is declared but never used</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>map</code> 으로 그린 <code>&lt;li&gt;</code> 에 <code>key</code> 가 없음</td>
+<td><code>react(jsx-key)</code> — Missing &quot;key&quot; prop</td>
+<td>5일차</td>
+</tr>
+<tr>
+<td><code>if</code> 안에서 <code>useState</code> 를 부름</td>
+<td>🔴 <code>react-hooks(rules-of-hooks)</code> — called conditionally (<strong>빨간 오류</strong>)</td>
+<td>4일차</td>
+</tr>
+<tr>
+<td><code>useEffect</code> 의존성 배열에 쓰는 값을 빠뜨림</td>
+<td><code>react-hooks(exhaustive-deps)</code> — missing dependency</td>
+<td>7일차</td>
+</tr>
+</tbody></table>
+<ul>
+<li>🔴 <strong><code>oxlint</code> 패키지가 프로젝트에 있어야</strong> 밑줄이 나옵니다 — Vite 로 만든 <code>news-app</code> 에는 <strong>이미 있습니다</strong></li>
+<li>밑줄에 마우스를 올리면 설명이 나옵니다. 전체 목록은 아래쪽 <strong>문제(Problems)</strong> 탭 — <code>Ctrl + Shift + M</code></li>
+<li>노란 밑줄 = 경고(고치는 게 좋음) · 빨간 밑줄 = 오류(화면이 깨질 수 있음)</li>
+</ul>
+<h3 id="tailwind-css-intellisense--클래스-이름-자동-완성">Tailwind CSS IntelliSense — 클래스 이름 자동 완성</h3>
+<p><code>className=&quot;</code> 안에서 <code>text-</code> 까지만 쳐도 <code>text-3xl</code> · <code>text-blue-600</code> 같은 후보가 뜨고,
+클래스에 마우스를 올리면 <strong>실제로 들어가는 CSS</strong>(<code>font-size: …</code>)를 보여 줍니다.</p>
+<ul>
+<li>🔴 <strong>아래 「3. 패키지 — tailwindcss」가 설치되고, CSS 파일에 <code>@import &quot;tailwindcss&quot;;</code> 가 있어야</strong> 동작합니다</li>
+<li>그래도 안 뜨면 VS Code 를 껐다 켜세요 (확장이 프로젝트를 다시 읽습니다)</li>
+</ul>
+<hr>
+<h2 id="2-브라우저-확장--react-developer-tools">2. 브라우저 확장 — React Developer Tools</h2>
+<p><strong>Chrome 웹 스토어</strong>에서 <strong><code>React Developer Tools</code></strong> 를 검색 — 🔴 <strong>제공: Meta</strong> 인 것을 <code>Chrome에 추가</code>.</p>
+<p><a href="https://chromewebstore.google.com/detail/fmkadmapgofadopljbjfkapdkoienihi">https://chromewebstore.google.com/detail/fmkadmapgofadopljbjfkapdkoienihi</a></p>
+<blockquote>
+<p>Edge 를 쓰면 Edge 추가 기능 스토어에서 같은 이름으로 찾으면 됩니다.</p>
+</blockquote>
+<p><strong>쓰는 법</strong></p>
+<ol>
+<li><code>npm run dev</code> 로 띄운 <code>localhost:5173</code> 을 연다</li>
+<li><code>F12</code>(개발자 도구) → 탭 줄 끝(<code>»</code>)에서 <strong>⚛️ Components</strong> 또는 <strong>⚛️ Profiler</strong></li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>탭</th>
+<th>무엇을 보나</th>
+<th>언제 쓰나</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>⚛️ Components</strong></td>
+<td>화면을 이루는 <strong>컴포넌트 나무</strong>(App → Header · NewsCard …) · 고른 컴포넌트의 <strong>props · state</strong></td>
+<td>🔴 「값이 왜 이렇게 들어갔지?」 — 3일차(props) · 4일차(state)부터</td>
+</tr>
+<tr>
+<td><strong>⚛️ Profiler</strong></td>
+<td>무엇이 <strong>몇 번 · 얼마나 오래</strong> 다시 그려졌나 기록</td>
+<td>16일차(성능 · 리렌더)</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>확장 아이콘(⚛️)이 <strong>색이 들어오면</strong> 그 페이지가 React 로 만든 것입니다. 회색이면 React 페이지가 아닙니다.</p>
+</blockquote>
+<hr>
+<h2 id="3-패키지--프로젝트마다">3. 패키지 — 프로젝트마다</h2>
+<p>🔴 <strong>터미널은 <code>news-app</code> 폴더 안에서</strong> 칩니다 (<code>cd news-app</code>). 개발 서버가 떠 있으면 <strong>터미널을 하나 더</strong> 여세요(<code>+</code> 단추).</p>
+<h3 id="oxlint--검사기-본체-이미-들어-있음">oxlint — 검사기 본체 (이미 들어 있음)</h3>
+<p>Vite 로 만들 때 「Which linter?」에서 <code>Enter</code>(기본 <strong>Oxlint</strong>)를 눌렀다면 <strong>따로 설치할 것이 없습니다.</strong>
+<code>package.json</code> 의 <code>devDependencies</code> 에 <code>oxlint</code> 가, 폴더에 설정 파일 <strong><code>.oxlintrc.json</code></strong> 이 있으면 맞습니다.</p>
+<p><strong>프로젝트 전체 검사:</strong></p>
+<pre><code class="language-powershell">npm run lint
+</code></pre>
+<p>아무것도 안 나오면 문제없는 것입니다. 실수가 있으면 한 줄에 하나씩 찍힙니다:</p>
+<pre><code>src/App.jsx:3:9: warning eslint(no-unused-vars): Variable &#39;unused&#39; is declared but never used.
+</code></pre>
+<p><code>파일:줄:칸</code> → <code>warning</code>(경고) 또는 <code>error</code>(오류) → 규칙 이름 → 설명 순서입니다.</p>
+<blockquote>
+<p>🔴 <code>.oxlintrc.json</code> 은 <strong>지우지 마세요.</strong> 4일차의 Hooks 규칙(<code>react/rules-of-hooks</code>)이 이 파일에 켜져 있습니다.</p>
+</blockquote>
+<h3 id="tailwindcss--클래스로-스타일-입히기">tailwindcss — 클래스로 스타일 입히기</h3>
+<p><strong>세 단계</strong>입니다 (Tailwind v4 · Vite 기준 · 실제로 돌려 봤습니다).</p>
+<p><strong>① 설치</strong></p>
+<pre><code class="language-powershell">npm install tailwindcss @tailwindcss/vite
+</code></pre>
+<p><strong>② <code>vite.config.js</code> 에 플러그인 추가</strong> — <code>import</code> 한 줄과 <code>tailwindcss()</code> 하나를 더합니다:</p>
+<pre><code class="language-js">import { defineConfig } from &#39;vite&#39;
+import react from &#39;@vitejs/plugin-react&#39;
+import tailwindcss from &#39;@tailwindcss/vite&#39;
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+})
+</code></pre>
+<p><strong>③ <code>src/index.css</code> 맨 위에 한 줄</strong></p>
+<pre><code class="language-css">@import &quot;tailwindcss&quot;;
+</code></pre>
+<blockquote>
+<p>🔴 <code>index.css</code> 에 남아 있는 Vite 예시 스타일(가운데 정렬 · 큰 제목)과 섞이면 헷갈립니다. <strong>지우고 이 한 줄만 남기는 것</strong>을 권합니다.</p>
+</blockquote>
+<p><strong>확인</strong> — <code>App.jsx</code> 에 아래처럼 쓰고 저장했을 때, 글자가 <strong>크고 · 굵고 · 파랗게</strong> 바뀌면 성공입니다:</p>
+<pre><code class="language-jsx">&lt;h1 className=&quot;text-3xl font-bold text-blue-600&quot;&gt;뉴스 목록&lt;/h1&gt;
+</code></pre>
+<blockquote>
+<p>🔴 <code>vite.config.js</code> 를 고친 뒤에는 개발 서버를 껐다 켜세요(<code>Ctrl + C</code> → <code>npm run dev</code>).</p>
+</blockquote>
+<hr>
+<h2 id="4-막히면-여기를-보세요">4. 막히면 여기를 보세요</h2>
+<table>
+<thead>
+<tr>
+<th>증상</th>
+<th>원인과 조치</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Oxc 밑줄이 하나도 안 뜬다</td>
+<td>① <code>news-app</code> 폴더를 <strong>폴더째</strong> 열었는지(<code>파일 → 폴더 열기</code>) ② <code>package.json</code> 에 <code>oxlint</code> 가 있는지 → <code>npm install</code> ③ VS Code 껐다 켜기</td>
+</tr>
+<tr>
+<td><code>npm run lint</code> 가 <code>npm error code ENOENT</code> · <code>package.json</code></td>
+<td><code>news-app</code> 폴더 <strong>밖</strong>에서 쳤습니다 — <code>cd news-app</code></td>
+</tr>
+<tr>
+<td>Tailwind 자동 완성이 안 뜬다</td>
+<td><code>tailwindcss</code> 설치 · <code>@import &quot;tailwindcss&quot;;</code> 를 확인 → <strong>VS Code 껐다 켜기</strong></td>
+</tr>
+<tr>
+<td>Tailwind 클래스를 써도 화면이 그대로</td>
+<td><code>vite.config.js</code> 에 <code>tailwindcss()</code> 가 빠졌거나 개발 서버를 다시 안 켰습니다</td>
+</tr>
+<tr>
+<td>개발자 도구에 ⚛️ 탭이 없다</td>
+<td>React 페이지가 아니거나(아이콘 회색) 개발자 도구를 <strong>닫았다 다시</strong> 열어야 합니다</td>
+</tr>
+<tr>
+<td><code>npm.ps1 파일을 로드할 수 없습니다</code></td>
+<td><a href="03_Node-%EC%84%A4%EC%B9%98.html"><code>03_Node-설치.md</code></a> 5절의 한 줄</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="참고--eslint-로-바꾸려면">참고 — ESLint 로 바꾸려면</h2>
+<p><strong>지금은 필요 없습니다.</strong> 프로젝트 팀이나 회사가 ESLint 를 정해 줄 때 보세요.</p>
+<p><strong>처음 만들 때</strong> — 명령에 <code>--eslint</code> 를 붙이거나 「Which linter?」에서 <code>ESLint</code> 를 고르면 설정까지 다 들어옵니다:</p>
+<pre><code class="language-powershell">npm create vite@latest news-app -- --template react --eslint --no-immediate
+</code></pre>
+<p><strong>이미 Oxlint 로 만든 프로젝트</strong> — 네 단계(실제로 돌려 봤습니다):</p>
+<pre><code class="language-powershell">npm uninstall oxlint
+npm install -D eslint @eslint/js eslint-plugin-react-hooks eslint-plugin-react-refresh globals
+npm pkg set scripts.lint=&quot;eslint .&quot;
+</code></pre>
+<p>그리고 <code>.oxlintrc.json</code> 을 지우고, 같은 자리에 <code>eslint.config.js</code> 를 만들어 아래를 넣습니다(<code>--eslint</code> 로 만들 때 들어오는 것과 똑같습니다):</p>
+<pre><code class="language-js">import js from &#39;@eslint/js&#39;
+import globals from &#39;globals&#39;
+import reactHooks from &#39;eslint-plugin-react-hooks&#39;
+import reactRefresh from &#39;eslint-plugin-react-refresh&#39;
+import { defineConfig, globalIgnores } from &#39;eslint/config&#39;
+
+export default defineConfig([
+  globalIgnores([&#39;dist&#39;]),
+  {
+    files: [&#39;**/*.{js,jsx}&#39;],
+    extends: [
+      js.configs.recommended,
+      reactHooks.configs.flat.recommended,
+      reactRefresh.configs.vite,
+    ],
+    languageOptions: {
+      globals: globals.browser,
+      parserOptions: { ecmaFeatures: { jsx: true } },
+    },
+  },
+])
+</code></pre>
+<p>VS Code 확장은 Oxc 대신 <strong>ESLint</strong>(게시자 Microsoft · <code>dbaeumer.vscode-eslint</code>)를 씁니다.</p>
+<blockquote>
+<p>🔴 ESLint 로 바꾸면 ES7 약어의 <code>import React from &#39;react&#39;</code> 줄이 <strong>빨간 오류</strong>(<code>&#39;React&#39; is defined but never used</code>)가 됩니다 — <code>importReactOnTop</code> 을 꼭 끄세요.
+그리고 Vite 의 ESLint 설정은 <code>map</code> 의 <code>key</code> 누락을 <strong>못 잡습니다</strong>(Oxlint 는 잡음).</p>
+</blockquote>
+<hr>
+</article>
+</main></body>
+</html>

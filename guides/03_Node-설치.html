@@ -86,8 +86,37 @@ hr{border:0;border-top:1px solid var(--line);margin:28px 0}
 <p>🔴 <strong>강사가 설치 파일을 나눠줬다면 이 절은 건너뛰고 <a href="#2-%EC%84%A4%EC%B9%98">2. 설치</a>로 가세요.</strong></p>
 </blockquote>
 <p><a href="https://nodejs.org/ko/download">https://nodejs.org/ko/download</a></p>
-<p><strong>LTS</strong>(오래 지원하는 판)가 골라진 상태에서 <strong>Windows 설치 프로그램 (.msi)</strong> 을 받습니다.
-2026-12-02 기준 LTS 는 <strong>v26.14.0</strong> 입니다. 바로 받으려면:</p>
+<p><img src="images/03_Node-%EC%84%A4%EC%B9%98/download-page.png" alt="Node.js 다운로드 페이지. 위쪽 「~방식으로」 줄과 명령어 상자는 쓰지 않으므로 빨간 점선으로 표시했고, 아래 초록 「Windows 설치 프로그램 (.msi)」 단추를 누르라고 노란 상자로 표시했다"></p>
+<p>🔴 <strong>위쪽 「…환경에서 [fnm] 방식으로 …를 사용해 설치하세요」 줄은 쓰지 않습니다.</strong> 고를 것도 없습니다.
+<strong>그 아래 초록 단추 「Windows 설치 프로그램 (.msi)」</strong> 하나만 누르면 됩니다.</p>
+<table>
+<thead>
+<tr>
+<th>페이지에 보이는 것</th>
+<th>쓰나</th>
+<th>왜</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>「~방식으로」(fnm · nvm · Docker 등) + 명령어 상자</td>
+<td>❌</td>
+<td>Node 를 <strong>여러 판 바꿔 가며</strong> 쓰는 사람용 도구입니다. 그 도구를 먼저 깔고, 터미널 설정까지 해야 <code>node</code> 가 잡힙니다 — 입문자는 여기서 막힙니다</td>
+</tr>
+<tr>
+<td><strong>Windows 설치 프로그램 (.msi)</strong></td>
+<td>✅</td>
+<td>더블클릭 → <code>Next</code> 로 끝. <strong><code>PATH</code> 등록까지 알아서</strong> 합니다</td>
+</tr>
+<tr>
+<td>Standalone Binary (.zip)</td>
+<td>❌</td>
+<td>압축만 풀어 주고 <code>PATH</code> 등록은 직접 해야 합니다</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>단추 왼쪽의 <strong><code>x64</code></strong> · <strong><code>Windows</code></strong> 는 그대로 두세요. 맨 위 버전 칸에 <strong><code>LTS</code></strong> 가 붙어 있는지만 보면 됩니다.</p>
+</blockquote>
+<p>2026-12-02 기준 LTS 는 <strong>v26.14.0</strong> 입니다. 단추 대신 바로 받으려면:</p>
 <p><a href="https://nodejs.org/dist/v26.14.0/node-v26.14.0-x64.msi">https://nodejs.org/dist/v26.14.0/node-v26.14.0-x64.msi</a></p>
 <blockquote>
 <p>🔴 <strong>「LTS」를 고르세요.</strong> 번호가 더 큰 「Current」·「alpha」는 새 기능을 시험하는 판이라 수업용이 아닙니다.
