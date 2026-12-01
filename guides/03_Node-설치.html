@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Node.js 설치 가이드 (Windows) — 미디어 프론티어</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--paper:#121B23;--panel:#1A2630;--line:#2B3B47;--text:#DDE7ED;--muted:#9DB0BE;--accent:#5CC6DE;--warn:#F2C879;
+--sans:"Pretendard Variable",Pretendard,-apple-system,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+--mono:"D2Coding","Cascadia Code",Consolas,"JetBrains Mono",Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font-family:var(--sans);line-height:1.7;font-size:17px}
+main{max-width:920px;margin:0 auto;padding:40px 16px 80px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:34px;margin:6px 0 4px;font-weight:700}h2{font-size:22px;margin:40px 0 14px;font-weight:700;border-bottom:2px solid var(--accent);padding-bottom:6px}
+h3{font-size:19px;margin:28px 0 10px}
+.kicker{color:var(--muted);margin:0;font-size:15px}.sub{color:var(--muted);margin:0}
+.cards{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;height:100%}
+.card:hover{border-color:var(--accent);text-decoration:none}
+.card .t{display:block;color:var(--text);font-weight:600}.card .s{display:block;color:var(--muted);font-size:14px}
+.days{list-style:none;padding:0;margin:0}
+.days li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+.days .when{display:block;color:var(--muted);font-size:14px}
+.days .deck{font-weight:600;font-size:18px}.days .s{display:block;color:var(--muted);font-size:15px}
+.days .labs{display:block;margin-top:6px;font-size:14px;word-break:break-all}
+.note{color:var(--muted);font-size:15px}.next strong{color:var(--warn)}
+footer{margin-top:48px;color:var(--muted);font-size:14px}
+kbd{font-family:var(--mono);border:1px solid var(--line);border-radius:4px;padding:0 5px}
+code{font-family:var(--mono);background:#0C1318;border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:.92em}
+pre{background:#0C1318;border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto}pre code{border:0;padding:0;background:none}
+blockquote{margin:16px 0;padding:8px 16px;border-left:4px solid var(--accent);background:var(--panel);border-radius:0 8px 8px 0}
+table{border-collapse:collapse;width:100%;margin:12px 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}th{background:var(--panel)}
+img{max-width:100%;height:auto;border-radius:6px}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.back{margin:0 0 8px}
+</style>
+</head>
+<body><main>
+<p class="back"><a href="../index.html">← 처음으로</a></p>
+<article class="guide"><h1 id="nodejs-설치-가이드-windows">Node.js 설치 가이드 (Windows)</h1>
+<p><strong>React 1일차(12/02) 수업 시작 전에 해 두세요.</strong> 수업 중에 설치하면 1차시가 그대로 지나갑니다.</p>
+<blockquote>
+<p>파일 이름의 <code>03_</code> 은 <strong>가이드 순서</strong>입니다. 작업 폴더 번호(<code>07-react</code> · <code>08-node</code>)와는 상관없습니다.</p>
+</blockquote>
+<p>소요 시간: 설치 5분 (+ 내려받기 1~2분)</p>
+<ul>
+<li><strong>무엇인가</strong> — 자바스크립트를 <strong>브라우저 밖에서</strong> 돌리는 프로그램입니다.
+설치하면 <strong><code>npm</code></strong>(남이 만든 코드를 받아 오는 도구)도 같이 깔립니다</li>
+<li><strong>왜 필요한가</strong> — React 개발 도구(Vite)가 Node 위에서 돕니다. <code>npm install</code> · <code>npm run dev</code> 가 전부 Node 의 일입니다</li>
+<li>🔴 <strong>1월 Node 과목과 프로젝트까지 계속 씁니다.</strong> 지금 한 번 깔면 끝입니다</li>
+</ul>
+<hr>
+<h2 id="0-이미-깔려-있는지-먼저-보기">0. 이미 깔려 있는지 먼저 보기</h2>
+<p>VS Code 를 열고 <strong>터미널</strong>을 엽니다 — 메뉴 <code>터미널 → 새 터미널</code> 또는 <code>Ctrl + `</code>(숫자 1 왼쪽 키).</p>
+<pre><code class="language-powershell">node -v
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>나온 것</th>
+<th>할 일</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>v26.14.0</code> · <code>v24.19.0</code> 처럼 <strong>v20.19 이상 · v22.12 이상</strong></td>
+<td>✅ <strong>설치 끝입니다.</strong> <a href="#4-%ED%99%95%EC%9D%B8">4. 확인</a>의 <code>npm -v</code> 만 해 보세요</td>
+</tr>
+<tr>
+<td><code>v18.x</code> · <code>v16.x</code> 처럼 <strong>낮은 번호</strong></td>
+<td>🔴 너무 오래됐습니다 — 아래대로 <strong>새로 설치</strong>하세요(덮어씌워집니다)</td>
+</tr>
+<tr>
+<td><code>node : &#39;node&#39; 용어가 … 인식되지 않습니다</code></td>
+<td>설치가 안 된 것입니다 — 아래로</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>🔴 Vite(React 개발 도구)는 <strong>Node 20.19 이상 또는 22.12 이상</strong>이 있어야 돕니다.</p>
+</blockquote>
+<hr>
+<h2 id="1-설치-파일-받기">1. 설치 파일 받기</h2>
+<blockquote>
+<p>🔴 <strong>강사가 설치 파일을 나눠줬다면 이 절은 건너뛰고 <a href="#2-%EC%84%A4%EC%B9%98">2. 설치</a>로 가세요.</strong></p>
+</blockquote>
+<p><a href="https://nodejs.org/ko/download">https://nodejs.org/ko/download</a></p>
+<p><strong>LTS</strong>(오래 지원하는 판)가 골라진 상태에서 <strong>Windows 설치 프로그램 (.msi)</strong> 을 받습니다.
+2026-12-02 기준 LTS 는 <strong>v26.14.0</strong> 입니다. 바로 받으려면:</p>
+<p><a href="https://nodejs.org/dist/v26.14.0/node-v26.14.0-x64.msi">https://nodejs.org/dist/v26.14.0/node-v26.14.0-x64.msi</a></p>
+<blockquote>
+<p>🔴 <strong>「LTS」를 고르세요.</strong> 번호가 더 큰 「Current」·「alpha」는 새 기능을 시험하는 판이라 수업용이 아닙니다.
+대부분의 PC 는 위의 <strong>x64</strong> 입니다. (ARM 노트북만 <code>arm64</code>)</p>
+</blockquote>
+<hr>
+<h2 id="2-설치">2. 설치</h2>
+<p>받은 <code>.msi</code> 파일을 더블클릭합니다. <strong>전부 기본값 그대로 <code>Next</code></strong> 를 누르면 됩니다.
+딱 두 화면만 보세요.</p>
+<p><strong>① 사용권 계약(License)</strong> — <code>I accept the terms…</code> 에 체크해야 <code>Next</code> 가 눌립니다.</p>
+<p><strong>② 네이티브 모듈 도구(Tools for Native Modules)</strong> — 🔴 <strong>체크하지 마세요(기본값 그대로).</strong>
+체크하면 다른 프로그램(Chocolatey·Python·빌드 도구)이 줄줄이 깔리며 <strong>수십 분</strong>이 걸립니다. 이 과정에서는 필요 없습니다.</p>
+<table>
+<thead>
+<tr>
+<th>화면</th>
+<th>어떻게</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Welcome</td>
+<td><code>Next</code></td>
+</tr>
+<tr>
+<td>End-User License Agreement</td>
+<td>✅ <strong>동의 체크</strong> → <code>Next</code></td>
+</tr>
+<tr>
+<td>Destination Folder</td>
+<td>그대로 (<code>C:\Program Files\nodejs\</code>) → <code>Next</code></td>
+</tr>
+<tr>
+<td>Custom Setup</td>
+<td>🔴 <strong>아무것도 바꾸지 말 것</strong> — <code>Add to PATH</code> 가 여기 들어 있습니다 → <code>Next</code></td>
+</tr>
+<tr>
+<td>Tools for Native Modules</td>
+<td>🔴 <strong>체크 해제 그대로</strong> → <code>Next</code></td>
+</tr>
+<tr>
+<td>Ready to install</td>
+<td><code>Install</code> → 「이 앱이 디바이스를 변경하도록 허용하시겠어요?」 <strong><code>예</code></strong></td>
+</tr>
+<tr>
+<td>Completed</td>
+<td><code>Finish</code></td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="3--터미널을-새로-열기">3. 🔴 터미널을 «새로» 열기</h2>
+<p><strong>가장 많이 걸리는 곳입니다.</strong> 설치 «전»에 열어 둔 터미널은 Node 를 모릅니다.</p>
+<ul>
+<li>VS Code 를 <strong>완전히 껐다가</strong> 다시 켜세요 (창 닫기 → 다시 실행)</li>
+<li>그다음 터미널을 새로 엽니다</li>
+</ul>
+<hr>
+<h2 id="4-확인">4. 확인</h2>
+<pre><code class="language-powershell">node -v
+npm -v
+</code></pre>
+<pre><code>v26.14.0
+11.21.3
+</code></pre>
+<p><strong>두 줄 다 번호가 나오면 끝입니다.</strong> (번호는 받은 판에 따라 조금 다를 수 있습니다)</p>
+<hr>
+<h2 id="5-막히면-여기를-보세요">5. 막히면 여기를 보세요</h2>
+<table>
+<thead>
+<tr>
+<th>증상</th>
+<th>원인과 조치</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>node : &#39;node&#39; 용어가 cmdlet, 함수, … 로 인식되지 않습니다</code></td>
+<td>🔴 <strong>터미널이 옛것입니다.</strong> VS Code 를 완전히 껐다 켜세요. 그래도 같으면 설치를 다시 — Custom Setup 에서 아무것도 끄지 말 것</td>
+</tr>
+<tr>
+<td>🔴 <code>npm.ps1 파일을 로드할 수 없습니다</code> · <code>이 시스템에서 스크립트를 실행할 수 없으므로</code> (영문: <code>running scripts is disabled on this system</code>)</td>
+<td>Windows PowerShell 의 <strong>보안 설정</strong>이 <code>npm</code> 을 막은 것입니다. 아래 한 줄을 치고 <code>Y</code> → 터미널을 새로 여세요</td>
+</tr>
+<tr>
+<td><code>Vite requires Node.js version 20.19+ or 22.12+</code></td>
+<td>Node 가 <strong>오래됐습니다.</strong> 1·2절대로 LTS 를 다시 설치하세요</td>
+</tr>
+<tr>
+<td>설치 중 「관리자 권한이 필요합니다」</td>
+<td>학원 PC 정책일 수 있습니다 — <strong>강사를 부르세요</strong></td>
+</tr>
+<tr>
+<td>경로에 한글 · 공백 · OneDrive</td>
+<td><code>npm</code> 이 오류를 냅니다. 작업은 <strong><code>C:\dev\workspace\07-react</code></strong> 에서 — <a href="00_%EC%9B%8C%ED%81%AC%EC%8A%A4%ED%8E%98%EC%9D%B4%EC%8A%A4.html"><code>00_워크스페이스.md</code></a></td>
+</tr>
+</tbody></table>
+<p><code>npm.ps1</code> 오류를 푸는 한 줄 (관리자 권한 필요 없음, <strong>내 계정에만</strong> 적용):</p>
+<pre><code class="language-powershell">Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+</code></pre>
+<blockquote>
+<p>이 설정이 싫으면 <code>npm</code> 대신 <strong><code>npm.cmd</code></strong> 를 쳐도 됩니다 (<code>npm.cmd -v</code>). 결과는 같습니다.</p>
+</blockquote>
+<hr>
+<h2 id="6-수업에서-이어서-할-것">6. 수업에서 이어서 할 것</h2>
+<p>설치가 끝났으면 수업에서 <strong>함께</strong> 아래를 칩니다. <strong>미리 치지 마세요</strong> — 질문 화면에서 같이 고릅니다.</p>
+<pre><code class="language-powershell">cd C:\dev\workspace\07-react
+npm create vite@latest news-app -- --template react --no-immediate
+</code></pre>
+<blockquote>
+<p>🔴 <code>07-react</code> 폴더가 없으면 먼저 만들어 두세요. 여기까지 해 두면 1일차 준비 끝입니다.</p>
+</blockquote>
+<hr>
+</article>
+</main></body>
+</html>
