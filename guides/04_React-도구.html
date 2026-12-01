@@ -300,7 +300,248 @@ export default defineConfig({
 <p>🔴 <code>vite.config.js</code> 를 고친 뒤에는 개발 서버를 껐다 켜세요(<code>Ctrl + C</code> → <code>npm run dev</code>).</p>
 </blockquote>
 <hr>
-<h2 id="4-막히면-여기를-보세요">4. 막히면 여기를 보세요</h2>
+<h2 id="4-tailwind--자주-쓰는-클래스">4. Tailwind — 자주 쓰는 클래스</h2>
+<p><strong>Tailwind 는 CSS 파일에 규칙을 쓰는 대신, 태그의 <code>className</code> 에 «미리 만들어진 클래스»를 붙여 스타일을 입힙니다.</strong>
+2과목에서 <code>.card { padding: 16px; }</code> 처럼 <strong>CSS 에 쓰던 것</strong>을, 이제는 <code>className=&quot;p-4&quot;</code> 로 <strong>그 자리에서</strong> 씁니다.</p>
+<pre><code class="language-jsx">&lt;h1 className=&quot;text-3xl font-bold text-blue-600&quot;&gt;뉴스 목록&lt;/h1&gt;
+</code></pre>
+<blockquote>
+<p>🔴 React 에서는 <code>class</code> 가 아니라 <strong><code>className</code></strong> 입니다(2일차).
+🔴 외우지 마세요. <code>className=&quot;</code> 안에서 몇 글자만 치면 <strong>Tailwind IntelliSense 가 후보를 띄우고</strong>, 마우스를 올리면 실제 CSS 를 보여 줍니다.</p>
+</blockquote>
+<h3 id="읽는-법--세-가지-규칙">읽는 법 — 세 가지 규칙</h3>
+<table>
+<thead>
+<tr>
+<th>규칙</th>
+<th>예</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>숫자 1 = 4px</strong> (여백 · 크기)</td>
+<td><code>p-4</code> · <code>mt-2</code> · <code>h-10</code></td>
+<td>16px · 8px · 40px</td>
+</tr>
+<tr>
+<td><strong>색은 <code>색이름-숫자</code></strong> — 50(아주 밝음) ~ 950(아주 어두움)</td>
+<td><code>text-gray-500</code> · <code>bg-blue-600</code></td>
+<td>중간 회색 글자 · 진한 파란 바탕</td>
+</tr>
+<tr>
+<td><strong>앞에 붙이면 «조건»</strong> — <code>hover:</code> 는 마우스를 올렸을 때, <code>md:</code> 는 화면이 넓을 때만</td>
+<td><code>hover:bg-blue-700</code> · <code>md:grid-cols-3</code></td>
+<td>올리면 더 진하게 · 768px 이상에서만 3칸</td>
+</tr>
+</tbody></table>
+<h3 id="여백--크기">여백 · 크기</h3>
+<table>
+<thead>
+<tr>
+<th>클래스</th>
+<th>하는 일</th>
+<th>2과목 CSS 로 쓰면</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>p-4</code></td>
+<td>안쪽 여백 <strong>사방</strong> 16px</td>
+<td><code>padding: 16px</code></td>
+</tr>
+<tr>
+<td><code>px-4</code> · <code>py-2</code></td>
+<td>안쪽 여백 <strong>좌우</strong> 16px · <strong>위아래</strong> 8px</td>
+<td><code>padding: 8px 16px</code></td>
+</tr>
+<tr>
+<td><code>m-4</code> · <code>mt-2</code></td>
+<td>바깥 여백 사방 16px · <strong>위만</strong> 8px</td>
+<td><code>margin: 16px</code> · <code>margin-top: 8px</code></td>
+</tr>
+<tr>
+<td><code>mx-auto</code></td>
+<td>좌우 바깥 여백을 자동으로 — <strong>가운데 놓기</strong> (폭이 정해진 상자에서)</td>
+<td><code>margin-inline: auto</code></td>
+</tr>
+<tr>
+<td><code>gap-4</code></td>
+<td>flex · grid 의 <strong>칸 사이</strong> 16px</td>
+<td><code>gap: 16px</code></td>
+</tr>
+<tr>
+<td><code>w-full</code> · <code>h-10</code></td>
+<td>폭 100% · 높이 40px</td>
+<td><code>width: 100%</code> · <code>height: 40px</code></td>
+</tr>
+<tr>
+<td><code>max-w-3xl</code></td>
+<td>최대 폭 768px — 본문이 너무 넓어지지 않게</td>
+<td><code>max-width: 768px</code></td>
+</tr>
+</tbody></table>
+<h3 id="글자">글자</h3>
+<table>
+<thead>
+<tr>
+<th>클래스</th>
+<th>하는 일</th>
+<th>2과목 CSS 로 쓰면</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>text-sm</code> · <code>text-base</code> · <code>text-lg</code></td>
+<td>14px · 16px · 18px</td>
+<td><code>font-size: 14px</code> …</td>
+</tr>
+<tr>
+<td><code>text-xl</code> · <code>text-2xl</code> · <code>text-3xl</code></td>
+<td>20px · 24px · 30px</td>
+<td><code>font-size: 30px</code> …</td>
+</tr>
+<tr>
+<td><code>font-semibold</code> · <code>font-bold</code></td>
+<td>굵기 600 · 700</td>
+<td><code>font-weight: 700</code></td>
+</tr>
+<tr>
+<td><code>text-center</code></td>
+<td>가운데 정렬</td>
+<td><code>text-align: center</code></td>
+</tr>
+<tr>
+<td><code>text-gray-500</code> · <code>text-blue-600</code> · <code>text-white</code></td>
+<td>글자 색</td>
+<td><code>color: …</code></td>
+</tr>
+<tr>
+<td><code>leading-relaxed</code></td>
+<td>줄 간격 넉넉하게(1.625) — 긴 본문에</td>
+<td><code>line-height: 1.625</code></td>
+</tr>
+<tr>
+<td><code>truncate</code> · <code>line-clamp-2</code></td>
+<td><strong>한 줄</strong> · <strong>두 줄</strong>을 넘으면 <code>…</code> 로 자르기 — 긴 기사 제목에</td>
+<td><code>overflow: hidden</code> + …</td>
+</tr>
+</tbody></table>
+<h3 id="바탕--테두리--그림자">바탕 · 테두리 · 그림자</h3>
+<table>
+<thead>
+<tr>
+<th>클래스</th>
+<th>하는 일</th>
+<th>2과목 CSS 로 쓰면</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>bg-white</code> · <code>bg-gray-100</code> · <code>bg-blue-600</code></td>
+<td>바탕 색</td>
+<td><code>background-color: …</code></td>
+</tr>
+<tr>
+<td><code>border</code> · <code>border-gray-200</code></td>
+<td>1px 테두리 · 테두리 색</td>
+<td><code>border: 1px solid …</code></td>
+</tr>
+<tr>
+<td><code>rounded</code> · <code>rounded-lg</code></td>
+<td>모서리 4px · 8px 둥글게</td>
+<td><code>border-radius: 8px</code></td>
+</tr>
+<tr>
+<td><code>rounded-full</code></td>
+<td>완전히 둥글게 — <strong>배지 · 동그란 사진</strong></td>
+<td><code>border-radius: 9999px</code></td>
+</tr>
+<tr>
+<td><code>shadow</code> · <code>shadow-md</code></td>
+<td>옅은 그림자 · 조금 더 진한 그림자 — <strong>카드</strong></td>
+<td><code>box-shadow: …</code></td>
+</tr>
+</tbody></table>
+<h3 id="배치--flex--grid">배치 — flex · grid</h3>
+<table>
+<thead>
+<tr>
+<th>클래스</th>
+<th>하는 일</th>
+<th>2과목 CSS 로 쓰면</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>flex</code> · <code>flex-col</code></td>
+<td>가로로 늘어놓기 · 세로로 늘어놓기</td>
+<td><code>display: flex</code> · <code>flex-direction: column</code></td>
+</tr>
+<tr>
+<td><code>items-center</code></td>
+<td>세로 방향 가운데 맞춤</td>
+<td><code>align-items: center</code></td>
+</tr>
+<tr>
+<td><code>justify-between</code> · <code>justify-center</code></td>
+<td>양 끝으로 벌리기 · 가운데 모으기 — <strong>머리 영역(로고 ↔ 메뉴)</strong></td>
+<td><code>justify-content: space-between</code></td>
+</tr>
+<tr>
+<td><code>grid</code> · <code>grid-cols-3</code></td>
+<td>격자 · 3칸 — <strong>카드 목록</strong></td>
+<td><code>display: grid</code> · <code>grid-template-columns: repeat(3, 1fr)</code></td>
+</tr>
+<tr>
+<td><code>hidden</code> · <code>block</code></td>
+<td>숨기기 · 보이기</td>
+<td><code>display: none</code> · <code>display: block</code></td>
+</tr>
+</tbody></table>
+<h3 id="상태--화면-크기--앞에-붙이는-것">상태 · 화면 크기 — 앞에 붙이는 것</h3>
+<table>
+<thead>
+<tr>
+<th>클래스</th>
+<th>하는 일</th>
+<th>2과목 CSS 로 쓰면</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>hover:bg-blue-700</code></td>
+<td>마우스를 올리면 바탕을 더 진하게 — <strong>단추</strong></td>
+<td><code>.btn:hover { … }</code></td>
+</tr>
+<tr>
+<td><code>hover:underline</code></td>
+<td>마우스를 올리면 밑줄 — <strong>링크</strong></td>
+<td><code>a:hover { text-decoration: underline }</code></td>
+</tr>
+<tr>
+<td><code>sm:flex</code></td>
+<td>화면 폭 <strong>640px 이상</strong>에서만 flex</td>
+<td><code>@media (min-width: 640px) { … }</code></td>
+</tr>
+<tr>
+<td><code>md:grid-cols-3</code></td>
+<td>화면 폭 <strong>768px 이상</strong>에서만 3칸</td>
+<td><code>@media (min-width: 768px) { … }</code></td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>🔴 <strong>앞에 아무것도 안 붙이면 «모든 화면»</strong>, <code>md:</code> 를 붙이면 «768px <strong>이상</strong>»입니다.
+그래서 <code>grid md:grid-cols-3</code> 은 「휴대폰에서는 한 줄에 하나, 넓은 화면에서는 셋」이 됩니다 — <strong>작은 화면부터</strong> 쓰고 넓을 때를 덧붙이는 방식입니다.</p>
+</blockquote>
+<h3 id="예--뉴스-카드-하나">예 — 뉴스 카드 하나</h3>
+<pre><code class="language-jsx">&lt;article className=&quot;max-w-sm rounded-lg border border-gray-200 bg-white p-4 shadow hover:shadow-md&quot;&gt;
+  &lt;span className=&quot;text-sm font-semibold text-blue-600&quot;&gt;경제&lt;/span&gt;
+  &lt;h2 className=&quot;mt-2 text-lg font-bold&quot;&gt;환율 정책 발표에 업계 촉각&lt;/h2&gt;
+  &lt;p className=&quot;mt-2 text-sm text-gray-500&quot;&gt;장지민 · 조회 3,129&lt;/p&gt;
+&lt;/article&gt;
+</code></pre>
+<p><img src="images/04_React-%EB%8F%84%EA%B5%AC/tailwind-card.png" alt="흰 바탕에 둥근 모서리와 옅은 그림자가 있는 카드. 위에 파란 작은 글자로 경제, 가운데 굵은 제목 환율 정책 발표에 업계 촉각, 아래 회색 작은 글자로 장지민 · 조회 3,129 가 있다"></p>
+<blockquote>
+<p>2과목에서 <code>.card</code> · <code>.badge</code> 규칙을 CSS 파일에 따로 썼던 것이, 여기서는 <strong>태그마다 그 자리에</strong> 붙어 있습니다.
+CSS 파일을 오가지 않아도 되는 대신 <code>className</code> 이 길어집니다 — 같은 카드를 여러 번 쓰면 <strong>컴포넌트(<code>NewsCard</code>)로 묶어서</strong> 한 번만 씁니다.</p>
+</blockquote>
+<hr>
+<h2 id="5-막히면-여기를-보세요">5. 막히면 여기를 보세요</h2>
 <table>
 <thead>
 <tr>
