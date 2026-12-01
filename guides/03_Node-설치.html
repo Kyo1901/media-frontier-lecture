@@ -86,7 +86,7 @@ hr{border:0;border-top:1px solid var(--line);margin:28px 0}
 <p>🔴 <strong>강사가 설치 파일을 나눠줬다면 이 절은 건너뛰고 <a href="#2-%EC%84%A4%EC%B9%98">2. 설치</a>로 가세요.</strong></p>
 </blockquote>
 <p><a href="https://nodejs.org/ko/download">https://nodejs.org/ko/download</a></p>
-<p><img src="images/03_Node-%EC%84%A4%EC%B9%98/download-page.png" alt="Node.js 다운로드 페이지. 위쪽 「~방식으로」 줄과 명령어 상자는 쓰지 않으므로 빨간 점선으로 표시했고, 아래 초록 「Windows 설치 프로그램 (.msi)」 단추를 누르라고 노란 상자로 표시했다"></p>
+<p><img src="images/03_Node-%EC%84%A4%EC%B9%98/00_%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C%ED%8E%98%EC%9D%B4%EC%A7%80.png" alt="Node.js 다운로드 페이지. 위쪽 「~방식으로」 줄과 명령어 상자는 쓰지 않으므로 빨간 점선으로 표시했고, 아래 초록 「Windows 설치 프로그램 (.msi)」 단추를 누르라고 노란 상자로 표시했다"></p>
 <p>🔴 <strong>위쪽 「…환경에서 [fnm] 방식으로 …를 사용해 설치하세요」 줄은 쓰지 않습니다.</strong> 고를 것도 없습니다.
 <strong>그 아래 초록 단추 「Windows 설치 프로그램 (.msi)」</strong> 하나만 누르면 됩니다.</p>
 <table>
@@ -125,46 +125,23 @@ hr{border:0;border-top:1px solid var(--line);margin:28px 0}
 <hr>
 <h2 id="2-설치">2. 설치</h2>
 <p>받은 <code>.msi</code> 파일을 더블클릭합니다. <strong>전부 기본값 그대로 <code>Next</code></strong> 를 누르면 됩니다.
-딱 두 화면만 보세요.</p>
-<p><strong>① 사용권 계약(License)</strong> — <code>I accept the terms…</code> 에 체크해야 <code>Next</code> 가 눌립니다.</p>
-<p><strong>② 네이티브 모듈 도구(Tools for Native Modules)</strong> — 🔴 <strong>체크하지 마세요(기본값 그대로).</strong>
-체크하면 다른 프로그램(Chocolatey·Python·빌드 도구)이 줄줄이 깔리며 <strong>수십 분</strong>이 걸립니다. 이 과정에서는 필요 없습니다.</p>
-<table>
-<thead>
-<tr>
-<th>화면</th>
-<th>어떻게</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Welcome</td>
-<td><code>Next</code></td>
-</tr>
-<tr>
-<td>End-User License Agreement</td>
-<td>✅ <strong>동의 체크</strong> → <code>Next</code></td>
-</tr>
-<tr>
-<td>Destination Folder</td>
-<td>그대로 (<code>C:\Program Files\nodejs\</code>) → <code>Next</code></td>
-</tr>
-<tr>
-<td>Custom Setup</td>
-<td>🔴 <strong>아무것도 바꾸지 말 것</strong> — <code>Add to PATH</code> 가 여기 들어 있습니다 → <code>Next</code></td>
-</tr>
-<tr>
-<td>Tools for Native Modules</td>
-<td>🔴 <strong>체크 해제 그대로</strong> → <code>Next</code></td>
-</tr>
-<tr>
-<td>Ready to install</td>
-<td><code>Install</code> → 「이 앱이 디바이스를 변경하도록 허용하시겠어요?」 <strong><code>예</code></strong></td>
-</tr>
-<tr>
-<td>Completed</td>
-<td><code>Finish</code></td>
-</tr>
-</tbody></table>
+🔴 <strong>딱 두 화면만 조심하세요</strong> — ② 사용권 동의 · ⑤ 네이티브 모듈 도구.</p>
+<p><strong>① 시작</strong> — <code>Next</code></p>
+<p><img src="images/03_Node-%EC%84%A4%EC%B9%98/01_%EC%8B%9C%EC%9E%91%ED%99%94%EB%A9%B4.png" alt="Node.js 설치 마법사의 첫 화면. Welcome to the Node.js Setup Wizard 문구와 Next 단추가 있다"></p>
+<p><strong>② 사용권 동의</strong> — 🔴 아래 <strong><code>I accept the terms in the License Agreement</code> 에 체크</strong>해야 <code>Next</code> 가 눌립니다.</p>
+<p><img src="images/03_Node-%EC%84%A4%EC%B9%98/02_%EC%82%AC%EC%9A%A9%EA%B6%8C%EB%8F%99%EC%9D%98.png" alt="End-User License Agreement 화면. 아래쪽 I accept the terms in the License Agreement 체크 상자에 체크되어 있다"></p>
+<p><strong>③ 설치 폴더</strong> — 그대로(<code>C:\Program Files\nodejs\</code>) <code>Next</code></p>
+<p><img src="images/03_Node-%EC%84%A4%EC%B9%98/03_%EC%84%A4%EC%B9%98%ED%8F%B4%EB%8D%94.png" alt="Destination Folder 화면. 설치 위치가 C 드라이브 Program Files 아래 nodejs 폴더로 되어 있다"></p>
+<p><strong>④ 구성 요소</strong> — 🔴 <strong>아무것도 바꾸지 마세요.</strong> 맨 아래 <strong><code>Add to PATH</code></strong> 가 터미널에서 <code>node</code> 를 부를 수 있게 해 주는 항목입니다. <code>Next</code></p>
+<p><img src="images/03_Node-%EC%84%A4%EC%B9%98/04_%EA%B5%AC%EC%84%B1%EC%9A%94%EC%86%8C%EC%84%A0%ED%83%9D.png" alt="구성 요소 선택 화면. Node.js runtime, npm package manager, Online documentation shortcuts, Add to PATH 네 항목이 나무 모양으로 있다"></p>
+<p><strong>⑤ 네이티브 모듈 도구</strong> — 🔴 <strong>체크하지 마세요(기본값 그대로 빈칸).</strong> <code>Next</code>
+체크하면 다른 프로그램(Chocolatey · Python · 빌드 도구)이 줄줄이 깔리며 <strong>수십 분</strong>이 걸립니다. 이 과정에서는 필요 없습니다.</p>
+<p><img src="images/03_Node-%EC%84%A4%EC%B9%98/05_%EB%84%A4%EC%9D%B4%ED%8B%B0%EB%B8%8C%EB%AA%A8%EB%93%88%EB%8F%84%EA%B5%AC.png" alt="Tools for Native Modules 화면. Automatically install the necessary tools 체크 상자가 비어 있다"></p>
+<p><strong>⑥ 설치 준비</strong> — <code>Install</code> → 「이 앱이 디바이스를 변경하도록 허용하시겠어요?」가 뜨면 <strong><code>예</code></strong>
+(<code>Install</code> 단추의 방패 표시가 그 뜻입니다)</p>
+<p><img src="images/03_Node-%EC%84%A4%EC%B9%98/06_%EC%84%A4%EC%B9%98%EC%A4%80%EB%B9%84.png" alt="Ready to install Node.js 화면. 방패 표시가 붙은 Install 단추가 있다"></p>
+<p><strong>⑦ 설치 중</strong> — 초록 막대가 끝까지 찰 때까지 기다립니다(1분 안쪽). 끝나면 <strong><code>Finish</code></strong>.</p>
+<p><img src="images/03_Node-%EC%84%A4%EC%B9%98/07_%EC%84%A4%EC%B9%98%EC%A4%91.png" alt="Installing Node.js 화면. Status 에 Validating install 이 표시되고 초록 진행 막대가 차고 있다"></p>
 <hr>
 <h2 id="3--터미널을-새로-열기">3. 🔴 터미널을 «새로» 열기</h2>
 <p><strong>가장 많이 걸리는 곳입니다.</strong> 설치 «전»에 열어 둔 터미널은 Node 를 모릅니다.</p>
