@@ -2,9 +2,8 @@
 //  실습 ⑨ — 종합 · 🔴 2과목 화면을 실제로 동작시킵니다
 //
 //  🔴 서버로 여십시오 (8일차 그대로).
-//        cd labs/05-js/day09
-//        python -m http.server 8000        (안 되면 py -m http.server 8000)
-//        →  http://localhost:8000
+//        VS Code 로 이 day09 폴더를 열고 index.html → Open with Live Server
+//        (Live Server 가 없으면  python -m http.server 8000  →  http://localhost:8000)
 //
 //  🔴 index.html 은 «2과목 6일차에 여러분이 만든 화면»입니다.
 //     손으로 적어 둔 것만 걷어냈습니다 — 카드 6장 · 섹션별 표 · 많이 본 기사 3건.

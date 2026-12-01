@@ -4,13 +4,13 @@
 //  🔴 오늘은 «반드시 서버로» 열어야 합니다.
 //     index.html 을 더블클릭하면 (file://) fetch 가 통째로 막힙니다.
 //
-//        cd labs/05-js/day08
-//        python -m http.server 8000
-//        브라우저에서  http://localhost:8000
+//        ① VS Code 에서 «폴더 열기» — 이 day08 폴더를 통째로
+//        ② index.html 오른쪽 클릭 → Open with Live Server
+//        ③ 주소창이 http://127.0.0.1:5500/… 이면 맞습니다
 //
 //     🔴 「TypeError: Failed to fetch」가 보이면 십중팔구 이것입니다.
-//     🔴 python 이 없다고 나오면  py -m http.server 8000
-//     🔴 8000 이 이미 쓰인다고 나오면  8001 로
+//     🔴 Live Server 가 없으면 이 폴더 터미널에서  python -m http.server 8000
+//        (안 되면 py -m http.server 8000) →  http://localhost:8000
 //
 //  🔴 받을 파일은 두 개, 이 폴더에 있습니다.
 //        popular.json    인기 기사 10건   ← 3과목 4일차에 Network 탭에서 찾았던 그 파일
