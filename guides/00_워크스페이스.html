@@ -36,6 +36,10 @@ th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-ali
 img{max-width:100%;height:auto;border-radius:6px}
 hr{border:0;border-top:1px solid var(--line);margin:28px 0}
 .back{margin:0 0 8px}
+.code-wrap{position:relative}.code-wrap pre{padding-right:96px}
+.copy-btn{position:absolute;top:8px;right:8px;font:600 13px/1.2 var(--sans);color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer}
+.copy-btn:hover{border-color:var(--accent)}.copy-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.copy-msg{display:block;color:var(--warn);font-size:14px;margin:-8px 0 12px}
 </style>
 </head>
 <body><main>
@@ -130,9 +134,59 @@ hr{border:0;border-top:1px solid var(--line);margin:28px 0}
 <h3 id="그때까지-백업은">그때까지 백업은?</h3>
 <ul>
 <li>하루 끝나면 <code>C:\dev\workspace</code> 폴더를 통째로 <strong>압축해서 메일이나 클라우드에</strong> 하나 올려두세요</li>
+<li>🔴 <strong>12월 React 를 시작한 뒤에는 통째로 압축하지 마세요</strong> — <code>node_modules</code> (파일 수만 개)까지 들어갑니다.
+그때부터는 <code>07-react\backup</code> 과 나머지 과목 폴더만 압축합니다 (<a href="#6-12%EC%9B%94%EB%B6%80%ED%84%B0--react--node-%EB%8A%94-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%ED%95%98%EB%82%98%EB%A5%BC-%ED%82%A4%EC%9B%81%EB%8B%88%EB%8B%A4">6절</a>)</li>
 <li>PC가 갑자기 고장 나도 그날치는 남습니다</li>
 <li>Git을 배운 뒤에는 Git이 이 역할을 대신합니다</li>
 </ul>
+<hr>
+<h2 id="6-12월부터--react--node-는-프로젝트-하나를-키웁니다">6. 12월부터 — React · Node 는 프로젝트 하나를 키웁니다</h2>
+<p>React(<code>07-react</code>)와 Node(<code>08-node</code>)는 <strong>날마다 새 폴더를 만들지 않습니다.</strong>
+첫날 만든 프로젝트 하나(<code>news-app</code> · <code>news-api</code>)를 끝까지 고쳐 나갑니다.
+그래서 <strong>그날 끝의 모습을 따로 남겨 둡니다.</strong></p>
+<h3 id="그날-끝에--src-폴더만-프로젝트-밖으로-복사">그날 끝에 — <code>src</code> 폴더만 프로젝트 «밖»으로 복사</h3>
+<ol>
+<li>파일 탐색기에서 <code>C:\dev\workspace\07-react\news-app\src</code> 폴더를 복사합니다 (<code>Ctrl</code> + <code>C</code>)</li>
+<li><code>C:\dev\workspace\07-react\backup\day01</code> 폴더를 만들고 그 안에 붙여 넣습니다 (<code>Ctrl</code> + <code>V</code>)</li>
+<li>다음 날은 <code>day02</code>, 그다음은 <code>day03</code> …</li>
+</ol>
+<pre><code>07-react\
+├─ news-app\            ← 매일 고치는 프로젝트
+│  ├─ node_modules\     ← 복사하지 않습니다
+│  ├─ src\              ← 이것만 복사합니다
+│  └─ …
+└─ backup\
+   ├─ day01\src\
+   └─ day02\src\
+</code></pre>
+<h3 id="하지-말-것">하지 말 것</h3>
+<table>
+<thead>
+<tr>
+<th>하지 말 것</th>
+<th>이유</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>🔴 복사본을 <code>news-app</code> <strong>안에</strong> 두기 (<code>src_01일차</code> 등)</td>
+<td><code>npm run lint</code> 가 복사본까지 검사해 같은 경고가 두 번 나옵니다. 같은 이름의 <code>App.jsx</code> 가 둘이라 <strong>엉뚱한 파일을 고치게</strong> 됩니다</td>
+</tr>
+<tr>
+<td>🔴 <code>src</code> 폴더 이름 바꾸기</td>
+<td><code>index.html</code> 이 <code>/src/main.jsx</code> 를 부릅니다. 이름이 바뀌면 <strong>화면이 하얘집니다</strong></td>
+</tr>
+<tr>
+<td><code>node_modules</code> 까지 복사</td>
+<td>파일이 수만 개라 오래 걸립니다. 지워도 <code>npm install</code> 로 되살아납니다</td>
+</tr>
+</tbody></table>
+<h3 id="망가졌을-때--남겨-둔-src-로-되돌리기">망가졌을 때 — 남겨 둔 <code>src</code> 로 되돌리기</h3>
+<ol>
+<li>개발 서버를 끕니다 (<code>Ctrl</code> + <code>C</code>)</li>
+<li><code>news-app\src</code> 폴더를 지웁니다 (휴지통으로 갑니다)</li>
+<li><code>backup\dayNN\src</code> 를 복사해 <code>news-app</code> 안에 붙여 넣습니다</li>
+<li><code>npm run dev</code></li>
+</ol>
 <hr>
 <h2 id="자주-묻는-것">자주 묻는 것</h2>
 <table>
@@ -144,7 +198,7 @@ hr{border:0;border-top:1px solid var(--line);margin:28px 0}
 </thead>
 <tbody><tr>
 <td>집 컴퓨터에서도 하고 싶어요</td>
-<td>Git을 배운 뒤에는 GitHub로 양쪽을 맞출 수 있습니다. 그전에는 폴더를 압축해 옮기세요</td>
+<td>Git을 배운 뒤에는 GitHub로 양쪽을 맞출 수 있습니다. 그전에는 폴더를 압축해 옮기세요. React · Node 프로젝트는 <code>node_modules</code> 를 빼고 옮긴 뒤 그 컴퓨터에서 <code>npm install</code> 을 칩니다</td>
 </tr>
 <tr>
 <td>폴더를 잘못 만들었어요</td>
@@ -161,5 +215,31 @@ hr{border:0;border-top:1px solid var(--line);margin:28px 0}
 </tbody></table>
 <hr>
 </article>
-</main></body>
+</main><script>(function copyButtons() {
+  document.querySelectorAll('article.guide pre > code[class*="language-"]').forEach(function (code) {
+    var pre = code.parentNode, wrap = document.createElement("div");
+    wrap.className = "code-wrap";
+    pre.parentNode.insertBefore(wrap, pre);
+    wrap.appendChild(pre);
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "copy-btn"; btn.textContent = "복사";
+    btn.setAttribute("aria-label", "코드 복사");
+    wrap.appendChild(btn);
+    btn.addEventListener("click", function () {
+      var text = code.textContent.replace(/[\r\n]+$/, "");
+      function done() { btn.textContent = "복사했습니다"; setTimeout(function () { btn.textContent = "복사"; }, 1500); }
+      function fail() {
+        var r = document.createRange(), t = code.firstChild;
+        if (code.childNodes.length === 1 && t.nodeType === 3) { r.setStart(t, 0); r.setEnd(t, text.length); }
+        else r.selectNodeContents(code);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        var m = wrap.querySelector(".copy-msg");
+        if (!m) { m = document.createElement("span"); m.className = "copy-msg"; m.setAttribute("role", "status"); wrap.appendChild(m); }
+        m.textContent = "자동 복사가 막혀 있습니다 — 글자를 선택해 두었으니 Ctrl + C 로 복사하세요.";
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fail);
+      else fail();
+    });
+  });
+})();</script></body>
 </html>

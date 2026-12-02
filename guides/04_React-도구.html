@@ -36,6 +36,10 @@ th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-ali
 img{max-width:100%;height:auto;border-radius:6px}
 hr{border:0;border-top:1px solid var(--line);margin:28px 0}
 .back{margin:0 0 8px}
+.code-wrap{position:relative}.code-wrap pre{padding-right:96px}
+.copy-btn{position:absolute;top:8px;right:8px;font:600 13px/1.2 var(--sans);color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer}
+.copy-btn:hover{border-color:var(--accent)}.copy-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.copy-msg{display:block;color:var(--warn);font-size:14px;margin:-8px 0 12px}
 </style>
 </head>
 <body><main>
@@ -619,5 +623,31 @@ export default defineConfig([
 </blockquote>
 <hr>
 </article>
-</main></body>
+</main><script>(function copyButtons() {
+  document.querySelectorAll('article.guide pre > code[class*="language-"]').forEach(function (code) {
+    var pre = code.parentNode, wrap = document.createElement("div");
+    wrap.className = "code-wrap";
+    pre.parentNode.insertBefore(wrap, pre);
+    wrap.appendChild(pre);
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "copy-btn"; btn.textContent = "복사";
+    btn.setAttribute("aria-label", "코드 복사");
+    wrap.appendChild(btn);
+    btn.addEventListener("click", function () {
+      var text = code.textContent.replace(/[\r\n]+$/, "");
+      function done() { btn.textContent = "복사했습니다"; setTimeout(function () { btn.textContent = "복사"; }, 1500); }
+      function fail() {
+        var r = document.createRange(), t = code.firstChild;
+        if (code.childNodes.length === 1 && t.nodeType === 3) { r.setStart(t, 0); r.setEnd(t, text.length); }
+        else r.selectNodeContents(code);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        var m = wrap.querySelector(".copy-msg");
+        if (!m) { m = document.createElement("span"); m.className = "copy-msg"; m.setAttribute("role", "status"); wrap.appendChild(m); }
+        m.textContent = "자동 복사가 막혀 있습니다 — 글자를 선택해 두었으니 Ctrl + C 로 복사하세요.";
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fail);
+      else fail();
+    });
+  });
+})();</script></body>
 </html>
