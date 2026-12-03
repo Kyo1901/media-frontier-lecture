@@ -202,17 +202,17 @@ export default NewsCard
 <tr>
 <td><code>map</code> 으로 그린 <code>&lt;li&gt;</code> 에 <code>key</code> 가 없음</td>
 <td><code>react(jsx-key)</code> — Missing &quot;key&quot; prop</td>
-<td>5일차</td>
+<td>4일차</td>
 </tr>
 <tr>
 <td><code>if</code> 안에서 <code>useState</code> 를 부름</td>
 <td>🔴 <code>react-hooks(rules-of-hooks)</code> — called conditionally (<strong>빨간 오류</strong>)</td>
-<td>4일차</td>
+<td>3일차</td>
 </tr>
 <tr>
 <td><code>useEffect</code> 의존성 배열에 쓰는 값을 빠뜨림</td>
 <td><code>react-hooks(exhaustive-deps)</code> — missing dependency</td>
-<td>7일차</td>
+<td>6일차</td>
 </tr>
 </tbody></table>
 <ul>
@@ -250,12 +250,12 @@ export default NewsCard
 <tbody><tr>
 <td><strong>⚛️ Components</strong></td>
 <td>화면을 이루는 <strong>컴포넌트 나무</strong>(App → Header · NewsCard …) · 고른 컴포넌트의 <strong>props · state</strong></td>
-<td>🔴 「값이 왜 이렇게 들어갔지?」 — 3일차(props) · 4일차(state)부터</td>
+<td>🔴 「값이 왜 이렇게 들어갔지?」 — 2일차(props) · 3일차(state)부터</td>
 </tr>
 <tr>
 <td><strong>⚛️ Profiler</strong></td>
 <td>무엇이 <strong>몇 번 · 얼마나 오래</strong> 다시 그려졌나 기록</td>
-<td>16일차(성능 · 리렌더)</td>
+<td>15일차(성능 · 리렌더)</td>
 </tr>
 </tbody></table>
 <blockquote>
@@ -275,11 +275,11 @@ export default NewsCard
 </code></pre>
 <p><code>파일:줄:칸</code> → <code>warning</code>(경고) 또는 <code>error</code>(오류) → 규칙 이름 → 설명 순서입니다.</p>
 <blockquote>
-<p>🔴 <code>.oxlintrc.json</code> 은 <strong>지우지 마세요.</strong> 4일차의 Hooks 규칙(<code>react/rules-of-hooks</code>)이 이 파일에 켜져 있습니다.</p>
+<p>🔴 <code>.oxlintrc.json</code> 은 <strong>지우지 마세요.</strong> 3일차의 Hooks 규칙(<code>react/rules-of-hooks</code>)이 이 파일에 켜져 있습니다.</p>
 </blockquote>
 <h3 id="tailwindcss--클래스로-스타일-입히기">tailwindcss — 클래스로 스타일 입히기</h3>
 <blockquote>
-<p>수업에서는 <strong>React 14일차</strong>에 처음 봅니다. 그 뒤로는 <strong>React · Node 과목 · 프로젝트 어디서든</strong> 필요하면 쓰셔도 됩니다.
+<p>수업에서는 <strong>React 13일차</strong>에 처음 봅니다. 그 뒤로는 <strong>React · Node 과목 · 프로젝트 어디서든</strong> 필요하면 쓰셔도 됩니다.
 Node 과목에서 React 화면을 서버에 붙일 때도 그대로 됩니다 — 빌드하면 쓴 클래스가 <code>dist</code> 의 CSS 파일에 들어갑니다.</p>
 </blockquote>
 <p><strong>세 단계</strong>입니다 (Tailwind v4 · Vite 기준 · 실제로 돌려 봤습니다).</p>
@@ -314,7 +314,7 @@ export default defineConfig({
 <pre><code class="language-jsx">&lt;h1 className=&quot;text-3xl font-bold text-blue-600&quot;&gt;뉴스 목록&lt;/h1&gt;
 </code></pre>
 <blockquote>
-<p>🔴 React 에서는 <code>class</code> 가 아니라 <strong><code>className</code></strong> 입니다(2일차).
+<p>🔴 React 에서는 <code>class</code> 가 아니라 <strong><code>className</code></strong> 입니다(1일차).
 🔴 외우지 마세요. <code>className=&quot;</code> 안에서 몇 글자만 치면 <strong>Tailwind IntelliSense 가 후보를 띄우고</strong>, 마우스를 올리면 실제 CSS 를 보여 줍니다.</p>
 </blockquote>
 <h3 id="읽는-법--세-가지-규칙">읽는 법 — 세 가지 규칙</h3>
