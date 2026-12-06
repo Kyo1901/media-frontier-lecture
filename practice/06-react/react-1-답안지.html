@@ -1,0 +1,1237 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>React 연습 답안지 ① (해설 포함) — 미디어 프론티어</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--paper:#121B23;--panel:#1A2630;--line:#2B3B47;--text:#DDE7ED;--muted:#9DB0BE;--accent:#5CC6DE;--warn:#F2C879;
+--sans:"Pretendard Variable",Pretendard,-apple-system,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+--mono:"D2Coding","Cascadia Code",Consolas,"JetBrains Mono",Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font-family:var(--sans);line-height:1.7;font-size:17px}
+main{max-width:920px;margin:0 auto;padding:40px 16px 80px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:34px;margin:6px 0 4px;font-weight:700}h2{font-size:22px;margin:40px 0 14px;font-weight:700;border-bottom:2px solid var(--accent);padding-bottom:6px}
+h3{font-size:19px;margin:28px 0 10px}
+.kicker{color:var(--muted);margin:0;font-size:15px}.sub{color:var(--muted);margin:0}
+.cards{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;height:100%}
+.card:hover{border-color:var(--accent);text-decoration:none}
+.card .t{display:block;color:var(--text);font-weight:600}.card .s{display:block;color:var(--muted);font-size:14px}
+.days{list-style:none;padding:0;margin:0}
+.days li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+.days .when{display:block;color:var(--muted);font-size:14px}
+.days .deck{font-weight:600;font-size:18px}.days .s{display:block;color:var(--muted);font-size:15px}
+.days .labs{display:block;margin-top:6px;font-size:14px;word-break:break-all}
+.note{color:var(--muted);font-size:15px}.next strong{color:var(--warn)}
+footer{margin-top:48px;color:var(--muted);font-size:14px}
+kbd{font-family:var(--mono);border:1px solid var(--line);border-radius:4px;padding:0 5px}
+code{font-family:var(--mono);background:#0C1318;border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:.92em}
+pre{background:#0C1318;border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto}pre code{border:0;padding:0;background:none}
+blockquote{margin:16px 0;padding:8px 16px;border-left:4px solid var(--accent);background:var(--panel);border-radius:0 8px 8px 0}
+table{border-collapse:collapse;width:100%;margin:12px 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}th{background:var(--panel)}
+img{max-width:100%;height:auto;border-radius:6px}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.back{margin:0 0 8px}
+</style>
+</head>
+<body><main>
+<p class="back"><a href="../../index.html">← 처음으로</a> · <a href="react-1.html">풀러 가기</a></p>
+<article class="guide"><h1 id="react-연습-답안지-①-해설-포함">React 연습 답안지 ① (해설 포함)</h1>
+<blockquote>
+<p>총 <strong>20문제</strong> — 초급 7 · 중급 9 · 고급 4 · 번호가 커질수록 어려워집니다
+유형: 결과 예측 3 · 빈칸 채우기 2 · 오류 고치기 6 · 코드 작성 8 · 종합 구현 1</p>
+<p>같은 결과를 내는 다른 코드도 정답입니다. 채점은 쓴 방법이 아니라 <strong>돌려 본 화면 · 결과</strong>를 봅니다.
+아래 정답은 모두 실제 Chrome 에서 검사를 전부 통과하고, 「흔한 오답」은 적힌 검사에서 실제로 걸리는 것을 확인한 것입니다. 고르기 문제의 코드도 실제로 돌려 본 결과입니다.
+오류 문구는 이 연습장(Babel · React 19 개발 빌드)에서 뽑은 글자입니다 — 수업의 Vite 화면은 조금 다를 수 있습니다.</p>
+</blockquote>
+<h2 id="빠른-찾기">빠른 찾기</h2>
+<ul>
+<li><strong>초급</strong>: 1~7번</li>
+<li><strong>중급</strong>: 8~16번</li>
+<li><strong>고급</strong>: 17~20번</li>
+</ul>
+<hr>
+<h2 id="초급">초급</h2>
+<h3 id="문제-1-둘을-하나로-감싸기">문제 1. 둘을 하나로 감싸기</h3>
+<p><em>오류 고치기 · App 화면 · 1일차</em></p>
+<p><strong>문제</strong></p>
+<p>오늘의 책을 소개하는 화면입니다. 그런데 실행하면 화면 대신 오류가 납니다.
+제목 <code>&lt;h1&gt;</code> 과 소개 <code>&lt;p&gt;</code> 가 <strong>둘 다</strong> 보이게 고치시오.</p>
+<p><strong>시작 코드</strong></p>
+<pre><code class="language-jsx">export default function App() {
+  return (
+    &lt;h1&gt;오늘의 책&lt;/h1&gt;
+    &lt;p&gt;바다가 보이는 서점 — 윤하진&lt;/p&gt;
+  );
+}
+</code></pre>
+<p><strong>정답</strong></p>
+<pre><code class="language-jsx">export default function App() {
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;오늘의 책&lt;/h1&gt;
+      &lt;p&gt;바다가 보이는 서점 — 윤하진&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p><strong>해설</strong></p>
+<p>컴포넌트는 <strong>요소 하나</strong>를 돌려줘야 합니다. 형제 둘을 나란히 돌려주면 이 연습장에서는 <code>Adjacent JSX elements must be wrapped in an enclosing tag</code> 오류가 납니다.
+바깥을 <code>&lt;div&gt;</code> 로 감싸거나, 화면에 상자를 하나 더 만들기 싫으면 빈 태그 <code>&lt;&gt;…&lt;/&gt;</code> 로 감쌉니다 — 둘 다 정답입니다.</p>
+<p><strong>검사 항목</strong> (2개)</p>
+<ol>
+<li>제목 h1 「오늘의 책」이 보인다</li>
+<li>소개 p 「바다가 보이는 서점 — 윤하진」도 보인다</li>
+</ol>
+<p><strong>흔한 오답</strong> — 「소개 p 「바다가 보이는 서점 — 윤하진」도 보인다」에서 걸립니다</p>
+<p>오류만 없애려고 <code>&lt;p&gt;</code> 를 지운 경우입니다. 오류는 사라지지만 소개 글도 함께 사라집니다 — 「하나로 감싸라」는 말이지 「하나만 남겨라」가 아닙니다.</p>
+<pre><code class="language-jsx">export default function App() {
+  return (
+    &lt;h1&gt;오늘의 책&lt;/h1&gt;
+  );
+}
+</code></pre>
+<hr>
+<h3 id="문제-2-classname-과-닫는-태그">문제 2. className 과 닫는 태그</h3>
+<p><em>오류 고치기 · App 화면 · 1일차</em></p>
+<p><strong>문제</strong></p>
+<p>책 표지 상자입니다. HTML 에서 옮겨 온 코드라 JSX 규칙 두 가지를 어겼습니다.
+화면이 그려지고, <strong>개발 서버가 경고도 내지 않게</strong> 고치시오(채점기는 개발 경고도 봅니다).</p>
+<p><strong>시작 코드</strong></p>
+<pre><code class="language-jsx">export default function App() {
+  return (
+    &lt;div class=&quot;cover&quot;&gt;
+      &lt;img src=&quot;cover.png&quot; alt=&quot;표지&quot;&gt;
+      &lt;p&gt;별을 세는 과학&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p><strong>정답</strong></p>
+<pre><code class="language-jsx">export default function App() {
+  return (
+    &lt;div className=&quot;cover&quot;&gt;
+      &lt;img src=&quot;cover.png&quot; alt=&quot;표지&quot; /&gt;
+      &lt;p&gt;별을 세는 과학&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p><strong>해설</strong></p>
+<p>JSX 는 HTML 처럼 보이지만 JavaScript 입니다. 그래서 두 가지가 다릅니다.</p>
+<ul>
+<li><code>class</code> 는 JavaScript 의 예약어라 <strong><code>className</code></strong> 으로 씁니다. <code>class</code> 로 쓰면 화면은 그려지지만 개발 서버가 <code>Invalid DOM property</code> 경고(Did you mean className?)를 냅니다.</li>
+<li><code>&lt;img&gt;</code> · <code>&lt;br&gt;</code> · <code>&lt;input&gt;</code> 처럼 내용이 없는 태그도 <strong><code>&lt;img /&gt;</code> 처럼 닫아야</strong> 합니다. 안 닫으면 이 연습장에서는 <code>Unterminated JSX contents</code> 오류로 화면이 아예 안 그려집니다.</li>
+</ul>
+<p><strong>검사 항목</strong> (2개)</p>
+<ol>
+<li>cover 상자 안에 표지 그림과 제목 「별을 세는 과학」이 보인다</li>
+<li>class 경고(Invalid DOM property)가 없다</li>
+</ol>
+<p><strong>흔한 오답</strong> — 「class 경고(Invalid DOM property)가 없다」에서 걸립니다</p>
+<p><code>&lt;img /&gt;</code> 만 닫아 오류를 없앤 경우입니다. 화면은 그려지고 상자에 <code>class</code> 도 붙어 보여서 다 된 것 같지만, 개발 서버는 <code>Invalid DOM property</code> 경고를 냅니다.</p>
+<pre><code class="language-jsx">export default function App() {
+  return (
+    &lt;div class=&quot;cover&quot;&gt;
+      &lt;img src=&quot;cover.png&quot; alt=&quot;표지&quot; /&gt;
+      &lt;p&gt;별을 세는 과학&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<hr>
+<h3 id="문제-3-중괄호로-값-넣기">문제 3. 중괄호로 값 넣기</h3>
+<p><em>빈칸 채우기 · App 화면 · 1일차</em></p>
+<p><strong>문제</strong></p>
+<p>주어진 <code>book</code> 의 제목과 가격을 그리시오. 가격은 쉼표를 넣어 <code>18,000원</code> 처럼 보이게 합니다. 빈칸(<code>___</code>)을 채우시오.
+(채점기는 <code>book</code> 을 다른 책으로 바꿔서도 그려 봅니다 — 글자를 그대로 적으면 걸립니다)</p>
+<p><strong>주어진 코드</strong> — 이미 들어 있습니다(다시 선언하지 마십시오 · import 없이 그대로 씁니다)</p>
+<pre><code class="language-jsx">const book = { title: &quot;별을 세는 과학&quot;, author: &quot;김도현&quot;, price: 18000 };
+</code></pre>
+<p><strong>시작 코드</strong></p>
+<pre><code class="language-jsx">export default function App() {
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;{book.___}&lt;/h2&gt;
+      &lt;p&gt;{book.price.___()}원&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p><strong>정답</strong></p>
+<pre><code class="language-jsx">export default function App() {
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;{book.title}&lt;/h2&gt;
+      &lt;p&gt;{book.price.toLocaleString()}원&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p><strong>해설</strong></p>
+<p>JSX 안의 <strong>중괄호 <code>{ }</code></strong> 자리에는 JavaScript 값이 들어갑니다. <code>{book.title}</code> 은 객체의 <code>title</code> 값, <code>{book.price.toLocaleString()}</code> 은 숫자에 쉼표를 넣은 글자입니다.
+<code>toLocaleString</code> 은 함수라서 <strong>괄호 <code>()</code> 를 붙여 불러야</strong> 합니다 — 빈칸 뒤에 괄호가 이미 있습니다.</p>
+<p><strong>검사 항목</strong> (2개)</p>
+<ol>
+<li>h2 「별을 세는 과학」 · p 「18,000원」</li>
+<li>다른 책(달빛 우체국 · 14000)으로 바꾸면 h2 「달빛 우체국」 · p 「14,000원」</li>
+</ol>
+<p><strong>흔한 오답</strong> — 「다른 책(달빛 우체국 · 14000)으로 바꾸면 h2 「달빛 우체국」 · p 「14,000원」」에서 걸립니다</p>
+<p>화면에 보일 글자를 그대로 적은 경우입니다. 지금 화면은 맞지만, 책이 바뀌면 따라가지 못합니다 — 중괄호는 «값이 바뀌어도 따라가게» 쓰는 것입니다.</p>
+<pre><code class="language-jsx">export default function App() {
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;별을 세는 과학&lt;/h2&gt;
+      &lt;p&gt;18,000원&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<hr>
+<h3 id="문제-4-소문자-컴포넌트는-조용히-사라진다">문제 4. 소문자 컴포넌트는 조용히 사라진다</h3>
+<p><em>오류 고치기 · App 화면 · 1일차</em></p>
+<p><strong>문제</strong></p>
+<p>책 제목을 그리는 컴포넌트를 만들어 <code>App</code> 에서 썼는데, 제목 <code>&lt;h2&gt;</code> 가 화면에 나오지 않습니다. 오류도 나지 않습니다.
+제목 「겨울 기차」가 보이게 고치시오.</p>
+<p><strong>시작 코드</strong></p>
+<pre><code class="language-jsx">function bookTitle() {
+  return &lt;h2&gt;겨울 기차&lt;/h2&gt;;
+}
+
+export default function App() {
+  return (
+    &lt;div&gt;
+      &lt;bookTitle /&gt;
+      &lt;p&gt;이채린 지음&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p><strong>정답</strong></p>
+<pre><code class="language-jsx">function BookTitle() {
+  return &lt;h2&gt;겨울 기차&lt;/h2&gt;;
+}
+
+export default function App() {
+  return (
+    &lt;div&gt;
+      &lt;BookTitle /&gt;
+      &lt;p&gt;이채린 지음&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p><strong>해설</strong></p>
+<p>JSX 는 태그 이름의 <strong>첫 글자</strong>로 둘을 가릅니다 — 소문자(<code>&lt;div&gt;</code> · <code>&lt;bookTitle&gt;</code>)는 HTML 태그, 대문자(<code>&lt;BookTitle&gt;</code>)는 컴포넌트.
+<code>&lt;bookTitle /&gt;</code> 은 브라우저가 모르는 HTML 태그 <code>&lt;booktitle&gt;</code> 로 그려져 <strong>빈 상자</strong>가 됩니다. 오류가 아니라 경고만 나서 화면에서는 조용히 사라진 것처럼 보입니다. 컴포넌트 이름은 대문자로 시작하고, 쓰는 곳도 같은 이름으로 씁니다.</p>
+<p><strong>검사 항목</strong> (2개)</p>
+<ol>
+<li>제목 h2 「겨울 기차」가 보인다</li>
+<li>p 「이채린 지음」도 그대로 보인다</li>
+</ol>
+<p><strong>흔한 오답</strong> — 「제목 h2 「겨울 기차」가 보인다」에서 걸립니다</p>
+<p>함수 이름만 대문자로 바꾸고 <strong>쓰는 곳</strong> <code>&lt;bookTitle /&gt;</code> 은 그대로 둔 경우입니다. JSX 는 쓰는 곳의 첫 글자를 보고 판단하므로 여전히 HTML 태그로 그립니다.</p>
+<pre><code class="language-jsx">function BookTitle() {
+  return &lt;h2&gt;겨울 기차&lt;/h2&gt;;
+}
+
+export default function App() {
+  return (
+    &lt;div&gt;
+      &lt;bookTitle /&gt;
+      &lt;p&gt;이채린 지음&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<hr>
+<h3 id="문제-5-props-받기--구조-분해">문제 5. props 받기 — 구조 분해</h3>
+<p><em>코드 작성 · 컴포넌트 · 2일차</em></p>
+<p><strong>문제</strong></p>
+<p>책 한 권을 그리는 컴포넌트 <code>BookCard</code> 를 만드시오.</p>
+<ul>
+<li>props 로 <code>title</code>(제목)과 <code>author</code>(지은이)를 받습니다 — <strong>구조 분해</strong>로 받으십시오</li>
+<li><code>&lt;li&gt;</code> 안에 <code>&lt;h3&gt;</code> 제목과 <code>&lt;p&gt;</code> 지은이를 그립니다</li>
+</ul>
+<pre><code class="language-jsx">&lt;BookCard title=&quot;겨울 기차&quot; author=&quot;이채린&quot; /&gt;
+</code></pre>
+<p>가 아래처럼 그려져야 합니다.</p>
+<pre><code class="language-html">&lt;li&gt;&lt;h3&gt;겨울 기차&lt;/h3&gt;&lt;p&gt;이채린&lt;/p&gt;&lt;/li&gt;
+</code></pre>
+<p>(채점기가 <code>BookCard</code> 를 여러 props 로 직접 불러 봅니다 — <code>App</code> 은 만들지 않아도 됩니다)</p>
+<p><strong>시작 코드</strong></p>
+<pre><code class="language-jsx">function BookCard() {
+
+}
+</code></pre>
+<p><strong>정답</strong></p>
+<pre><code class="language-jsx">function BookCard({ title, author }) {
+  return (
+    &lt;li&gt;
+      &lt;h3&gt;{title}&lt;/h3&gt;
+      &lt;p&gt;{author}&lt;/p&gt;
+    &lt;/li&gt;
+  );
+}
+</code></pre>
+<p><strong>해설</strong></p>
+<p>React 는 <code>&lt;BookCard title=&quot;…&quot; author=&quot;…&quot; /&gt;</code> 의 속성들을 <strong>객체 하나</strong>(<code>{ title, author }</code>)로 묶어 첫 번째 매개변수로 넘깁니다.
+그래서 <code>function BookCard(props)</code> 로 받아 <code>props.title</code> 로 쓰거나, 처음부터 <code>function BookCard({ title, author })</code> 로 <strong>구조 분해</strong>해 받습니다. 둘 다 같은 결과입니다.</p>
+<p><strong>검사 항목</strong> (2개)</p>
+<ol>
+<li><code>&lt;BookCard title=&quot;겨울 기차&quot; author=&quot;이채린&quot; /&gt;</code> → h3 「겨울 기차」 · p 「이채린」</li>
+<li>다른 props(달빛 우체국 · 한서진)로 부르면 그 글자가 나온다</li>
+</ol>
+<p><strong>흔한 오답</strong> — 「<code>&lt;BookCard title=&quot;겨울 기차&quot; author=&quot;이채린&quot; /&gt;</code> → h3 「겨울 기차」 · p 「이채린」」에서 걸립니다</p>
+<p>보통 함수처럼 매개변수 둘로 받은 경우입니다. React 는 props 를 <strong>객체 하나</strong>로 넘기므로 <code>title</code> 에는 객체 전체가, <code>author</code> 에는 아무것도 들어오지 않습니다 — 객체를 그리려다 오류가 납니다.</p>
+<pre><code class="language-jsx">function BookCard(title, author) {
+  return (
+    &lt;li&gt;
+      &lt;h3&gt;{title}&lt;/h3&gt;
+      &lt;p&gt;{author}&lt;/p&gt;
+    &lt;/li&gt;
+  );
+}
+</code></pre>
+<hr>
+<h3 id="문제-6-따옴표는-글자--중괄호는-값">문제 6. 따옴표는 글자 · 중괄호는 값</h3>
+<p><em>결과 예측 · 하나 고르기 · 2일차</em></p>
+<p><strong>문제</strong></p>
+<p>다음 화면의 두 줄은 각각 무엇으로 보입니까?</p>
+<pre><code class="language-jsx">function Price({ value }) {
+  return &lt;p&gt;{value.toLocaleString()}원&lt;/p&gt;;
+}
+
+export default function App() {
+  return (
+    &lt;div&gt;
+      &lt;Price value=&quot;18000&quot; /&gt;
+      &lt;Price value={18000} /&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p>① <code>18,000원</code> · <code>18,000원</code><br>② <code>18000원</code> · <code>18,000원</code><br>③ <code>18,000원</code> · <code>18000원</code><br>④ 둘 다 오류가 난다</p>
+<p><strong>정답</strong> — ② <code>18000원</code> · <code>18,000원</code></p>
+<p><strong>실제로 돌려 보면</strong></p>
+<pre><code class="language-text">18000원
+18,000원
+</code></pre>
+<p><strong>해설</strong></p>
+<p>JSX 속성에 <strong>따옴표</strong>로 적은 값은 언제나 글자(문자열)이고, <strong>중괄호</strong> 안에 적은 값은 JavaScript 값 그대로입니다.
+숫자 <code>18000</code> 의 <code>toLocaleString()</code> 은 <code>&quot;18,000&quot;</code> 이지만, 글자 <code>&quot;18000&quot;</code> 의 <code>toLocaleString()</code> 은 글자를 그대로 돌려줍니다 — 오류도 나지 않아 눈치채기 어렵습니다. 숫자를 넘길 때는 <code>value={18000}</code> 처럼 중괄호로.</p>
+<p><strong>흔한 오답</strong> — ①</p>
+<p>둘 다 같은 숫자를 넘겼다고 본 경우입니다. 따옴표로 넘긴 <code>&quot;18000&quot;</code> 은 <strong>글자</strong>라서 <code>toLocaleString()</code> 이 쉼표를 넣지 않습니다.</p>
+<hr>
+<h3 id="문제-7-onclick-에는-함수를">문제 7. onClick 에는 함수를</h3>
+<p><em>오류 고치기 · App 화면 · 3일차</em></p>
+<p><strong>문제</strong></p>
+<p>단추를 누를 때마다 「N권」이 하나씩 늘어야 합니다. 그런데 실행하면 화면이 하얗게 비고 오류가 납니다. 고치시오.</p>
+<p><strong>시작 코드</strong></p>
+<pre><code class="language-jsx">import { useState } from &quot;react&quot;;
+
+export default function App() {
+  const [count, setCount] = useState(0);
+  function addOne() {
+    setCount(count + 1);
+  }
+  return (
+    &lt;div&gt;
+      &lt;p&gt;{count}권&lt;/p&gt;
+      &lt;button onClick={addOne()}&gt;한 권 더&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p><strong>정답</strong></p>
+<pre><code class="language-jsx">import { useState } from &quot;react&quot;;
+
+export default function App() {
+  const [count, setCount] = useState(0);
+  function addOne() {
+    setCount(count + 1);
+  }
+  return (
+    &lt;div&gt;
+      &lt;p&gt;{count}권&lt;/p&gt;
+      &lt;button onClick={addOne}&gt;한 권 더&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p><strong>해설</strong></p>
+<p><code>onClick={addOne()}</code> 은 «누르면 부를 함수»가 아니라 <strong>지금 당장 부른 결과</strong>를 넘깁니다. 그리는 도중에 <code>setCount</code> 가 불려 다시 그리고, 또 부르고… 를 반복하다 React 가 <code>Too many re-renders. React limits the number of renders to prevent an infinite loop.</code> 로 멈춥니다.
+<code>onClick={addOne}</code> (함수 자체) 또는 <code>onClick={() =&gt; addOne()}</code> (누르면 부를 화살표 함수) 로 넘깁니다.</p>
+<p><strong>검사 항목</strong> (2개)</p>
+<ol>
+<li>오류 없이 「0권」과 단추가 보인다</li>
+<li>단추를 두 번 누르면 「2권」</li>
+</ol>
+<p><strong>흔한 오답</strong> — 「단추를 두 번 누르면 「2권」」에서 걸립니다</p>
+<p>화살표 함수로 감쌌지만 안에서 <code>addOne</code> 을 <strong>부르지 않은</strong> 경우입니다(<code>addOne()</code> 이 아니라 <code>addOne</code>). 오류는 사라지지만 눌러도 아무 일도 일어나지 않습니다.</p>
+<pre><code class="language-jsx">import { useState } from &quot;react&quot;;
+
+export default function App() {
+  const [count, setCount] = useState(0);
+  function addOne() {
+    setCount(count + 1);
+  }
+  return (
+    &lt;div&gt;
+      &lt;p&gt;{count}권&lt;/p&gt;
+      &lt;button onClick={() =&gt; addOne}&gt;한 권 더&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<hr>
+<h2 id="중급">중급</h2>
+<h3 id="문제-8-수량-고르기--0-아래--재고-위로-못-감">문제 8. 수량 고르기 — 0 아래 · 재고 위로 못 감</h3>
+<p><em>코드 작성 · App 화면 · 3일차</em></p>
+<p><strong>문제</strong></p>
+<p>주어진 <code>book</code> 을 몇 권 살지 고르는 화면을 만드시오.</p>
+<ul>
+<li>차례로 <code>&lt;h2&gt;</code> 제목, <code>-</code> 단추, <code>+</code> 단추, <code>&lt;p&gt;</code> 「N권」 (처음 「0권」)</li>
+<li><code>-</code> 는 0 아래로, <code>+</code> 는 <code>book.stock</code>(재고) 위로 가지 않습니다
+(채점기는 재고가 다른 책으로 바꿔서도 눌러 봅니다)</li>
+</ul>
+<p><strong>주어진 코드</strong> — 이미 들어 있습니다(다시 선언하지 마십시오 · import 없이 그대로 씁니다)</p>
+<pre><code class="language-jsx">const book = { title: &quot;별을 세는 과학&quot;, stock: 2 };
+</code></pre>
+<p><strong>시작 코드</strong></p>
+<pre><code class="language-jsx">import { useState } from &quot;react&quot;;
+
+export default function App() {
+
+}
+</code></pre>
+<p><strong>정답</strong></p>
+<pre><code class="language-jsx">import { useState } from &quot;react&quot;;
+
+export default function App() {
+  const [qty, setQty] = useState(0);
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;{book.title}&lt;/h2&gt;
+      &lt;button onClick={() =&gt; setQty(qty &gt; 0 ? qty - 1 : 0)}&gt;-&lt;/button&gt;
+      &lt;button onClick={() =&gt; setQty(qty &lt; book.stock ? qty + 1 : qty)}&gt;+&lt;/button&gt;
+      &lt;p&gt;{qty}권&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p><strong>해설</strong></p>
+<p>state 를 바꿀 때 <strong>조건을 붙여</strong> 범위를 지킵니다. <code>qty &gt; 0 ? qty - 1 : 0</code> 은 «0보다 클 때만 하나 빼기», <code>qty &lt; book.stock ? qty + 1 : qty</code> 는 «재고보다 작을 때만 하나 더하기» 입니다.
+화면은 언제나 state(<code>qty</code>)를 따라 그려지므로, 범위를 지키는 곳은 <strong>바꾸는 쪽 한 곳</strong>이면 됩니다.</p>
+<p><strong>검사 항목</strong> (3개)</p>
+<ol>
+<li>처음 「0권」 · + 를 한 번 누르면 「1권」</li>
+<li>0권에서 - 를 눌러도 「0권」 그대로</li>
+<li>재고가 3권인 책(숨은 데이터)에서 + 를 다섯 번 눌러도 「3권」에서 멈춘다</li>
+</ol>
+<p><strong>흔한 오답</strong> — 「재고가 3권인 책(숨은 데이터)에서 + 를 다섯 번 눌러도 「3권」에서 멈춘다」에서 걸립니다</p>
+<p>아래쪽(0)만 막고 위쪽(재고)을 잊은 경우입니다. 재고가 2권인데 5권을 고를 수 있게 됩니다.</p>
+<pre><code class="language-jsx">import { useState } from &quot;react&quot;;
+
+export default function App() {
+  const [qty, setQty] = useState(0);
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;{book.title}&lt;/h2&gt;
+      &lt;button onClick={() =&gt; setQty(qty &gt; 0 ? qty - 1 : 0)}&gt;-&lt;/button&gt;
+      &lt;button onClick={() =&gt; setQty(qty + 1)}&gt;+&lt;/button&gt;
+      &lt;p&gt;{qty}권&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<hr>
+<h3 id="문제-9-두-번-불러도-한-번">문제 9. 두 번 불러도 한 번</h3>
+<p><em>결과 예측 · 하나 고르기 · 3일차</em></p>
+<p><strong>문제</strong></p>
+<p>「두 권 담기」 단추를 <strong>한 번</strong> 누르면 <code>&lt;p&gt;</code> 에 보이는 숫자는?</p>
+<pre><code class="language-jsx">import { useState } from &quot;react&quot;;
+
+export default function App() {
+  const [count, setCount] = useState(0);
+  function addTwo() {
+    setCount(count + 1);
+    setCount(count + 1);
+  }
+  return (
+    &lt;div&gt;
+      &lt;p&gt;{count}&lt;/p&gt;
+      &lt;button onClick={addTwo}&gt;두 권 담기&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p>① <code>0</code><br>② <code>1</code><br>③ <code>2</code><br>④ 오류가 난다</p>
+<p><strong>정답</strong> — ② <code>1</code></p>
+<p><strong>실제로 돌려 보면</strong></p>
+<pre><code class="language-text">1
+</code></pre>
+<p><strong>해설</strong></p>
+<p><code>count</code> 는 이번에 그릴 때 찍어 둔 <strong>사진</strong> 같은 값입니다. <code>addTwo</code> 안에서 <code>count</code> 는 끝까지 0 이라, 두 줄 다 <code>setCount(0 + 1)</code> — 「1로 바꿔라」를 두 번 말한 것과 같습니다.
+앞의 결과에 이어서 더하려면 <strong>함수</strong>를 넘깁니다 — <code>setCount((c) =&gt; c + 1)</code> 를 두 번 부르면 2 가 됩니다.</p>
+<p><strong>흔한 오답</strong> — ③</p>
+<p><code>setCount</code> 를 두 번 불렀으니 2 라고 본 경우입니다. 두 줄 모두 <strong>같은 <code>count</code>(0)</strong> 를 보고 <code>0 + 1</code> 을 넣습니다.</p>
+<hr>
+<h3 id="문제-10-자식이-부모에게-알리기">문제 10. 자식이 부모에게 알리기</h3>
+<p><em>코드 작성 · App 화면 · 3일차</em></p>
+<p><strong>문제</strong></p>
+<p>좋아요 단추 컴포넌트 <code>LikeButton</code> 을 두 번 쓰고, 두 단추를 누른 횟수의 <strong>합계</strong>를 <code>App</code> 이 보여 주게 하시오.</p>
+<ul>
+<li><code>LikeButton</code> 은 props <code>label</code>(단추 글자)과 <code>onLike</code>(누르면 부를 함수)를 받아 <code>&lt;button&gt;</code> 하나를 그립니다</li>
+<li><code>App</code> 은 「표지가 좋아요」 · 「내용이 좋아요」 두 단추와 <code>&lt;p&gt;</code> 「좋아요 N」 을 그립니다(처음 「좋아요 0」)</li>
+</ul>
+<p><strong>시작 코드</strong></p>
+<pre><code class="language-jsx">import { useState } from &quot;react&quot;;
+
+function LikeButton({ label, onLike }) {
+
+}
+
+export default function App() {
+
+}
+</code></pre>
+<p><strong>정답</strong></p>
+<pre><code class="language-jsx">import { useState } from &quot;react&quot;;
+
+function LikeButton({ label, onLike }) {
+  return &lt;button onClick={onLike}&gt;{label}&lt;/button&gt;;
+}
+
+export default function App() {
+  const [total, setTotal] = useState(0);
+  return (
+    &lt;div&gt;
+      &lt;LikeButton label=&quot;표지가 좋아요&quot; onLike={() =&gt; setTotal(total + 1)} /&gt;
+      &lt;LikeButton label=&quot;내용이 좋아요&quot; onLike={() =&gt; setTotal(total + 1)} /&gt;
+      &lt;p&gt;좋아요 {total}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p><strong>해설</strong></p>
+<p>여러 컴포넌트가 함께 보는 값은 <strong>그 컴포넌트들의 부모</strong>에 state 로 둡니다(필요한 가장 위).
+자식은 그 값을 바꿀 수 없으니, 부모가 <strong>바꾸는 함수를 props 로 내려 주고</strong> 자식은 «눌렸다»는 사실만 알립니다(<code>onLike</code>). 데이터는 위에서 아래로, 알림은 아래에서 위로 — 한 방향입니다.</p>
+<p><strong>검사 항목</strong> (2개)</p>
+<ol>
+<li>단추 둘(「표지가 좋아요」 · 「내용이 좋아요」)과 「좋아요 0」</li>
+<li>두 단추를 하나씩 누르면 「좋아요 2」</li>
+</ol>
+<p><strong>흔한 오답</strong> — 「두 단추를 하나씩 누르면 「좋아요 2」」에서 걸립니다</p>
+<p>숫자(state)를 <strong>자식 안에</strong> 둔 경우입니다. 단추마다 제 숫자는 늘지만 부모 <code>App</code> 은 그 숫자를 볼 수 없어 합계가 늘 0 입니다.</p>
+<pre><code class="language-jsx">import { useState } from &quot;react&quot;;
+
+function LikeButton({ label }) {
+  const [count, setCount] = useState(0);
+  return &lt;button onClick={() =&gt; setCount(count + 1)}&gt;{label} {count}&lt;/button&gt;;
+}
+
+export default function App() {
+  const total = 0;
+  return (
+    &lt;div&gt;
+      &lt;LikeButton label=&quot;표지가 좋아요&quot; /&gt;
+      &lt;LikeButton label=&quot;내용이 좋아요&quot; /&gt;
+      &lt;p&gt;좋아요 {total}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<hr>
+<h3 id="문제-11-찜-켜고-끄기">문제 11. 「찜」 켜고 끄기</h3>
+<p><em>코드 작성 · App 화면 · 3일차</em></p>
+<p><strong>문제</strong></p>
+<p>누를 때마다 켜졌다 꺼졌다 하는 찜 단추를 만드시오.</p>
+<ul>
+<li>꺼져 있을 때 <code>☆ 찜</code> · 켜져 있을 때 <code>★ 찜함</code> (처음은 꺼짐)</li>
+<li>단추(<code>&lt;button&gt;</code>) 하나만 그립니다</li>
+</ul>
+<p><strong>시작 코드</strong></p>
+<pre><code class="language-jsx">import { useState } from &quot;react&quot;;
+
+export default function App() {
+
+}
+</code></pre>
+<p><strong>정답</strong></p>
+<pre><code class="language-jsx">import { useState } from &quot;react&quot;;
+
+export default function App() {
+  const [saved, setSaved] = useState(false);
+  return (
+    &lt;button onClick={() =&gt; setSaved(!saved)}&gt;
+      {saved ? &quot;★ 찜함&quot; : &quot;☆ 찜&quot;}
+    &lt;/button&gt;
+  );
+}
+</code></pre>
+<p><strong>해설</strong></p>
+<p>켜고 끄는 값은 <strong>불리언 state</strong> 하나로 충분합니다. 누를 때마다 <code>!saved</code>(지금의 반대)로 바꾸고, 화면 글자는 삼항 연산자로 그 값에 따라 고릅니다.
+<code>setSaved((s) =&gt; !s)</code> 로 써도 같습니다.</p>
+<p><strong>검사 항목</strong> (3개)</p>
+<ol>
+<li>처음 「☆ 찜」 · 한 번 누르면 「★ 찜함」</li>
+<li>두 번 누르면 다시 「☆ 찜」</li>
+<li>세 번 누르면 「★ 찜함」</li>
+</ol>
+<p><strong>흔한 오답</strong> — 「두 번 누르면 다시 「☆ 찜」」에서 걸립니다</p>
+<p>누르면 <code>true</code> 로만 바꾸는 경우입니다. 처음 한 번은 켜지지만 다시 눌러도 꺼지지 않습니다.</p>
+<pre><code class="language-jsx">import { useState } from &quot;react&quot;;
+
+export default function App() {
+  const [saved, setSaved] = useState(false);
+  return (
+    &lt;button onClick={() =&gt; setSaved(true)}&gt;
+      {saved ? &quot;★ 찜함&quot; : &quot;☆ 찜&quot;}
+    &lt;/button&gt;
+  );
+}
+</code></pre>
+<hr>
+<h3 id="문제-12-목록-그리기--map-과-key">문제 12. 목록 그리기 — map 과 key</h3>
+<p><em>코드 작성 · App 화면 · 4일차</em></p>
+<p><strong>문제</strong></p>
+<p>주어진 <code>BOOKS</code> 의 책마다 <code>&lt;li&gt;</code> 하나를 <code>&lt;ul&gt;</code> 안에 그리시오. 글자는 <code>제목 · 지은이</code> 입니다.</p>
+<pre><code class="language-text">바다가 보이는 서점 · 윤하진
+오늘도 걷습니다 · 박서윤
+…
+</code></pre>
+<ul>
+<li>개발 서버가 경고를 내지 않게 그리십시오(채점기는 개발 경고도 봅니다)</li>
+<li>(채점기는 <code>BOOKS</code> 를 다른 책들로 바꿔서도 그려 봅니다)</li>
+</ul>
+<p><strong>주어진 코드</strong> — 이미 들어 있습니다(다시 선언하지 마십시오 · import 없이 그대로 씁니다)</p>
+<pre><code class="language-jsx">const BOOKS = [
+  { id: 1, title: &quot;바다가 보이는 서점&quot;, author: &quot;윤하진&quot;, genre: &quot;소설&quot;, price: 15000, stock: 4 },
+  { id: 2, title: &quot;오늘도 걷습니다&quot;, author: &quot;박서윤&quot;, genre: &quot;에세이&quot;, price: 13500, stock: 0 },
+  { id: 3, title: &quot;별을 세는 과학&quot;, author: &quot;김도현&quot;, genre: &quot;과학&quot;, price: 18000, stock: 2 },
+  { id: 4, title: &quot;겨울 기차&quot;, author: &quot;이채린&quot;, genre: &quot;소설&quot;, price: 16500, stock: 7 },
+  { id: 5, title: &quot;작은 부엌 일기&quot;, author: &quot;정민호&quot;, genre: &quot;에세이&quot;, price: 12000, stock: 3 },
+];
+</code></pre>
+<p><strong>시작 코드</strong></p>
+<pre><code class="language-jsx">export default function App() {
+  return &lt;ul&gt;&lt;/ul&gt;;
+}
+</code></pre>
+<p><strong>정답</strong></p>
+<pre><code class="language-jsx">export default function App() {
+  return (
+    &lt;ul&gt;
+      {BOOKS.map((book) =&gt; (
+        &lt;li key={book.id}&gt;{book.title} · {book.author}&lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+}
+</code></pre>
+<p><strong>해설</strong></p>
+<p>배열을 화면에 그릴 때는 <code>map</code> 으로 <strong>요소의 배열</strong>을 만들어 중괄호 안에 넣습니다.
+<code>map</code> 으로 만든 요소에는 <code>key</code> 를 붙입니다 — React 가 다음 번에 그릴 때 «어느 줄이 어느 줄인지» 알아보는 이름표입니다. 데이터의 <code>id</code> 처럼 <strong>바뀌지 않는 고유한 값</strong>을 씁니다(배열 번호 <code>index</code> 는 순서가 바뀌면 이름표가 어긋납니다).</p>
+<p><strong>검사 항목</strong> (3개)</p>
+<ol>
+<li>책 5권이 li 5개로 · 첫 줄 「바다가 보이는 서점 · 윤하진」</li>
+<li>다른 책 3권(숨은 데이터)으로 바꿔도 그 책들이 그려진다</li>
+<li>key 경고가 없다</li>
+</ol>
+<p><strong>흔한 오답</strong> — 「key 경고가 없다」에서 걸립니다</p>
+<p><code>key</code> 를 빠뜨린 경우입니다. 화면은 똑같이 그려지지만 개발 서버가 콘솔에 <code>Each child in a list should have a unique &quot;key&quot; prop.</code> 를 띄웁니다 — 화면만 보고 넘어가기 쉽습니다.</p>
+<pre><code class="language-jsx">export default function App() {
+  return (
+    &lt;ul&gt;
+      {BOOKS.map((book) =&gt; (
+        &lt;li&gt;{book.title} · {book.author}&lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+}
+</code></pre>
+<hr>
+<h3 id="문제-13-중괄호를-쓰면-return-이-필요하다">문제 13. 중괄호를 쓰면 return 이 필요하다</h3>
+<p><em>오류 고치기 · App 화면 · 4일차</em></p>
+<p><strong>문제</strong></p>
+<p>책 제목 목록을 그리려 했는데 <code>&lt;ul&gt;</code> 이 텅 비어 나옵니다. 오류도 없습니다.
+제목 5개가 보이고, <strong>개발 경고도 나지 않게</strong> 고치시오.</p>
+<p><strong>주어진 코드</strong> — 이미 들어 있습니다(다시 선언하지 마십시오 · import 없이 그대로 씁니다)</p>
+<pre><code class="language-jsx">const BOOKS = [
+  { id: 1, title: &quot;바다가 보이는 서점&quot;, author: &quot;윤하진&quot;, genre: &quot;소설&quot;, price: 15000, stock: 4 },
+  { id: 2, title: &quot;오늘도 걷습니다&quot;, author: &quot;박서윤&quot;, genre: &quot;에세이&quot;, price: 13500, stock: 0 },
+  { id: 3, title: &quot;별을 세는 과학&quot;, author: &quot;김도현&quot;, genre: &quot;과학&quot;, price: 18000, stock: 2 },
+  { id: 4, title: &quot;겨울 기차&quot;, author: &quot;이채린&quot;, genre: &quot;소설&quot;, price: 16500, stock: 7 },
+  { id: 5, title: &quot;작은 부엌 일기&quot;, author: &quot;정민호&quot;, genre: &quot;에세이&quot;, price: 12000, stock: 3 },
+];
+</code></pre>
+<p><strong>시작 코드</strong></p>
+<pre><code class="language-jsx">export default function App() {
+  return (
+    &lt;ul&gt;
+      {BOOKS.map((book) =&gt; {
+        &lt;li key={book.id}&gt;{book.title}&lt;/li&gt;;
+      })}
+    &lt;/ul&gt;
+  );
+}
+</code></pre>
+<p><strong>정답</strong></p>
+<pre><code class="language-jsx">export default function App() {
+  return (
+    &lt;ul&gt;
+      {BOOKS.map((book) =&gt; {
+        return &lt;li key={book.id}&gt;{book.title}&lt;/li&gt;;
+      })}
+    &lt;/ul&gt;
+  );
+}
+</code></pre>
+<p><strong>해설</strong></p>
+<p>화살표 함수의 몸통을 <strong>중괄호 <code>{ }</code></strong> 로 쓰면 <code>return</code> 을 적어야 값을 돌려줍니다. 안 적으면 <code>undefined</code> 를 돌려줘 아무것도 그려지지 않습니다 — 오류가 아니라서 더 헷갈립니다.
+<strong>소괄호 <code>( )</code></strong> 로 감싸면 그 안의 값이 바로 돌려집니다(<code>(book) =&gt; (&lt;li …&gt;…&lt;/li&gt;)</code>). 두 모양 다 정답이고, <code>key</code> 는 어느 쪽이든 <code>map</code> 이 만든 바깥 요소에 붙입니다.</p>
+<p><strong>검사 항목</strong> (2개)</p>
+<ol>
+<li>li 5개 · 첫 줄 「바다가 보이는 서점」</li>
+<li>key 경고가 없다</li>
+</ol>
+<p><strong>흔한 오답</strong> — 「key 경고가 없다」에서 걸립니다</p>
+<p><code>return</code> 을 넣어 목록은 살렸지만 고치는 김에 <code>key</code> 를 지운 경우입니다. 화면은 맞는데 개발 서버가 key 경고를 냅니다.</p>
+<pre><code class="language-jsx">export default function App() {
+  return (
+    &lt;ul&gt;
+      {BOOKS.map((book) =&gt; {
+        return &lt;li&gt;{book.title}&lt;/li&gt;;
+      })}
+    &lt;/ul&gt;
+  );
+}
+</code></pre>
+<hr>
+<h3 id="문제-14--가-0-을-찍는다">문제 14. &amp;&amp; 가 0 을 찍는다</h3>
+<p><em>오류 고치기 · App 화면 · 4일차</em></p>
+<p><strong>문제</strong></p>
+<p>장바구니가 비어 있으면 「담기」 단추만 보여야 하는데, 단추 옆에 <strong><code>0</code></strong> 이 찍혀 나옵니다.</p>
+<ul>
+<li>비어 있을 때: 단추만</li>
+<li>담으면: <code>&lt;p&gt;</code> 「N권 담음」
+이 되게 고치시오.</li>
+</ul>
+<p><strong>시작 코드</strong></p>
+<pre><code class="language-jsx">import { useState } from &quot;react&quot;;
+
+export default function App() {
+  const [cart, setCart] = useState([]);
+  return (
+    &lt;div&gt;
+      &lt;button onClick={() =&gt; setCart([...cart, &quot;겨울 기차&quot;])}&gt;담기&lt;/button&gt;
+      {cart.length &amp;&amp; &lt;p&gt;{cart.length}권 담음&lt;/p&gt;}
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p><strong>정답</strong></p>
+<pre><code class="language-jsx">import { useState } from &quot;react&quot;;
+
+export default function App() {
+  const [cart, setCart] = useState([]);
+  return (
+    &lt;div&gt;
+      &lt;button onClick={() =&gt; setCart([...cart, &quot;겨울 기차&quot;])}&gt;담기&lt;/button&gt;
+      {cart.length &gt; 0 &amp;&amp; &lt;p&gt;{cart.length}권 담음&lt;/p&gt;}
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p><strong>해설</strong></p>
+<p><code>A &amp;&amp; B</code> 는 A 가 «거짓 같은 값»이면 <strong>A 를 그대로</strong> 돌려줍니다. <code>cart.length</code> 가 0 이면 결과는 <code>false</code> 가 아니라 숫자 <code>0</code> 이고, React 는 <code>false</code> · <code>null</code> · <code>undefined</code> 는 안 그리지만 <strong>숫자 0 은 그립니다.</strong>
+그래서 왼쪽을 진짜 불리언으로 만듭니다 — <code>cart.length &gt; 0 &amp;&amp; …</code>. 삼항으로 쓸 때는 «아닐 때» 자리에 <code>null</code> 을 둡니다.</p>
+<p><strong>검사 항목</strong> (2개)</p>
+<ol>
+<li>빈 장바구니에는 단추 글자 「담기」만 보인다(「0」 없음)</li>
+<li>두 번 담으면 「2권 담음」</li>
+</ol>
+<p><strong>흔한 오답</strong> — 「빈 장바구니에는 단추 글자 「담기」만 보인다(「0」 없음)」에서 걸립니다</p>
+<p>삼항으로 바꾸면서 «아닐 때» 자리에 <code>0</code> 을 그대로 둔 경우입니다. 0 도 숫자라서 React 는 화면에 그립니다 — 아무것도 안 그리려면 <code>null</code> 입니다.</p>
+<pre><code class="language-jsx">import { useState } from &quot;react&quot;;
+
+export default function App() {
+  const [cart, setCart] = useState([]);
+  return (
+    &lt;div&gt;
+      &lt;button onClick={() =&gt; setCart([...cart, &quot;겨울 기차&quot;])}&gt;담기&lt;/button&gt;
+      {cart.length &gt; 0 ? &lt;p&gt;{cart.length}권 담음&lt;/p&gt; : 0}
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<hr>
+<h3 id="문제-15-비었을-때-그리기">문제 15. 비었을 때 그리기</h3>
+<p><em>코드 작성 · App 화면 · 4일차</em></p>
+<p><strong>문제</strong></p>
+<p>장르를 골라 그 장르의 책만 보여 주는 화면을 만드시오.</p>
+<ul>
+<li>장르 단추 셋 <code>소설</code> · <code>에세이</code> · <code>과학</code> (처음 고른 장르는 <code>소설</code>)</li>
+<li>고른 장르의 책 제목을 <code>&lt;ul&gt;</code> 의 <code>&lt;li&gt;</code> 로 그립니다</li>
+<li>그 장르의 책이 없으면 목록 대신 <code>&lt;p&gt;</code> 「이 장르의 책이 없습니다」
+(채점기는 <code>BOOKS</code> 를 다른 책들로 바꿔서도 눌러 봅니다)</li>
+</ul>
+<p><strong>주어진 코드</strong> — 이미 들어 있습니다(다시 선언하지 마십시오 · import 없이 그대로 씁니다)</p>
+<pre><code class="language-jsx">const BOOKS = [
+  { id: 1, title: &quot;바다가 보이는 서점&quot;, author: &quot;윤하진&quot;, genre: &quot;소설&quot;, price: 15000, stock: 4 },
+  { id: 2, title: &quot;오늘도 걷습니다&quot;, author: &quot;박서윤&quot;, genre: &quot;에세이&quot;, price: 13500, stock: 0 },
+  { id: 3, title: &quot;별을 세는 과학&quot;, author: &quot;김도현&quot;, genre: &quot;과학&quot;, price: 18000, stock: 2 },
+  { id: 4, title: &quot;겨울 기차&quot;, author: &quot;이채린&quot;, genre: &quot;소설&quot;, price: 16500, stock: 7 },
+  { id: 5, title: &quot;작은 부엌 일기&quot;, author: &quot;정민호&quot;, genre: &quot;에세이&quot;, price: 12000, stock: 3 },
+];
+</code></pre>
+<p><strong>시작 코드</strong></p>
+<pre><code class="language-jsx">import { useState } from &quot;react&quot;;
+
+export default function App() {
+
+}
+</code></pre>
+<p><strong>정답</strong></p>
+<pre><code class="language-jsx">import { useState } from &quot;react&quot;;
+
+const GENRES = [&quot;소설&quot;, &quot;에세이&quot;, &quot;과학&quot;];
+
+export default function App() {
+  const [genre, setGenre] = useState(&quot;소설&quot;);
+  const list = BOOKS.filter((book) =&gt; book.genre === genre);
+  return (
+    &lt;div&gt;
+      {GENRES.map((g) =&gt; (
+        &lt;button key={g} onClick={() =&gt; setGenre(g)}&gt;{g}&lt;/button&gt;
+      ))}
+      {list.length === 0 ? (
+        &lt;p&gt;이 장르의 책이 없습니다&lt;/p&gt;
+      ) : (
+        &lt;ul&gt;
+          {list.map((book) =&gt; (
+            &lt;li key={book.id}&gt;{book.title}&lt;/li&gt;
+          ))}
+        &lt;/ul&gt;
+      )}
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p><strong>해설</strong></p>
+<p>거른 결과(<code>list</code>)를 먼저 만들어 두고, <strong>길이로 갈라</strong> 그립니다 — 0 이면 안내 문구, 아니면 목록. 삼항 연산자 하나로 «두 화면 중 하나»를 고릅니다.
+데이터가 바뀌면 «없는 경우»가 언제든 생깁니다. 빈 화면 대신 무엇을 보여 줄지 정해 두는 것이 화면 설계의 한 부분입니다.</p>
+<p><strong>검사 항목</strong> (3개)</p>
+<ol>
+<li>처음(소설) — 「바다가 보이는 서점」 · 「겨울 기차」</li>
+<li>「에세이」 단추를 누르면 「오늘도 걷습니다」 · 「작은 부엌 일기」</li>
+<li>다른 책들(숨은 데이터) — 처음(소설) 「달빛 우체국」 · 「에세이」는 「느리게 사는 법」 · 「고양이와 사는 집」 · 과학 책이 없으니 「과학」은 목록 대신 「이 장르의 책이 없습니다」</li>
+</ol>
+<p><strong>흔한 오답</strong> — 「다른 책들(숨은 데이터) — 처음(소설) 「달빛 우체국」 · 「에세이」는 「느리게 사는 법」 · 「고양이와 사는 집」 · 과학 책이 없으니 「과학」은 목록 대신 「이 장르의 책이 없습니다」」에서 걸립니다</p>
+<p>지금 데이터에는 장르마다 책이 있어서 빈 목록을 볼 일이 없습니다. 그래서 «없을 때»를 잊기 쉽습니다 — 화면에 빈 칸만 남습니다.</p>
+<pre><code class="language-jsx">import { useState } from &quot;react&quot;;
+
+const GENRES = [&quot;소설&quot;, &quot;에세이&quot;, &quot;과학&quot;];
+
+export default function App() {
+  const [genre, setGenre] = useState(&quot;소설&quot;);
+  const list = BOOKS.filter((book) =&gt; book.genre === genre);
+  return (
+    &lt;div&gt;
+      {GENRES.map((g) =&gt; (
+        &lt;button key={g} onClick={() =&gt; setGenre(g)}&gt;{g}&lt;/button&gt;
+      ))}
+      &lt;ul&gt;
+        {list.map((book) =&gt; (
+          &lt;li key={book.id}&gt;{book.title}&lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<hr>
+<h3 id="문제-16-재고-있는-책만">문제 16. 재고 있는 책만</h3>
+<p><em>빈칸 채우기 · App 화면 · 4일차</em></p>
+<p><strong>문제</strong></p>
+<p>재고(<code>stock</code>)가 <strong>1권 이상</strong>인 책만 <code>제목 · N권</code> 으로 그리시오. 빈칸(<code>___</code>)을 채우시오.
+(채점기는 <code>BOOKS</code> 를 다른 책들로 바꿔서도 그려 봅니다)</p>
+<p><strong>주어진 코드</strong> — 이미 들어 있습니다(다시 선언하지 마십시오 · import 없이 그대로 씁니다)</p>
+<pre><code class="language-jsx">const BOOKS = [
+  { id: 1, title: &quot;바다가 보이는 서점&quot;, author: &quot;윤하진&quot;, genre: &quot;소설&quot;, price: 15000, stock: 4 },
+  { id: 2, title: &quot;오늘도 걷습니다&quot;, author: &quot;박서윤&quot;, genre: &quot;에세이&quot;, price: 13500, stock: 0 },
+  { id: 3, title: &quot;별을 세는 과학&quot;, author: &quot;김도현&quot;, genre: &quot;과학&quot;, price: 18000, stock: 2 },
+  { id: 4, title: &quot;겨울 기차&quot;, author: &quot;이채린&quot;, genre: &quot;소설&quot;, price: 16500, stock: 7 },
+  { id: 5, title: &quot;작은 부엌 일기&quot;, author: &quot;정민호&quot;, genre: &quot;에세이&quot;, price: 12000, stock: 3 },
+];
+</code></pre>
+<p><strong>시작 코드</strong></p>
+<pre><code class="language-jsx">export default function App() {
+  const visible = BOOKS.filter((book) =&gt; book.stock ___ 0);
+  return (
+    &lt;ul&gt;
+      {visible.___((book) =&gt; (
+        &lt;li key={book.id}&gt;{book.title} · {book.stock}권&lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+}
+</code></pre>
+<p><strong>정답</strong></p>
+<pre><code class="language-jsx">export default function App() {
+  const visible = BOOKS.filter((book) =&gt; book.stock &gt; 0);
+  return (
+    &lt;ul&gt;
+      {visible.map((book) =&gt; (
+        &lt;li key={book.id}&gt;{book.title} · {book.stock}권&lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+}
+</code></pre>
+<p><strong>해설</strong></p>
+<p><strong>거르고(<code>filter</code>) → 그린다(<code>map</code>)</strong> 는 두 단계로 나누면 읽기 쉽습니다. <code>filter</code> 는 조건이 참인 것만 남긴 <strong>새 배열</strong>을 돌려주고, 그 배열을 <code>map</code> 으로 그립니다.
+「1권 이상」은 <code>&gt; 0</code> 또는 <code>&gt;= 1</code> 입니다. <code>&gt;= 0</code> 은 모든 책이 통과합니다(재고가 음수일 수는 없으니까요).</p>
+<p><strong>검사 항목</strong> (2개)</p>
+<ol>
+<li>재고 0 인 「오늘도 걷습니다」는 빠지고 4권이 보인다</li>
+<li>다른 책들(숨은 데이터)로 바꾸면 「달빛 우체국 · 1권」 · 「느리게 사는 법 · 5권」</li>
+</ol>
+<p><strong>흔한 오답</strong> — 「재고 0 인 「오늘도 걷습니다」는 빠지고 4권이 보인다」에서 걸립니다</p>
+<p><code>&gt;=</code> 를 쓰면 재고 0 인 책도 «0 이상»이라 통과합니다. 「오늘도 걷습니다 · 0권」이 그대로 남습니다.</p>
+<pre><code class="language-jsx">export default function App() {
+  const visible = BOOKS.filter((book) =&gt; book.stock &gt;= 0);
+  return (
+    &lt;ul&gt;
+      {visible.map((book) =&gt; (
+        &lt;li key={book.id}&gt;{book.title} · {book.stock}권&lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+}
+</code></pre>
+<hr>
+<h2 id="고급">고급</h2>
+<h3 id="문제-17-고른-단추-표시">문제 17. 고른 단추 표시</h3>
+<p><em>코드 작성 · App 화면 · 4일차</em></p>
+<p><strong>문제</strong></p>
+<p>장르 단추로 책을 거르고, <strong>지금 고른 단추</strong>에만 <code>className=&quot;on&quot;</code> 을 붙이시오.</p>
+<ul>
+<li>단추 넷: <code>전체</code> · <code>소설</code> · <code>에세이</code> · <code>과학</code> (처음은 <code>전체</code>)</li>
+<li><code>전체</code> 면 모든 책, 아니면 그 장르의 책 제목을 <code>&lt;ul&gt;</code> 의 <code>&lt;li&gt;</code> 로
+(채점기는 <code>BOOKS</code> 를 다른 책들로 바꿔서도 눌러 봅니다)</li>
+</ul>
+<p><strong>주어진 코드</strong> — 이미 들어 있습니다(다시 선언하지 마십시오 · import 없이 그대로 씁니다)</p>
+<pre><code class="language-jsx">const BOOKS = [
+  { id: 1, title: &quot;바다가 보이는 서점&quot;, author: &quot;윤하진&quot;, genre: &quot;소설&quot;, price: 15000, stock: 4 },
+  { id: 2, title: &quot;오늘도 걷습니다&quot;, author: &quot;박서윤&quot;, genre: &quot;에세이&quot;, price: 13500, stock: 0 },
+  { id: 3, title: &quot;별을 세는 과학&quot;, author: &quot;김도현&quot;, genre: &quot;과학&quot;, price: 18000, stock: 2 },
+  { id: 4, title: &quot;겨울 기차&quot;, author: &quot;이채린&quot;, genre: &quot;소설&quot;, price: 16500, stock: 7 },
+  { id: 5, title: &quot;작은 부엌 일기&quot;, author: &quot;정민호&quot;, genre: &quot;에세이&quot;, price: 12000, stock: 3 },
+];
+</code></pre>
+<p><strong>시작 코드</strong></p>
+<pre><code class="language-jsx">import { useState } from &quot;react&quot;;
+
+const GENRES = [&quot;전체&quot;, &quot;소설&quot;, &quot;에세이&quot;, &quot;과학&quot;];
+
+export default function App() {
+
+}
+</code></pre>
+<p><strong>정답</strong></p>
+<pre><code class="language-jsx">import { useState } from &quot;react&quot;;
+
+const GENRES = [&quot;전체&quot;, &quot;소설&quot;, &quot;에세이&quot;, &quot;과학&quot;];
+
+export default function App() {
+  const [genre, setGenre] = useState(&quot;전체&quot;);
+  const list = genre === &quot;전체&quot; ? BOOKS : BOOKS.filter((book) =&gt; book.genre === genre);
+  return (
+    &lt;div&gt;
+      {GENRES.map((g) =&gt; (
+        &lt;button key={g} className={g === genre ? &quot;on&quot; : &quot;&quot;} onClick={() =&gt; setGenre(g)}&gt;
+          {g}
+        &lt;/button&gt;
+      ))}
+      &lt;ul&gt;
+        {list.map((book) =&gt; (
+          &lt;li key={book.id}&gt;{book.title}&lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p><strong>해설</strong></p>
+<p>「무엇을 골랐나」는 state 하나(<code>genre</code>)입니다. 거른 목록도, 단추의 표시도 <strong>그 하나에서 계산</strong>합니다 — 단추마다 <code>g === genre ? &quot;on&quot; : &quot;&quot;</code>.
+표시를 위한 state 를 따로 두면(예: 단추마다 켜짐 여부) 목록과 표시가 어긋나기 쉽습니다.</p>
+<p><strong>검사 항목</strong> (3개)</p>
+<ol>
+<li>처음 — on 은 「전체」 하나 · li 5개</li>
+<li>「과학」을 누르면 on 은 「과학」 하나 · li 「별을 세는 과학」</li>
+<li>다른 책들(숨은 데이터)에서 「에세이」 → 「느리게 사는 법」 · 「고양이와 사는 집」</li>
+</ol>
+<p><strong>흔한 오답</strong> — 「「과학」을 누르면 on 은 「과학」 하나 · li 「별을 세는 과학」」에서 걸립니다</p>
+<p>단추마다 <code>className=&quot;on&quot;</code> 을 그대로 붙인 경우입니다. 목록은 잘 걸러지지만 <strong>모든 단추</strong>가 고른 것처럼 보입니다 — 표시도 state 를 따라가야 합니다.</p>
+<pre><code class="language-jsx">import { useState } from &quot;react&quot;;
+
+const GENRES = [&quot;전체&quot;, &quot;소설&quot;, &quot;에세이&quot;, &quot;과학&quot;];
+
+export default function App() {
+  const [genre, setGenre] = useState(&quot;전체&quot;);
+  const list = genre === &quot;전체&quot; ? BOOKS : BOOKS.filter((book) =&gt; book.genre === genre);
+  return (
+    &lt;div&gt;
+      {GENRES.map((g) =&gt; (
+        &lt;button key={g} className=&quot;on&quot; onClick={() =&gt; setGenre(g)}&gt;
+          {g}
+        &lt;/button&gt;
+      ))}
+      &lt;ul&gt;
+        {list.map((book) =&gt; (
+          &lt;li key={book.id}&gt;{book.title}&lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<hr>
+<h3 id="문제-18-장바구니에-담기--합계">문제 18. 장바구니에 담기 · 합계</h3>
+<p><em>코드 작성 · App 화면 · 4일차</em></p>
+<p><strong>문제</strong></p>
+<p>책마다 「담기」 단추를 두고, 담은 책 가격의 <strong>합계</strong>를 보여 주시오.</p>
+<ul>
+<li><code>&lt;ul&gt;</code> 의 <code>&lt;li&gt;</code> 마다 제목과 <code>&lt;button&gt;</code> 「담기」</li>
+<li>아래에 <code>&lt;p&gt;</code> 「합계 N원」 — 쉼표를 넣어 <code>33,000원</code> 처럼(처음 「합계 0원」)</li>
+<li>같은 책을 두 번 담으면 두 번 셉니다
+(채점기는 <code>BOOKS</code> 를 다른 책들로 바꿔서도 눌러 봅니다)</li>
+</ul>
+<p><strong>주어진 코드</strong> — 이미 들어 있습니다(다시 선언하지 마십시오 · import 없이 그대로 씁니다)</p>
+<pre><code class="language-jsx">const BOOKS = [
+  { id: 1, title: &quot;바다가 보이는 서점&quot;, author: &quot;윤하진&quot;, genre: &quot;소설&quot;, price: 15000, stock: 4 },
+  { id: 2, title: &quot;오늘도 걷습니다&quot;, author: &quot;박서윤&quot;, genre: &quot;에세이&quot;, price: 13500, stock: 0 },
+  { id: 3, title: &quot;별을 세는 과학&quot;, author: &quot;김도현&quot;, genre: &quot;과학&quot;, price: 18000, stock: 2 },
+  { id: 4, title: &quot;겨울 기차&quot;, author: &quot;이채린&quot;, genre: &quot;소설&quot;, price: 16500, stock: 7 },
+  { id: 5, title: &quot;작은 부엌 일기&quot;, author: &quot;정민호&quot;, genre: &quot;에세이&quot;, price: 12000, stock: 3 },
+];
+</code></pre>
+<p><strong>시작 코드</strong></p>
+<pre><code class="language-jsx">import { useState } from &quot;react&quot;;
+
+export default function App() {
+  const [cart, setCart] = useState([]);
+
+}
+</code></pre>
+<p><strong>정답</strong></p>
+<pre><code class="language-jsx">import { useState } from &quot;react&quot;;
+
+export default function App() {
+  const [cart, setCart] = useState([]);
+  let total = 0;
+  for (const book of cart) total += book.price;
+  return (
+    &lt;div&gt;
+      &lt;ul&gt;
+        {BOOKS.map((book) =&gt; (
+          &lt;li key={book.id}&gt;
+            {book.title} &lt;button onClick={() =&gt; setCart((c) =&gt; [...c, book])}&gt;담기&lt;/button&gt;
+          &lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+      &lt;p&gt;합계 {total.toLocaleString()}원&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p><strong>해설</strong></p>
+<p>배열 state 는 <strong>새 배열</strong>로 바꿔야 React 가 알아챕니다 — <code>[...c, book]</code> 은 앞의 것을 펼친 뒤 하나를 더한 새 배열입니다. <code>push</code> 는 원래 배열을 고칠 뿐 «새 값»이 아니라서, 같은 배열을 넣으면 화면이 그대로입니다.
+합계는 state 로 따로 두지 않고 <strong>그릴 때마다 <code>cart</code> 에서 계산</strong>합니다 — 담은 목록과 합계가 어긋날 일이 없습니다.</p>
+<p><strong>검사 항목</strong> (4개)</p>
+<ol>
+<li>처음 「합계 0원」</li>
+<li>첫째 · 셋째 책을 담으면 「합계 33,000원」</li>
+<li>첫째 책을 두 번 담으면 「합계 30,000원」</li>
+<li>다른 책들(숨은 데이터)에서 첫째 · 둘째 → 「합계 25,000원」</li>
+</ol>
+<p><strong>흔한 오답</strong> — 「첫째 · 셋째 책을 담으면 「합계 33,000원」」에서 걸립니다</p>
+<p>원래 배열에 <code>push</code> 하고 <strong>같은 배열</strong>을 다시 넣은 경우입니다. React 는 «같은 배열이니 바뀐 게 없다»고 보고 다시 그리지 않습니다 — 합계가 0원에서 움직이지 않습니다.</p>
+<pre><code class="language-jsx">import { useState } from &quot;react&quot;;
+
+export default function App() {
+  const [cart, setCart] = useState([]);
+  let total = 0;
+  for (const book of cart) total += book.price;
+  return (
+    &lt;div&gt;
+      &lt;ul&gt;
+        {BOOKS.map((book) =&gt; (
+          &lt;li key={book.id}&gt;
+            {book.title}{&quot; &quot;}
+            &lt;button
+              onClick={() =&gt; {
+                cart.push(book);
+                setCart(cart);
+              }}
+            &gt;
+              담기
+            &lt;/button&gt;
+          &lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+      &lt;p&gt;합계 {total.toLocaleString()}원&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<hr>
+<h3 id="문제-19-바꾼-직후-읽으면-옛-값">문제 19. 바꾼 직후 읽으면 옛 값</h3>
+<p><em>결과 예측 · 하나 고르기 · 3일차</em></p>
+<p><strong>문제</strong></p>
+<p>단추를 <strong>처음 한 번</strong> 누르면 콘솔에 찍히는 값은?</p>
+<pre><code class="language-jsx">import { useState } from &quot;react&quot;;
+
+export default function App() {
+  const [count, setCount] = useState(0);
+  function add() {
+    setCount(count + 1);
+    console.log(count);
+  }
+  return &lt;button onClick={add}&gt;담기&lt;/button&gt;;
+}
+</code></pre>
+<p>① <code>0</code><br>② <code>1</code><br>③ <code>undefined</code><br>④ 아무것도 안 찍힌다</p>
+<p><strong>정답</strong> — ① <code>0</code></p>
+<p><strong>실제로 돌려 보면</strong></p>
+<pre><code class="language-text">0
+</code></pre>
+<p><strong>해설</strong></p>
+<p><code>setCount(count + 1)</code> 은 «다음에 그릴 때 1 로 그려라»는 <strong>예약</strong>입니다. 이번 함수 안의 <code>count</code> 는 이번 그림의 사진이라 끝까지 0 입니다.
+바뀐 값을 쓰고 싶으면 계산한 값을 변수에 담아 둡니다 — <code>const next = count + 1; setCount(next); console.log(next);</code></p>
+<p><strong>흔한 오답</strong> — ②</p>
+<p><code>setCount</code> 바로 다음 줄이니 바뀐 값(1)이 찍힌다고 본 경우입니다. <code>setCount</code> 는 «다음 그림»을 예약할 뿐, 지금 손에 든 <code>count</code> 를 바꾸지 않습니다.</p>
+<hr>
+<h3 id="문제-20-작은-서점-첫-화면">문제 20. 작은 서점 첫 화면</h3>
+<p><em>종합 구현 · App 화면 · 4일차</em></p>
+<p><strong>문제</strong></p>
+<p>작은 서점의 첫 화면을 만드시오.</p>
+<ul>
+<li><code>Header</code> 컴포넌트가 props <code>shop</code> 을 받아 <code>&lt;h1&gt;</code> 로 그립니다 — <code>App</code> 에서 <code>shop=&quot;책방 오늘&quot;</code></li>
+<li><code>&lt;ul&gt;</code> 에 책마다 <code>&lt;li&gt;</code>: <code>제목 · 가격원</code> 과 <code>&lt;button&gt;</code> 「담기」 — 책 한 줄은 컴포넌트로 나누고, 담기는 <strong>부모에게 알려</strong> 처리합니다</li>
+<li><strong>재고 0 인 책의 「담기」 단추는 눌리지 않게</strong>(<code>disabled</code>)</li>
+<li>아래 <code>&lt;p&gt;</code>: 아직 안 담았으면 「아직 담은 책이 없습니다」, 담았으면 「장바구니 N권」
+(채점기는 <code>BOOKS</code> 를 다른 책들로 바꿔서도 눌러 봅니다)</li>
+</ul>
+<p><strong>주어진 코드</strong> — 이미 들어 있습니다(다시 선언하지 마십시오 · import 없이 그대로 씁니다)</p>
+<pre><code class="language-jsx">const BOOKS = [
+  { id: 1, title: &quot;바다가 보이는 서점&quot;, author: &quot;윤하진&quot;, genre: &quot;소설&quot;, price: 15000, stock: 4 },
+  { id: 2, title: &quot;오늘도 걷습니다&quot;, author: &quot;박서윤&quot;, genre: &quot;에세이&quot;, price: 13500, stock: 0 },
+  { id: 3, title: &quot;별을 세는 과학&quot;, author: &quot;김도현&quot;, genre: &quot;과학&quot;, price: 18000, stock: 2 },
+  { id: 4, title: &quot;겨울 기차&quot;, author: &quot;이채린&quot;, genre: &quot;소설&quot;, price: 16500, stock: 7 },
+  { id: 5, title: &quot;작은 부엌 일기&quot;, author: &quot;정민호&quot;, genre: &quot;에세이&quot;, price: 12000, stock: 3 },
+];
+</code></pre>
+<p><strong>시작 코드</strong></p>
+<pre><code class="language-jsx">import { useState } from &quot;react&quot;;
+
+function Header({ shop }) {
+
+}
+
+export default function App() {
+
+}
+</code></pre>
+<p><strong>정답</strong></p>
+<pre><code class="language-jsx">import { useState } from &quot;react&quot;;
+
+function Header({ shop }) {
+  return &lt;h1&gt;{shop}&lt;/h1&gt;;
+}
+
+function BookItem({ book, onAdd }) {
+  return (
+    &lt;li&gt;
+      {book.title} · {book.price.toLocaleString()}원{&quot; &quot;}
+      &lt;button disabled={book.stock === 0} onClick={() =&gt; onAdd(book)}&gt;
+        담기
+      &lt;/button&gt;
+    &lt;/li&gt;
+  );
+}
+
+export default function App() {
+  const [cart, setCart] = useState([]);
+  return (
+    &lt;div&gt;
+      &lt;Header shop=&quot;책방 오늘&quot; /&gt;
+      &lt;ul&gt;
+        {BOOKS.map((book) =&gt; (
+          &lt;BookItem key={book.id} book={book} onAdd={(b) =&gt; setCart([...cart, b])} /&gt;
+        ))}
+      &lt;/ul&gt;
+      {cart.length === 0 ? &lt;p&gt;아직 담은 책이 없습니다&lt;/p&gt; : &lt;p&gt;장바구니 {cart.length}권&lt;/p&gt;}
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p><strong>해설</strong></p>
+<p>지금까지를 한 화면에 모은 문제입니다.</p>
+<ul>
+<li><strong>props</strong> — <code>Header</code> 는 받은 <code>shop</code> 을 그리기만 합니다</li>
+<li><strong>리스트 · key</strong> — <code>BOOKS.map</code> 으로 <code>BookItem</code> 을 그리고 <code>key</code> 는 <code>book.id</code></li>
+<li><strong>자식 → 부모</strong> — <code>BookItem</code> 은 <code>onAdd(book)</code> 으로 «담겼다»만 알리고, 장바구니 state 는 <code>App</code> 이 가집니다</li>
+<li><strong>조건부</strong> — 재고 0 이면 <code>disabled={book.stock === 0}</code>, 장바구니 길이로 두 문구 중 하나
+<code>disabled</code> 는 HTML 속성 그대로입니다. 막힌 단추는 눌러도 <code>onClick</code> 이 불리지 않습니다.</li>
+</ul>
+<p><strong>검사 항목</strong> (5개)</p>
+<ol>
+<li>h1 「책방 오늘」 · li 5개 · 첫 줄 「바다가 보이는 서점 · 15,000원 담기」</li>
+<li>처음 「아직 담은 책이 없습니다」</li>
+<li>첫째 책을 두 번 담으면 「장바구니 2권」</li>
+<li>재고 0 인 둘째 책(오늘도 걷습니다)의 단추는 눌리지 않는다</li>
+<li>다른 책들(숨은 데이터) — li 3개 · 셋째(재고 0) 단추는 막힘 · 둘째를 담으면 「장바구니 1권」</li>
+</ol>
+<p><strong>흔한 오답</strong> — 「재고 0 인 둘째 책(오늘도 걷습니다)의 단추는 눌리지 않는다」에서 걸립니다</p>
+<p>재고를 잊은 경우입니다. 나머지는 다 맞는데, 품절된 「오늘도 걷습니다」를 장바구니에 담을 수 있습니다.</p>
+<pre><code class="language-jsx">import { useState } from &quot;react&quot;;
+
+function Header({ shop }) {
+  return &lt;h1&gt;{shop}&lt;/h1&gt;;
+}
+
+function BookItem({ book, onAdd }) {
+  return (
+    &lt;li&gt;
+      {book.title} · {book.price.toLocaleString()}원{&quot; &quot;}
+      &lt;button onClick={() =&gt; onAdd(book)}&gt;담기&lt;/button&gt;
+    &lt;/li&gt;
+  );
+}
+
+export default function App() {
+  const [cart, setCart] = useState([]);
+  return (
+    &lt;div&gt;
+      &lt;Header shop=&quot;책방 오늘&quot; /&gt;
+      &lt;ul&gt;
+        {BOOKS.map((book) =&gt; (
+          &lt;BookItem key={book.id} book={book} onAdd={(b) =&gt; setCart([...cart, b])} /&gt;
+        ))}
+      &lt;/ul&gt;
+      {cart.length === 0 ? &lt;p&gt;아직 담은 책이 없습니다&lt;/p&gt; : &lt;p&gt;장바구니 {cart.length}권&lt;/p&gt;}
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<hr>
+</article>
+</main></body>
+</html>
