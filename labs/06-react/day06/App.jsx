@@ -55,7 +55,7 @@ function App() {
 
   const sorted = [...articles].sort((a, b) => b.views - a.views);
 
-  /* 🔴 거르는 곳은 «한 군데»입니다. 상태가 늘면 조건이 하나 붙을 뿐입니다. */
+  /* 🔴 거르는 «코드»는 여기 한 군데뿐입니다 — 조건들을 차례로 «모두» 거칩니다(꺼진 조건은 전부 통과). 상태가 늘면 줄이 하나 붙을 뿐입니다. */
   const matched = sorted
     .filter((a) => search === "" || a.title.includes(search))
     .filter((a) => section === "" || a.section === section)
