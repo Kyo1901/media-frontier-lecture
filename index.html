@@ -69,6 +69,7 @@ details.subj[open]>summary{border-bottom:2px solid var(--accent)}
 details.subj>.days,details.subj>.note{margin:12px 16px}
 details.subj>.days,#practice>.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(400px,100%),1fr));gap:10px}
 details.subj>.days>li,#practice>.days>li{margin-bottom:0}
+.days li:hover,details.subj:not([open]):hover{border-color:var(--accent)}
 @media (min-width:600px){main>.next{display:none}}
 footer{margin-top:48px;color:var(--muted);font-size:14px}
 kbd{font-family:var(--mono);border:1px solid var(--line);border-radius:4px;padding:0 5px}
