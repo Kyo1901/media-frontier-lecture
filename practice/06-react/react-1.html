@@ -125,7 +125,8 @@ code { font-family: var(--font-mono); font-size: 0.92em; background: var(--code-
 .tabs { display: flex; gap: 6px; margin-bottom: 8px; }
 .tab { border: 1px solid var(--line); background: var(--surface); border-radius: 8px 8px 0 0; padding: 4px 14px; font-family: var(--font-mono); font-size: 13px; }
 .tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-.ac-opt { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; margin-right: auto; font-weight: 400; font-size: 12.5px; color: var(--muted); }
+.ac-opt { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; font-weight: 400; font-size: 12.5px; color: var(--muted); }
+.ed-opts { display: inline-flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-right: auto; }
 .ac-opt input { margin: 0; accent-color: var(--accent); }
 /* 편집기 — Monaco(../mf-editor.js). 못 띄우면 같은 자리에 평범한 입력칸. 오른쪽 아래를 끌어 높이를 바꾼다 */
 .code-host { height: 280px; min-height: 160px; resize: vertical; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
@@ -948,6 +949,10 @@ function givenHtml(p) {
 const AC_KEY = "mf-editor-autoclose";
 const autoCloseOn = () => { try { return localStorage.getItem(AC_KEY) !== "0"; } catch (e) { return true; } };
 const setAutoClose = (b) => { try { localStorage.setItem(AC_KEY, b ? "1" : "0"); } catch (e) {} };
+/* Emmet(약어 펼치기) — 이 브라우저의 설정(연습장끼리 같이 쓴다 · 기본 켬) */
+const EM_KEY = "mf-editor-emmet";
+const emmetOn = () => { try { return localStorage.getItem(EM_KEY) !== "0"; } catch (e) { return true; } };
+const setEmmetPref = (b) => { try { localStorage.setItem(EM_KEY, b ? "1" : "0"); } catch (e) {} };
 function renderProblem() {
   const p = PROBLEMS[cur];
   const lvList = byLevel(p.level);
@@ -968,7 +973,7 @@ function renderProblem() {
     work = '<section class="card"><div class="sec-label">답 고르기</div><ul class="opts" role="radiogroup">' + p.opts.map((o, i) =>
       '<li><label class="' + (files.choice === i ? "on" : "") + '"><input type="radio" name="opt" value="' + i + '"' + (files.choice === i ? " checked" : "") + '><span><span class="opt-no">' + CIRCLED[i] + "</span> " + inline(o) + "</span></label></li>").join("") + "</ul></section>";
   } else {
-    work = '<section class="card ed-card"><div class="sec-label">내 코드 — React (JSX)<label class="ac-opt"><input type="checkbox" id="autoClose"' + (autoCloseOn() ? " checked" : "") + '> 끝 태그 자동으로 닫기</label><span>Ctrl + Enter: 실행 · import 는 맨 위에 · Tab 은 들여쓰기(편집기 밖으로: Ctrl + M 뒤 Tab)</span></div>' +
+    work = '<section class="card ed-card"><div class="sec-label">내 코드 — React (JSX)<span class="ed-opts"><label class="ac-opt"><input type="checkbox" id="autoClose"' + (autoCloseOn() ? " checked" : "") + '> 끝 태그 자동으로 닫기</label><label class="ac-opt" title="div · .card · ul>li*3 · img 처럼 줄여 쓰면 JSX 태그 자리에서 자동완성 목록에 펼친 모양이 뜹니다 — Tab 이나 Enter 로 고릅니다(VS Code 의 Emmet)"><input type="checkbox" id="emmetOpt"' + (emmetOn() ? " checked" : "") + '> Emmet</label></span><span>Ctrl + Enter: 실행 · import 는 맨 위에 · Tab 은 들여쓰기 · 목록이 떠 있으면 고르기(편집기 밖으로: Ctrl + M 뒤 Tab)</span></div>' +
       '<div id="code" class="code-host"></div></section>';
     acts = steps + '<span class="lock-why" id="lockWhy" hidden></span><button class="btn ghost" id="restart" type="button">처음 코드로</button><button class="btn" id="expl" type="button" aria-expanded="false">해설 보기</button><span class="act-main"><button class="btn" id="run" type="button">실행</button><button class="btn primary" id="check" type="button">확인 (제출)</button></span>';
     below = '<div class="rpanel" id="rpPv" data-tab="화면"><section class="card fill" id="pvCard"><div class="sec-label">화면 <span>' + (p.m === "app" ? "[실행]하면 App 이 여기에 그려집니다 — 직접 눌러 볼 수 있습니다" : "이 문제는 " + MODE[p.m] + "만 만듭니다 — 보려면 export default function App() 을 만들어 그 안에서 써 보십시오(채점은 [확인]이 직접 불러 봅니다)") + '</span></div><div class="pv-wrap" id="pvHost"></div></section></div>' +
@@ -1010,7 +1015,7 @@ function renderProblem() {
   }
   let tm;
   MFEditor.create($("code"), {
-    key: "js", language: "javascript", value: files.js, ariaLabel: "내 코드 — React (JSX)", autoCloseTags: autoCloseOn(), jsx: true,
+    key: "js", language: "javascript", value: files.js, ariaLabel: "내 코드 — React (JSX)", autoCloseTags: autoCloseOn(), jsx: true, emmet: emmetOn(),
     onChange: (v) => { files.js = v; clearTimeout(tm); tm = setTimeout(() => keepDraft(p), 300); },
     onSubmit: runCode,
   }).then((ed) => {
@@ -1019,6 +1024,7 @@ function renderProblem() {
     editor = ed;
   });
   $("autoClose").onchange = (e) => { setAutoClose(e.target.checked); if (editor) editor.setAutoClose(e.target.checked); };
+  $("emmetOpt").onchange = (e) => { setEmmetPref(e.target.checked); if (editor) editor.setEmmet(e.target.checked); };
   $("run").onclick = runCode;
   applyEngineState();
   let armed = false, armTimer;

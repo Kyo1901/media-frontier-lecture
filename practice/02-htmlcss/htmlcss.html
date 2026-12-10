@@ -129,7 +129,8 @@ code { font-family: var(--font-mono); font-size: 0.92em; background: var(--code-
 .code-host:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .mf-ta { display: block; width: 100%; height: 100%; resize: none; border: 0; outline: none; font-family: var(--font-mono); font-size: 14px; line-height: 1.55; padding: 12px 14px; background: var(--surface); color: var(--ink); tab-size: 2; }
 .mf-loading { padding: 12px 14px; color: var(--muted); font-size: 13px; }
-.ac-opt { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; margin-right: auto; font-weight: 400; font-size: 12.5px; color: var(--muted); }
+.ac-opt { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; font-weight: 400; font-size: 12.5px; color: var(--muted); }
+.ed-opts { display: inline-flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-right: auto; }
 .ac-opt input { margin: 0; accent-color: var(--accent); }
 .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
 
@@ -612,6 +613,10 @@ let editor = null, editorGen = 0;
 const AC_KEY = "mf-editor-autoclose";
 const autoCloseOn = () => { try { return localStorage.getItem(AC_KEY) !== "0"; } catch (e) { return true; } };
 const setAutoClose = (b) => { try { localStorage.setItem(AC_KEY, b ? "1" : "0"); } catch (e) {} };
+/* Emmet(약어 펼치기) — 이 브라우저의 설정(연습장끼리 같이 쓴다 · 기본 켬) */
+const EM_KEY = "mf-editor-emmet";
+const emmetOn = () => { try { return localStorage.getItem(EM_KEY) !== "0"; } catch (e) { return true; } };
+const setEmmetPref = (b) => { try { localStorage.setItem(EM_KEY, b ? "1" : "0"); } catch (e) {} };
 const byLevel = (lv) => PROBLEMS.filter((p) => p.level === lv);
 /** 이 문제에서 훈련생이 쓰는 칸 */
 const fields = (p) => (p.m === "css" ? ["css"] : p.m === "both" ? ["html", "css"] : isPick(p) ? [] : ["html"]);
@@ -725,8 +730,9 @@ function renderProblem() {
     const fs = fields(p);
     const fileTabs = fs.length > 1 ? '<div class="tabs" role="tablist">' + fs.map((k) => '<button type="button" class="tab" role="tab" data-k="' + k + '" aria-selected="' + (k === tab) + '">' + k.toUpperCase() + "</button>").join("") + "</div>" : "";
     work = '<section class="card ed-card"><div class="sec-label">내 코드 — ' + MODE[p.m] +
-      (fs.indexOf("html") >= 0 ? '<label class="ac-opt"><input type="checkbox" id="autoClose"' + (autoCloseOn() ? " checked" : "") + "> 끝 태그 자동으로 닫기 (VS Code 처럼)</label>" : "") +
-      "<span>Ctrl + Enter: 제출 · 고치면 아래 미리보기가 바로 바뀝니다 · Tab 은 들여쓰기(편집기 밖으로: Ctrl + M 뒤 Tab)</span></div>" + fileTabs +
+      '<span class="ed-opts">' + (fs.indexOf("html") >= 0 ? '<label class="ac-opt"><input type="checkbox" id="autoClose"' + (autoCloseOn() ? " checked" : "") + "> 끝 태그 자동으로 닫기 (VS Code 처럼)</label>" : "") +
+      '<label class="ac-opt" title="ul>li*3 · .card · ! · m10 처럼 줄여 쓰면 자동완성 목록에 펼친 모양이 뜹니다 — Tab 이나 Enter 로 고릅니다(VS Code 의 Emmet)"><input type="checkbox" id="emmetOpt"' + (emmetOn() ? " checked" : "") + "> Emmet</label></span>" +
+      "<span>Ctrl + Enter: 제출 · 고치면 아래 미리보기가 바로 바뀝니다 · Tab 은 들여쓰기 · 목록이 떠 있으면 고르기(편집기 밖으로: Ctrl + M 뒤 Tab)</span></div>" + fileTabs +
       '<div id="code" class="code-host"></div></section>';
     acts = steps + '<button class="btn ghost" id="restart" type="button">처음 코드로</button><button class="btn" id="expl" type="button" aria-expanded="false">해설 보기</button><span class="act-main"><button class="btn primary" id="check" type="button">확인 (제출)</button></span>';
     below = '<div class="rpanel" id="rpPv" data-tab="미리보기"><section class="card fill" id="pvCard"><div class="pv-bar"><span class="sec-label" style="margin:0">미리보기</span>' + [0, 375, 600, 1000].map((w) => '<button type="button" class="chip" data-w="' + w + '" aria-pressed="' + (w === pvWidth) + '">' + (w ? w + "px" : "맞춤") + "</button>").join("") +
@@ -770,7 +776,7 @@ function renderProblem() {
   }
   let tm;
   MFEditor.create($("code"), {
-    key: tab, language: tab, value: files[tab], ariaLabel: "내 코드 — " + MODE[p.m], autoCloseTags: autoCloseOn(),
+    key: tab, language: tab, value: files[tab], ariaLabel: "내 코드 — " + MODE[p.m], autoCloseTags: autoCloseOn(), emmet: emmetOn(),
     onChange: (v, k) => { files[k] = v; clearTimeout(tm); tm = setTimeout(() => { keepDraft(p); preview(); }, 300); },
     onSubmit: check,
   }).then((ed) => {
@@ -779,6 +785,7 @@ function renderProblem() {
     editor = ed;
   });
   if ($("autoClose")) $("autoClose").onchange = (e) => { setAutoClose(e.target.checked); if (editor) editor.setAutoClose(e.target.checked); };
+  $("emmetOpt").onchange = (e) => { setEmmetPref(e.target.checked); if (editor) editor.setEmmet(e.target.checked); };
   document.querySelectorAll(".tab").forEach((b) => b.onclick = () => {
     if (!editor) return;
     tab = b.dataset.k; editor.open(tab, files[tab], tab);
