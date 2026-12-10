@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* 레이아웃: SQL 연습장과 같다 — 좌측 번호판(고정) + 우측 문제 · 편집기 · 미리보기 · 결과. 작은 화면에서는 한 열. */
+/* 색 · 글꼴 · 카드 모양. 배치(상단 바 + 문제 | 코드 / 결과(탭) + 아래 단추 막대 · ☰ 문제 목록 서랍 · 1023px 이하 한 열)는 공용 ../mf-layout.css · ../mf-layout.js */
 :root {
   --bg: #f3f5f7;
   --surface: #ffffff;
@@ -54,10 +54,7 @@ code, pre, .tab, .chip, .mf-ta, .short-in input, .checks .w, .bk-grid textarea {
 code { font-family: var(--font-mono); font-size: 0.92em; background: var(--code-bg); padding: 1px 6px; border-radius: 4px; }
 
 /* 상단 요약 */
-.top { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
-.top-in { max-width: 1240px; margin: 0 auto; padding: 12px 16px; display: grid; grid-template-columns: auto 1fr auto; gap: 8px 24px; align-items: center; }
 /* 머리 왼쪽 — 처음으로 링크 · 연습장 고르기(제목 자리의 드롭다운) · 한 줄 설명. 목록은 ../mf-nav.js 가 채운다 */
-.brand { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-width: 0; }
 .home { font-size: 12.5px; color: var(--muted); text-decoration: none; }
 .home:hover { color: var(--accent); text-decoration: underline; }
 /* 화살표는 직접 그린다 — Chrome 기본 화살표는 폭에 안 잡혀 글자 끝을 가렸다(2026-11-24 실측: 칸 232px · 글자는 더 김) */
@@ -66,14 +63,12 @@ code { font-family: var(--font-mono); font-size: 0.92em; background: var(--code-
 .set-pick:disabled { cursor: default; opacity: 1; background-image: none; padding-right: 4px; }
 .set-pick option { font-weight: 400; color: var(--ink); background: var(--surface); }
 .brand small { font-weight: 400; color: var(--muted); font-size: 12px; }
-.sum { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .sum-row { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
 .big { font-variant-numeric: tabular-nums; font-size: 15px; }
 .big b { font-size: 22px; font-weight: 700; color: var(--accent); }
 .lv-stats { display: flex; gap: 14px; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; flex-wrap: wrap; }
 .bar { height: 8px; background: var(--code-bg); border-radius: 99px; overflow: hidden; }
 .bar > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s; }
-.top-btns { display: flex; gap: 8px; }
 .btn { border: 1px solid var(--line); background: var(--surface); padding: 7px 14px; border-radius: 8px; font-weight: 500; }
 .btn:hover { border-color: var(--accent); }
 .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
@@ -82,8 +77,7 @@ code { font-family: var(--font-mono); font-size: 0.92em; background: var(--code-
 .btn[disabled] { opacity: .5; cursor: not-allowed; }
 
 /* 본문 */
-.wrap { max-width: 1240px; margin: 0 auto; padding: 16px; display: grid; grid-template-columns: 272px minmax(0, 1fr); gap: 20px; align-items: start; }
-.nav { position: sticky; top: 86px; max-height: calc(100vh - 102px); overflow: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.nav { padding: 14px; }
 .nav h3 { margin: 0 0 8px; font-size: 13px; display: flex; justify-content: space-between; align-items: baseline; }
 .nav h3 span { color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
 .nav-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); gap: 5px; margin-bottom: 16px; }
@@ -110,7 +104,6 @@ code { font-family: var(--font-mono); font-size: 0.92em; background: var(--code-
 .fav-stat { color: var(--star); }
 .kind { font-size: 12px; color: var(--muted); }
 
-.main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; min-width: 0; }
 .p-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
 .lv { font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); }
@@ -136,11 +129,9 @@ code { font-family: var(--font-mono); font-size: 0.92em; background: var(--code-
 .code-host:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .mf-ta { display: block; width: 100%; height: 100%; resize: none; border: 0; outline: none; font-family: var(--font-mono); font-size: 14px; line-height: 1.55; padding: 12px 14px; background: var(--surface); color: var(--ink); tab-size: 2; }
 .mf-loading { padding: 12px 14px; color: var(--muted); font-size: 13px; }
-.ed-opts { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; font-size: 12.5px; color: var(--muted); margin-top: 6px; }
-.ed-opts label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
-.ed-opts input { accent-color: var(--accent); }
+.ac-opt { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; margin-right: auto; font-weight: 400; font-size: 12.5px; color: var(--muted); }
+.ac-opt input { margin: 0; accent-color: var(--accent); }
 .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
-.actions .sp { flex: 1; }
 
 /* 고르기 */
 .opts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
@@ -201,24 +192,18 @@ pre.code { margin: 0 0 12px; padding: 12px 14px; background: var(--code-bg); bor
 #grader { position: fixed; left: -20000px; top: 0; height: 900px; border: 0; visibility: hidden; }
 @media (max-width: 900px) {
   .bk-grid { grid-template-columns: 1fr; }
-  .top-in { grid-template-columns: 1fr auto; }
-  .brand { grid-column: 1 / -1; }
-  .wrap { grid-template-columns: 1fr; }
-  .nav { position: static; max-height: 230px; }
 }
 @media (max-width: 600px) {
-  .top { position: static; }
-  .top-in { grid-template-columns: 1fr; }
-  .top-btns { display: flex; flex-wrap: wrap; gap: 6px; }
-  .top-btns .btn { flex: 1 1 auto; }
   .card { padding: 14px 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
 </style>
+<link rel="stylesheet" href="../mf-layout.css">
 </head>
 <body>
 <header class="top">
   <div class="top-in">
+    <button class="btn nav-btn" id="navBtn" type="button" aria-controls="navDrawer" aria-expanded="false">☰ 문제 목록</button>
     <div class="brand">
       <a class="home" href="../../index.html">← 강의 자료 처음으로</a>
       <select id="setPick" class="set-pick" aria-label="다른 연습장으로 가기"><option>HTML/CSS 연습장</option></select>
@@ -230,7 +215,9 @@ pre.code { margin: 0 0 12px; padding: 12px 14px; background: var(--code-bg); bor
         <div class="lv-stats" id="lvStats"></div>
       </div>
       <div class="bar" role="progressbar" aria-label="진행도" aria-valuemin="0" aria-valuemax="100" id="barWrap"><i id="bar"></i></div>
-      <div class="cloud" id="cloud" aria-live="polite">이 브라우저에 저장됨</div>
+      <div class="sum-st">
+        <div class="cloud" id="cloud" aria-live="polite">이 브라우저에 저장됨</div>
+      </div>
     </div>
     <div class="top-btns">
       <button class="btn primary" id="nextOpen" type="button">다음 미해결 문제</button>
@@ -260,14 +247,26 @@ pre.code { margin: 0 0 12px; padding: 12px 14px; background: var(--code-bg); bor
   </div>
 </section>
 
-<div class="wrap">
+<aside class="nav-drawer" id="navDrawer">
+  <div class="nav-drawer-head">문제 목록<button class="btn ghost" id="navClose" type="button">닫기 ✕</button></div>
   <nav class="nav" id="nav" aria-label="문제 목록"></nav>
-  <main class="main" id="main">
+</aside>
+<div class="scrim" id="navScrim" hidden></div>
+<main class="main" id="main">
+  <section class="pane pane-q" id="paneQ" aria-label="문제">
     <div class="card status-msg" id="loading">불러오는 중입니다…</div>
-  </main>
-</div>
+  </section>
+  <div class="gutter" data-axis="x" role="separator" tabindex="0" aria-orientation="vertical" aria-controls="paneQ" aria-label="문제 칸 너비 — 끌거나 ← → 키로 조절, 두 번 누르면 처음 크기" aria-valuemin="22" aria-valuemax="70" aria-valuenow="40"></div>
+  <div class="pane-r" id="paneR">
+    <section class="pane pane-ed" id="paneEd" aria-label="답 쓰는 곳"></section>
+    <div class="gutter" data-axis="y" role="separator" tabindex="0" aria-orientation="horizontal" aria-controls="paneEd" aria-label="코드 칸 높이 — 끌거나 ↑ ↓ 키로 조절, 두 번 누르면 처음 크기" aria-valuemin="25" aria-valuemax="80" aria-valuenow="50"></div>
+    <section class="pane pane-out" id="paneOut" aria-label="실행 · 채점 결과"></section>
+  </div>
+</main>
+<div class="actbar" id="actBar" role="group" aria-label="실행 · 채점 단추"></div>
 <iframe id="grader" title="채점용 화면" aria-hidden="true" tabindex="-1" sandbox="allow-same-origin"></iframe>
 <script src="../mf-editor.js"></script>
+<script src="../mf-layout.js"></script>
 <script src="../mf-sets.js"></script>
 <script src="../mf-nav.js"></script>
 
@@ -578,6 +577,7 @@ async function initCloud() {
 }
 
 const $ = (id) => document.getElementById(id);
+const tabs = (window.MF_LAYOUT && MF_LAYOUT.tabs) || { build() {}, show() {}, label() {}, toggle() {} };   /* 결과 칸 탭 — ../mf-layout.js */
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const inline = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
 /** 문제 · 해설 글 — 문단 · - 목록 · ``` 울타리 · | 표 | */
@@ -710,33 +710,38 @@ function renderProblem() {
   tab = fields(p)[0] || "html";
   const head = '<section class="card"><div class="p-head"><span class="lv">' + MARK[p.level] + " " + p.level + " " + (lvList.indexOf(p) + 1) + "/" + lvList.length + '</span><span class="p-no">전체 ' + p.no + "/" + PROBLEMS.length + '번</span><span class="kind">' + esc(p.k || MODE[p.m]) + (p.k ? " · " + MODE[p.m] : "") + "</span>" + favButtonHtml(p.no) + stateHtml(p) + "</div>" +
     '<h2 class="p-title">' + esc(p.topic) + '</h2><div class="txt">' + block(p.q) + "</div></section>";
-  const steps = '<span class="sp"></span><button class="btn ghost" id="prev" type="button">← 이전</button><button class="btn ghost" id="next" type="button">다음 →</button>';
-  let work;
-  const acts = '<div class="actions"><button class="btn primary" id="check" type="button">확인 (제출)</button><button class="btn" id="expl" type="button" aria-expanded="false">해설 보기</button>' + steps + "</div></section>";
+  const steps = '<button class="btn ghost" id="prev" type="button">← 이전</button><button class="btn ghost" id="next" type="button">다음 →</button><span class="sp"></span>';
+  const pickActs = steps + '<button class="btn" id="expl" type="button" aria-expanded="false">해설 보기</button><span class="act-main"><button class="btn primary" id="check" type="button">확인 (제출)</button></span>';
+  let work, acts = pickActs, below = "";
   if (p.m === "multi") {
     work = '<section class="card"><div class="sec-label">답 고르기 <span>맞는 것을 «모두» 고르십시오</span></div><p class="multi-note">몇 개인지는 알려 주지 않습니다. 하나라도 빠지거나 더 고르면 오답입니다.</p><ul class="opts" role="group">' + p.opts.map((o, i) =>
-      '<li><label class="' + (files.pick.indexOf(i) >= 0 ? "on" : "") + '"><input type="checkbox" name="opt" value="' + i + '"' + (files.pick.indexOf(i) >= 0 ? " checked" : "") + '><span><span class="opt-no">' + CIRCLED[i] + "</span> " + inline(o) + "</span></label></li>").join("") + "</ul>" + acts;
+      '<li><label class="' + (files.pick.indexOf(i) >= 0 ? "on" : "") + '"><input type="checkbox" name="opt" value="' + i + '"' + (files.pick.indexOf(i) >= 0 ? " checked" : "") + '><span><span class="opt-no">' + CIRCLED[i] + "</span> " + inline(o) + "</span></label></li>").join("") + "</ul></section>";
   } else if (p.m === "short") {
-    work = '<section class="card"><label class="sec-label" for="ans">답 적기' + (p.hint ? " <span>" + esc(p.hint) + "</span>" : "") + '</label><div class="short-in"><input id="ans" type="text" autocomplete="off" spellcheck="false" value="' + esc(files.ans) + '" placeholder="' + esc(p.ph || "여기에 답") + '">' + (p.unit ? '<span class="unit">' + esc(p.unit) + "</span>" : "") + "</div>" + acts;
+    work = '<section class="card"><label class="sec-label" for="ans">답 적기' + (p.hint ? " <span>" + esc(p.hint) + "</span>" : "") + '</label><div class="short-in"><input id="ans" type="text" autocomplete="off" spellcheck="false" value="' + esc(files.ans) + '" placeholder="' + esc(p.ph || "여기에 답") + '">' + (p.unit ? '<span class="unit">' + esc(p.unit) + "</span>" : "") + "</div></section>";
   } else if (p.m === "choice") {
     work = '<section class="card"><div class="sec-label">답 고르기</div><ul class="opts" role="radiogroup">' + p.opts.map((o, i) =>
-      '<li><label class="' + (files.choice === i ? "on" : "") + '"><input type="radio" name="opt" value="' + i + '"' + (files.choice === i ? " checked" : "") + '><span><span class="opt-no">' + CIRCLED[i] + "</span> " + inline(o) + "</span></label></li>").join("") + "</ul>" +
-      '<div class="actions"><button class="btn primary" id="check" type="button">확인 (제출)</button><button class="btn" id="expl" type="button" aria-expanded="false">해설 보기</button>' + steps + "</div></section>";
+      '<li><label class="' + (files.choice === i ? "on" : "") + '"><input type="radio" name="opt" value="' + i + '"' + (files.choice === i ? " checked" : "") + '><span><span class="opt-no">' + CIRCLED[i] + "</span> " + inline(o) + "</span></label></li>").join("") + "</ul></section>";
   } else {
     const fs = fields(p);
-    const tabs = fs.length > 1 ? '<div class="tabs" role="tablist">' + fs.map((k) => '<button type="button" class="tab" role="tab" data-k="' + k + '" aria-selected="' + (k === tab) + '">' + k.toUpperCase() + "</button>").join("") + "</div>" : "";
-    work = '<section class="card"><div class="sec-label">내 코드 — ' + MODE[p.m] + "<span>Ctrl + Enter: 제출 · 고치면 아래 미리보기가 바로 바뀝니다</span></div>" + tabs +
-      '<div id="code" class="code-host"></div>' +
-      '<div class="ed-opts">' + (fs.indexOf("html") >= 0 ? '<label><input type="checkbox" id="autoClose"' + (autoCloseOn() ? " checked" : "") + "> 끝 태그 자동으로 닫기 (VS Code 처럼)</label>" : "") +
-      "<span>Tab 은 들여쓰기 — 편집기 밖으로 나가려면 Ctrl + M 을 누른 뒤 Tab</span></div>" +
-      '<div class="actions"><button class="btn primary" id="check" type="button">확인 (제출)</button><button class="btn" id="expl" type="button" aria-expanded="false">해설 보기</button><button class="btn ghost" id="restart" type="button">처음 코드로</button>' + steps + "</div></section>" +
-      '<section class="card"><div class="pv-bar"><span class="sec-label" style="margin:0">미리보기</span>' + [0, 375, 600, 1000].map((w) => '<button type="button" class="chip" data-w="' + w + '" aria-pressed="' + (w === pvWidth) + '">' + (w ? w + "px" : "맞춤") + "</button>").join("") +
+    const fileTabs = fs.length > 1 ? '<div class="tabs" role="tablist">' + fs.map((k) => '<button type="button" class="tab" role="tab" data-k="' + k + '" aria-selected="' + (k === tab) + '">' + k.toUpperCase() + "</button>").join("") + "</div>" : "";
+    work = '<section class="card ed-card"><div class="sec-label">내 코드 — ' + MODE[p.m] +
+      (fs.indexOf("html") >= 0 ? '<label class="ac-opt"><input type="checkbox" id="autoClose"' + (autoCloseOn() ? " checked" : "") + "> 끝 태그 자동으로 닫기 (VS Code 처럼)</label>" : "") +
+      "<span>Ctrl + Enter: 제출 · 고치면 아래 미리보기가 바로 바뀝니다 · Tab 은 들여쓰기(편집기 밖으로: Ctrl + M 뒤 Tab)</span></div>" + fileTabs +
+      '<div id="code" class="code-host"></div></section>';
+    acts = steps + '<button class="btn ghost" id="restart" type="button">처음 코드로</button><button class="btn" id="expl" type="button" aria-expanded="false">해설 보기</button><span class="act-main"><button class="btn primary" id="check" type="button">확인 (제출)</button></span>';
+    below = '<div class="rpanel" id="rpPv" data-tab="미리보기"><section class="card fill" id="pvCard"><div class="pv-bar"><span class="sec-label" style="margin:0">미리보기</span>' + [0, 375, 600, 1000].map((w) => '<button type="button" class="chip" data-w="' + w + '" aria-pressed="' + (w === pvWidth) + '">' + (w ? w + "px" : "맞춤") + "</button>").join("") +
       (usesTheme(p) ? '<button type="button" class="chip" id="pvDark" aria-pressed="false">data-theme="dark"</button>' : "") +
-      '</div><div class="pv-wrap"><iframe id="preview" title="미리보기" sandbox="allow-same-origin"></iframe></div><div class="pv-note">아래 모서리를 끌어 높이를 바꿀 수 있습니다. 폭 단추는 창 폭을 흉내 냅니다(미디어 쿼리가 그 폭으로 동작).</div></section>';
+      '</div><div class="pv-wrap"><iframe id="preview" title="미리보기" sandbox="allow-same-origin"></iframe></div><div class="pv-note">폭 단추는 창 폭을 흉내 냅니다(미디어 쿼리가 그 폭으로 동작). 칸보다 넓은 폭은 미리보기 안에서 옆으로 굴려 봅니다.</div></section></div>';
   }
   if (editor) { editor.dispose(); editor = null; }
   const gen = ++editorGen;
-  $("main").innerHTML = head + givenHtml(p) + work + '<section class="card" id="resCard" hidden></section><section class="card expl" id="explCard" hidden></section>';
+  $("paneQ").innerHTML = head + givenHtml(p);
+  $("paneEd").innerHTML = work;
+  $("actBar").innerHTML = acts;
+  $("paneOut").innerHTML = '<div class="rtabs" role="tablist" aria-label="결과 보기"></div><div class="rpanels">' + below +
+    '<div class="rpanel" id="rpRes" data-tab="채점"><p class="pane-empty">[확인 (제출)]을 누르면 채점 결과가 여기에 나옵니다.</p><section class="card" id="resCard" hidden></section></div>' +
+    '<div class="rpanel" id="rpExpl" data-tab="해설" hidden><section class="card expl" id="explCard" hidden></section></div></div>';
+  tabs.build();
   $("check").onclick = check; $("expl").onclick = toggleExpl;
   $("prev").onclick = () => { const j = neighbor(-1); if (j >= 0) go(j); };
   $("next").onclick = () => { const j = neighbor(1); if (j >= 0) go(j); };
@@ -809,9 +814,14 @@ function preview() {
 /** 검사가 data-theme 를 붙여 보는 문제(39)는 미리보기에서도 붙여 볼 수 있게 */
 const usesTheme = (p) => (p.c || []).some((c) => /dataset\.theme/.test(c.x));
 
-function showResult(html) { const c = $("resCard"); c.hidden = false; c.innerHTML = html; }
+function showResult(html) { const c = $("resCard"); c.hidden = false; c.innerHTML = html; const rp = $("rpRes"); if (rp) rp.scrollTop = 0; tabs.show("rpRes"); }
 function checksHtml(results) {
   return '<ul class="checks">' + results.map((r) => '<li class="' + (r.ok ? "ok" : "bad") + '"><span class="mk">' + (r.ok ? "✓" : "✗") + "</span><span>" + esc(r.d) + (r.w ? '<span class="w">창 ' + r.w + "px</span>" : "") + "</span>" + (r.ok || !r.msg ? "" : '<span class="why">' + esc(r.msg) + "</span>") + "</li>").join("") + "</ul>";
+}
+/** 채점 탭 — 검사 목록을 펼치기(details)로. 오답이면 펼친 채(D18) */
+function checksBox(results, ok) {
+  const pass = results.filter((r) => r.ok).length;
+  return '<details class="checks-box"' + (ok ? "" : " open") + "><summary>검사 항목 " + results.length + "개 — 통과 " + pass + " · 실패 " + (results.length - pass) + "</summary>" + checksHtml(results) + "</details>";
 }
 async function check() {
   if (busy) return;
@@ -819,7 +829,7 @@ async function check() {
   if (p.m === "choice" && typeof files.choice !== "number") { showResult('<div class="banner bad">답을 하나 고르십시오.</div>'); return; }
   if (p.m === "multi" && !files.pick.length) { showResult('<div class="banner bad">맞는 것을 모두 고르십시오.</div>'); return; }
   if (p.m === "short" && !files.ans.trim()) { showResult('<div class="banner bad">답을 적으십시오.</div>'); return; }
-  busy = true; $("check").disabled = true;
+  busy = true; $("check").disabled = true; tabs.label("rpRes", "채점 …", "");
   showResult('<div class="banner info">화면을 그려서 재는 중…</div>');
   let g;
   try { g = await MF_ENGINE.grade(graderFrame, p, files); } finally { busy = false; const b = $("check"); if (b) b.disabled = false; }
@@ -837,7 +847,9 @@ async function check() {
     banner = '<div class="banner bad"><span class="grow">' + (isPick(p) ? "오답입니다. " + (p.m === "multi" ? g.results[0].msg + "." : "다시 생각해 보십시오.") : "오답입니다. 검사 " + g.results.length + "개 중 " + bad + "개를 통과하지 못했습니다.") + "</span></div>";
     save(); renderNav();
   }
-  showResult(banner + (isPick(p) ? "" : checksHtml(g.results)));
+  const pass = g.results.filter((r) => r.ok).length;
+  tabs.label("rpRes", "채점 " + (g.ok ? "✓" : "✗") + (isPick(p) ? "" : " " + pass + "/" + g.results.length), g.ok ? "ok" : "bad");
+  showResult(banner + (isPick(p) ? "" : checksBox(g.results, g.ok)));
   const gn = $("goNext"); if (gn) gn.onclick = () => { const j = neighbor(1); if (j >= 0) go(j); };
   refreshState();
 }
@@ -854,8 +866,8 @@ function toggleExpl() {
   explOpen = !explOpen;
   b.textContent = explOpen ? "해설 닫기" : "해설 보기";
   b.setAttribute("aria-expanded", explOpen);
-  if (!explOpen) { c.hidden = true; return; }
-  c.hidden = false;
+  if (!explOpen) { c.hidden = true; tabs.toggle("rpExpl", false); return; }
+  c.hidden = false; tabs.toggle("rpExpl", true);
   if (p.m === "multi") {
     c.innerHTML = "<h4>정답 — " + p.a.length + "개</h4><p>" + p.a.slice().sort((x, y) => x - y).map((i) => CIRCLED[i] + " " + inline(p.opts[i])).join("<br>") + "</p><h4>해설</h4><div class=\"txt\">" + block(p.e) + "</div>" +
       (p.wn ? "<h4>흔한 오답 — " + p.wrong.slice().sort((x, y) => x - y).map((i) => CIRCLED[i]).join(" ") + "</h4><div class=\"txt\">" + block(p.wn) + "</div>" : "");
@@ -876,7 +888,7 @@ function toggleExpl() {
       '<div class="pv-note">같은 결과를 내는 다른 코드도 정답입니다 — 채점은 쓴 방법이 아니라 그려진 결과를 잽니다' + (p.alts ? " (단, 이 문제는 도구 — " + (/t\.grid\(/.test(p.c[p.c.length - 1].x) ? "Grid" : "Flexbox") + " — 까지 봅니다)" : "") + ".</div>";
     MF_ENGINE.load($("answerPv"), MF_ENGINE.docFor(p, p.a));
   }
-  c.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  tabs.show("rpExpl");
 }
 function go(i) {
   cur = Math.max(0, Math.min(PROBLEMS.length - 1, i));

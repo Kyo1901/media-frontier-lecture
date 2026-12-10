@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* 레이아웃: 좌측 문제 번호판(고정) + 우측 문제·편집기·결과 한 열. 작은 화면에서는 한 열로 쌓음. */
+/* 색 · 글꼴 · 카드 모양. 배치(상단 바 + 문제 | 코드 / 결과(탭) + 아래 단추 막대 · ☰ 문제 목록 서랍 · 1023px 이하 한 열)는 공용 ../mf-layout.css · ../mf-layout.js */
 :root {
   --bg: #f3f5f7;
   --surface: #ffffff;
@@ -53,10 +53,7 @@ code, pre, .chip, .rel, .mf-ta, th, .bk-grid textarea { font-variant-ligatures: 
 code { font-family: var(--font-mono); font-size: 0.92em; background: var(--code-bg); padding: 1px 6px; border-radius: 4px; }
 
 /* 상단 요약 */
-.top { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
-.top-in { max-width: 1240px; margin: 0 auto; padding: 12px 16px; display: grid; grid-template-columns: auto 1fr auto; gap: 8px 24px; align-items: center; }
 /* 머리 왼쪽 — 처음으로 링크 · 연습장 고르기(제목 자리의 드롭다운) · 한 줄 설명. 목록은 ../mf-nav.js 가 채운다 */
-.brand { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-width: 0; }
 .home { font-size: 12.5px; color: var(--muted); text-decoration: none; }
 .home:hover { color: var(--accent); text-decoration: underline; }
 /* 화살표는 직접 그린다 — Chrome 기본 화살표는 폭에 안 잡혀 글자 끝을 가렸다(2026-11-24 실측: 칸 232px · 글자는 더 김) */
@@ -65,14 +62,12 @@ code { font-family: var(--font-mono); font-size: 0.92em; background: var(--code-
 .set-pick:disabled { cursor: default; opacity: 1; background-image: none; padding-right: 4px; }
 .set-pick option { font-weight: 400; color: var(--ink); background: var(--surface); }
 .brand small { font-weight: 400; color: var(--muted); font-size: 12px; }
-.sum { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .sum-row { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
 .big { font-variant-numeric: tabular-nums; font-size: 15px; }
 .big b { font-size: 22px; font-weight: 700; color: var(--accent); }
 .lv-stats { display: flex; gap: 14px; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; flex-wrap: wrap; }
 .bar { height: 8px; background: var(--code-bg); border-radius: 99px; overflow: hidden; }
 .bar > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s; }
-.top-btns { display: flex; gap: 8px; }
 .btn { border: 1px solid var(--line); background: var(--surface); padding: 7px 14px; border-radius: 8px; font-weight: 500; }
 .btn:hover { border-color: var(--accent); }
 .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
@@ -81,8 +76,7 @@ code { font-family: var(--font-mono); font-size: 0.92em; background: var(--code-
 .btn[disabled] { opacity: .5; cursor: not-allowed; }
 
 /* 본문 */
-.wrap { max-width: 1240px; margin: 0 auto; padding: 16px; display: grid; grid-template-columns: 272px minmax(0, 1fr); gap: 20px; align-items: start; }
-.nav { position: sticky; top: 86px; max-height: calc(100vh - 102px); overflow: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.nav { padding: 14px; }
 .nav h3 { margin: 0 0 8px; font-size: 13px; display: flex; justify-content: space-between; align-items: baseline; }
 .nav h3 span { color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
 .nav-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); gap: 5px; margin-bottom: 16px; }
@@ -110,7 +104,6 @@ code { font-family: var(--font-mono); font-size: 0.92em; background: var(--code-
 .fav-stat { color: var(--star); }
 .engine-note { font-size: 12.5px; color: var(--muted); margin: 0 0 8px; }
 
-.main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
 .p-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
 .lv { font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); }
@@ -137,7 +130,6 @@ details.schema summary { cursor: pointer; font-weight: 600; font-size: 14px; }
 .mf-ta { display: block; width: 100%; height: 100%; resize: none; border: 0; outline: none; font-family: var(--font-mono); font-size: 14px; line-height: 1.55; padding: 12px 14px; background: var(--surface); color: var(--ink); tab-size: 2; }
 .mf-loading { padding: 12px 14px; color: var(--muted); font-size: 13px; }
 .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
-.actions .sp { flex: 1; }
 
 .banner { border-radius: 8px; padding: 10px 14px; font-weight: 500; margin-bottom: 10px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 .banner.ok { background: var(--ok-bg); color: var(--ok); }
@@ -153,6 +145,7 @@ tr:last-child td { border-bottom: 0; }
 td.num { text-align: right; }
 td .null { color: var(--muted); font-style: italic; }
 .more { font-size: 12px; color: var(--muted); margin-top: 6px; }
+@media (min-width: 1024px) { .rpanel .tbl { max-height: none; overflow: visible; } }   /* 결과 칸 탭 안에서는 표가 탭 칸과 함께 굴러간다(340px 안 스크롤과 두 겹이 되지 않게) — 머리 줄은 탭 칸 맨 위에 붙는다 */
 
 pre.code { margin: 0 0 12px; padding: 12px 14px; background: var(--code-bg); border-radius: 8px; overflow: auto; font-family: var(--font-mono); font-size: 13.5px; line-height: 1.55; }
 .expl h4 { margin: 14px 0 6px; font-size: 14px; }
@@ -173,25 +166,14 @@ pre.code { margin: 0 0 12px; padding: 12px 14px; background: var(--code-bg); bor
 .bk-msg.bad { color: var(--bad); }
 @media (max-width: 900px) { .bk-grid { grid-template-columns: 1fr; } }
 
-@media (max-width: 900px) {
-  .top-in { grid-template-columns: 1fr auto; }
-  .brand { grid-column: 1 / -1; }
-  .wrap { grid-template-columns: 1fr; }
-  .nav { position: static; max-height: 230px; }
-}
-/* 휴대폰 — 머리를 한 줄씩 쌓는다(세 칸 그대로면 글자가 한 자씩 꺾이고 가로로 넘친다) */
-@media (max-width: 600px) {
-  .top { position: static; }
-  .top-in { grid-template-columns: 1fr; }
-  .top-btns { display: flex; flex-wrap: wrap; gap: 6px; }
-  .top-btns .btn { flex: 1 1 auto; }
-}
 @media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
 </style>
+<link rel="stylesheet" href="../mf-layout.css">
 </head>
 <body>
 <header class="top">
   <div class="top-in">
+    <button class="btn nav-btn" id="navBtn" type="button" aria-controls="navDrawer" aria-expanded="false">☰ 문제 목록</button>
     <div class="brand">
       <a class="home" href="../../index.html">← 강의 자료 처음으로</a>
       <select id="setPick" class="set-pick" aria-label="다른 연습장으로 가기"><option>SQL 연습장</option></select>
@@ -203,7 +185,9 @@ pre.code { margin: 0 0 12px; padding: 12px 14px; background: var(--code-bg); bor
         <div class="lv-stats" id="lvStats"></div>
       </div>
       <div class="bar" role="progressbar" aria-label="진행도" aria-valuemin="0" aria-valuemax="100" id="barWrap"><i id="bar"></i></div>
-      <div class="cloud" id="cloud" aria-live="polite">이 브라우저에 저장됨</div>
+      <div class="sum-st">
+        <div class="cloud" id="cloud" aria-live="polite">이 브라우저에 저장됨</div>
+      </div>
     </div>
     <div class="top-btns">
       <button class="btn primary" id="nextOpen" type="button">다음 미해결 문제</button>
@@ -233,15 +217,27 @@ pre.code { margin: 0 0 12px; padding: 12px 14px; background: var(--code-bg); bor
   </div>
 </section>
 
-<div class="wrap">
+<aside class="nav-drawer" id="navDrawer">
+  <div class="nav-drawer-head">문제 목록<button class="btn ghost" id="navClose" type="button">닫기 ✕</button></div>
   <nav class="nav" id="nav" aria-label="문제 목록"></nav>
-  <main class="main" id="main">
+</aside>
+<div class="scrim" id="navScrim" hidden></div>
+<main class="main" id="main">
+  <section class="pane pane-q" id="paneQ" aria-label="문제">
     <div class="card status-msg" id="loading">SQL 엔진을 불러오는 중입니다…</div>
-  </main>
-</div>
+  </section>
+  <div class="gutter" data-axis="x" role="separator" tabindex="0" aria-orientation="vertical" aria-controls="paneQ" aria-label="문제 칸 너비 — 끌거나 ← → 키로 조절, 두 번 누르면 처음 크기" aria-valuemin="22" aria-valuemax="70" aria-valuenow="40"></div>
+  <div class="pane-r" id="paneR">
+    <section class="pane pane-ed" id="paneEd" aria-label="답 쓰는 곳"></section>
+    <div class="gutter" data-axis="y" role="separator" tabindex="0" aria-orientation="horizontal" aria-controls="paneEd" aria-label="코드 칸 높이 — 끌거나 ↑ ↓ 키로 조절, 두 번 누르면 처음 크기" aria-valuemin="25" aria-valuemax="80" aria-valuenow="50"></div>
+    <section class="pane pane-out" id="paneOut" aria-label="실행 · 채점 결과"></section>
+  </div>
+</main>
+<div class="actbar" id="actBar" role="group" aria-label="실행 · 채점 단추"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/sql.js@1.8.0/dist/sql-asm.js" onerror="window.__sqlLoadFail=true"></script>
 <script src="../mf-editor.js"></script>
+<script src="../mf-layout.js"></script>
 <script src="../mf-sets.js"></script>
 <script src="../mf-nav.js"></script>
 <script>
@@ -704,6 +700,7 @@ async function initCloud() {
 }
 
 const $ = (id) => document.getElementById(id);
+const tabs = (window.MF_LAYOUT && MF_LAYOUT.tabs) || { build() {}, show() {}, label() {}, toggle() {} };   /* 결과 칸 탭 — ../mf-layout.js */
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const inline = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
 function block(text) {
@@ -803,16 +800,21 @@ function renderProblem() {
   const lvList = byLevel(p.level);
   const idxInLv = lvList.indexOf(p) + 1;
   const state = store.solved[p.no] ? '<span class="state ok">✓ 정답 처리됨</span>' : store.tried[p.no] ? '<span class="state bad">오답 ' + store.tried[p.no] + "회</span>" : "";
-  $("main").innerHTML =
+  $("paneQ").innerHTML =
     '<section class="card"><div class="p-head"><span class="lv">' + MARK[p.level] + " " + p.level + " " + idxInLv + "/" + lvList.length + '</span><span class="p-no">전체 ' + p.no + "/" + PROBLEMS.length + "번</span>" + favButtonHtml(p.no) + state + "</div>" +
     '<h2 class="p-title">' + esc(p.topic) + '</h2><div class="txt">' + block(p.q) + "</div></section>" +
-    '<section class="card"><details class="schema" id="schemaBox"' + (schemaOpen ? " open" : "") + "><summary>테이블 구조와 샘플 데이터 보기</summary><div id=\"schemaBody\"></div></details></section>" +
-    '<section class="card"><div class="editor-label">내 SQL (MySQL)<span>Ctrl + Enter: 실행 · Tab: 들여쓰기 (편집기 밖으로는 Ctrl + M 뒤 Tab)</span></div>' +
-    '<div id="sql" class="code-host"></div>' +
-    '<div class="actions"><button class="btn" id="run" type="button">실행</button><button class="btn primary" id="check" type="button">확인 (제출)</button>' +
-    '<button class="btn" id="expl" type="button" aria-expanded="false">해설 보기</button><span class="sp"></span>' +
-    '<button class="btn ghost" id="prev" type="button"' + (cur === 0 ? " disabled" : "") + '>← 이전</button><button class="btn ghost" id="next" type="button"' + (cur === PROBLEMS.length - 1 ? " disabled" : "") + ">다음 →</button></div></section>" +
-    '<section class="card" id="resCard" hidden></section><section class="card expl" id="explCard" hidden></section>';
+    '<section class="card"><details class="schema" id="schemaBox"' + (schemaOpen ? " open" : "") + "><summary>테이블 구조와 샘플 데이터 보기</summary><div id=\"schemaBody\"></div></details></section>";
+  $("paneEd").innerHTML =
+    '<section class="card ed-card"><div class="editor-label">내 SQL (MySQL)<span>Ctrl + Enter: 실행 · Tab: 들여쓰기 (편집기 밖으로는 Ctrl + M 뒤 Tab)</span></div>' +
+    '<div id="sql" class="code-host"></div></section>';
+  $("actBar").innerHTML =
+    '<button class="btn ghost" id="prev" type="button"' + (cur === 0 ? " disabled" : "") + '>← 이전</button><button class="btn ghost" id="next" type="button"' + (cur === PROBLEMS.length - 1 ? " disabled" : "") + '>다음 →</button><span class="sp"></span>' +
+    '<button class="btn" id="expl" type="button" aria-expanded="false">해설 보기</button><span class="act-main"><button class="btn" id="run" type="button">실행</button><button class="btn primary" id="check" type="button">확인 (제출)</button></span>';
+  $("paneOut").innerHTML = '<div class="rtabs" role="tablist" aria-label="결과 보기"></div><div class="rpanels">' +
+    '<div class="rpanel" id="rpRun" data-tab="결과 표"><p class="pane-empty">[실행] 또는 Ctrl + Enter 로 결과 표를 여기에서 봅니다.</p><section class="card" id="runCard" hidden></section></div>' +
+    '<div class="rpanel" id="rpRes" data-tab="채점"><p class="pane-empty">[확인 (제출)]을 누르면 채점 결과가 여기에 나옵니다.</p><section class="card" id="resCard" hidden></section></div>' +
+    '<div class="rpanel" id="rpExpl" data-tab="해설" hidden><section class="card expl" id="explCard" hidden></section></div></div>';
+  tabs.build();
   /* 편집기 — Monaco(../mf-editor.js). 못 띄우면 평범한 입력칸 */
   if (editor) { editor.dispose(); editor = null; }
   const gen = ++editorGen;
@@ -843,15 +845,18 @@ function renderSchema() {
   $("schemaBody").querySelectorAll(".chip").forEach((b) => b.onclick = () => { schemaTab = +b.dataset.i; renderSchema(); });
 }
 
-function showResult(html) { const c = $("resCard"); c.hidden = false; c.innerHTML = html; }
+function showResult(html) { const c = $("resCard"); c.hidden = false; c.innerHTML = html; const rp = $("rpRes"); if (rp) rp.scrollTop = 0; tabs.show("rpRes"); }
+/** [실행] 결과 — 「결과 표」 탭(채점과 따로 — D26) */
+function showRun(html) { const c = $("runCard"); c.hidden = false; c.innerHTML = html; const rp = $("rpRun"); if (rp) rp.scrollTop = 0; tabs.show("rpRun"); }
 /** 지금 쓴 SQL — 편집기가 아직 안 떴으면 저장해 둔 것 */
 const mySql = () => (editor ? editor.get() : store.drafts[PROBLEMS[cur].no] || "");
 function run() {
   const p = PROBLEMS[cur], sql = mySql();
   const r = core.runSql(p, sql);
-  if (!r.ok) { showResult('<div class="banner bad">SQL 오류: ' + esc(r.error) + "</div>" + notesHtml(r.notes)); return; }
+  if (!r.ok) { tabs.label("rpRun", "결과 표 🔴", "bad"); showRun('<div class="banner bad">SQL 오류: ' + esc(r.error) + "</div>" + notesHtml(r.notes)); return; }
   const title = r.mode === "verify" ? "실행 후 확인 쿼리 결과 (이 문제는 실행 결과 상태로 채점합니다)" : "실행 결과";
-  showResult('<div class="banner info">실행만 했습니다. 채점하려면 [확인 (제출)]을 누르세요.</div>' + notesHtml(r.notes) + '<div class="res-title">' + title + " · " + r.rows.length + "행</div>" + tableHtml(r.cols, r.rows));
+  tabs.label("rpRun", "결과 표 · " + r.rows.length + "행", "");
+  showRun('<div class="banner info">실행만 했습니다. 채점하려면 [확인 (제출)]을 누르세요.</div>' + notesHtml(r.notes) + '<div class="res-title">' + title + " · " + r.rows.length + "행</div>" + tableHtml(r.cols, r.rows));
 }
 function check() {
   const p = PROBLEMS[cur], sql = mySql();
@@ -861,7 +866,7 @@ function check() {
   if (g.status === "error") {
     banner = '<div class="banner bad"><span class="grow">SQL 오류: ' + esc(g.message) + "</span></div>";
   } else {
-    tbl = '<div class="res-title">내 결과 · ' + g.result.rows.length + "행</div>" + tableHtml(g.result.cols, g.result.rows);
+    tbl = '<details class="checks-box"' + (g.status === "ok" ? "" : " open") + "><summary>내 결과 · " + g.result.rows.length + "행</summary>" + tableHtml(g.result.cols, g.result.rows) + "</details>";
     if (g.status === "ok") {
       const first = !store.solved[p.no];
       store.solved[p.no] = true;
@@ -873,6 +878,7 @@ function check() {
     }
   }
   if (g.status !== "ok") { save(); renderNav(); }
+  tabs.label("rpRes", "채점 " + (g.status === "ok" ? "✓" : "✗"), g.status === "ok" ? "ok" : "bad");
   showResult(banner + notesHtml(g.notes) + tbl);
   const gn = $("goNext"); if (gn) gn.onclick = () => { const j = neighbor(1); if (j >= 0) go(j); };
   refreshState();
@@ -887,15 +893,15 @@ function toggleExpl() {
   explOpen = !explOpen;
   b.textContent = explOpen ? "해설 닫기" : "해설 보기";
   b.setAttribute("aria-expanded", explOpen);
-  if (!explOpen) { c.hidden = true; return; }
+  if (!explOpen) { c.hidden = true; tabs.toggle("rpExpl", false); return; }
   const exp = core.expected(p);
   const title = p.v ? "정답 실행 후 확인 쿼리 결과" : "정답 쿼리의 결과";
-  c.hidden = false;
+  c.hidden = false; tabs.toggle("rpExpl", true);
   c.innerHTML = "<h4>정답 쿼리</h4><pre class=\"code\">" + esc(p.a) + "</pre>" +
     (p.v ? "<h4>확인 쿼리</h4><pre class=\"code\">" + esc(p.vm || p.v) + "</pre>" : "") +
     "<h4>해설</h4><div class=\"txt\">" + block(p.e) + "</div><h4>" + title + " · " + exp.rows.length + "행</h4>" + tableHtml(exp.cols, exp.rows, 30) +
     '<div class="more">같은 결과를 내는 다른 쿼리도 정답으로 인정됩니다.</div>';
-  c.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  tabs.show("rpExpl");
 }
 function go(i) {
   cur = Math.max(0, Math.min(PROBLEMS.length - 1, i));
