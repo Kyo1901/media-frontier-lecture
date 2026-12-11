@@ -12,5 +12,5 @@ import { useState, useEffect } from 'react';
 export function useArticles() {
   /* [1] 여기에 옮깁니다 */
 
-  /* [2] App 이 쓰는 것을 돌려줍니다 — 10번 슬라이드 */
+  /* [2] App 이 쓰는 것을 돌려줍니다 — 18번 슬라이드 */
 }

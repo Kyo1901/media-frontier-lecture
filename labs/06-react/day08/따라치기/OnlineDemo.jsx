@@ -1,12 +1,12 @@
 /* ============================================================
-   따라치기 ① — OnlineDemo.jsx (출발 · 옮기기 «전»)   8일차 15~18번 슬라이드
+   따라치기 ① — OnlineDemo.jsx (출발 · 옮기기 «전»)   8일차 8~11번 슬라이드
 
    예시 출처 — React 공식 문서 「커스텀 Hook으로 로직 재사용하기」의 온라인 상태 예시를
    우리 말로 바꿨습니다.  https://ko.react.dev/learn/reusing-logic-with-custom-hooks
 
-   🔴 이 파일을 src/ 에 두고 App.jsx 에 «잠깐» 붙입니다(15번) — 따라치기가 끝나면 그 네 줄을 지웁니다(21번).
-   🔴 아래 두 컴포넌트에 «똑같은 11 줄»이 있습니다 — ✂ 사이를 새 파일 src/useOnlineStatus.js 로 옮깁니다(17번).
-   확인 — F12 → Network(네트워크) → No throttling 을 Offline 으로 → 배지 · 단추가 «함께» 바뀝니까(18번).
+   🔴 이 파일을 src/ 에 두고 App.jsx 에 «잠깐» 붙입니다(8번) — 2차시 첫머리에 그 네 줄을 지웁니다(15번).
+   🔴 아래 두 컴포넌트에 «똑같은 11 줄»이 있습니다 — ✂ 사이를 새 파일 src/useOnlineStatus.js 로 옮깁니다(10번).
+   확인 — F12 → Network(네트워크) → No throttling 을 Offline 으로 → 배지 · 단추가 «함께» 바뀝니까(11번).
           🔴 끝나면 No throttling 으로 꼭 되돌립니다.
    ============================================================ */
 
@@ -30,7 +30,7 @@ function OnlineBadge() {
 }
 
 function ScrapButton() {
-  /* 🔴 위와 «똑같은» 11 줄 — 옮긴 뒤에는 지우고 한 줄로 부릅니다(18번) */
+  /* 🔴 위와 «똑같은» 11 줄 — 옮긴 뒤에는 지우고 한 줄로 부릅니다(11번) */
   const [isOnline, setIsOnline] = useState(true);
   useEffect(() => {
     const on = () => setIsOnline(true);
