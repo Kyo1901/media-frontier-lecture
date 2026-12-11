@@ -1095,7 +1095,7 @@ export default function App() {
 }
 </code></pre>
 <p><strong>해설</strong></p>
-<p>배열 state 는 <strong>새 배열</strong>로 바꿔야 React 가 알아챕니다 — <code>[...c, book]</code> 은 앞의 것을 펼친 뒤 하나를 더한 새 배열입니다. <code>push</code> 는 원래 배열을 고칠 뿐 «새 값»이 아니라서, 같은 배열을 넣으면 화면이 그대로입니다.
+<p>배열 state 는 <strong>새 배열</strong>로 바꿔야 React 가 알아챕니다 — <code>[...cart, book]</code> 은 지금 <code>cart</code> 를 펼친 뒤 책 하나를 더한 새 배열입니다. <code>push</code> 는 원래 배열을 고칠 뿐 «새 값»이 아니라서, 같은 배열을 넣으면 화면이 그대로입니다.
 합계는 state 로 따로 두지 않고 <strong>그릴 때마다 <code>cart</code> 에서 계산</strong>합니다 — 담은 목록과 합계가 어긋날 일이 없습니다.</p>
 <p><strong>검사 항목</strong> (4개)</p>
 <ol>

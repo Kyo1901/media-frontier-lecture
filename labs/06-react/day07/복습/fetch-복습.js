@@ -9,6 +9,7 @@
 //     (서버가 이 파일 안에 들어 있어서 따로 띄울 것이 없습니다. 아래 «가짜 서버» 는 건드리지 마세요)
 //
 //  읽는 법 —  ✅ 맞음   ⬜ 아직(「지금 값」을 보고 고치세요)
+//            ⬜ 실행 중 오류 — 오류 문구 · 줄 번호를 보고 그 줄부터 고치세요
 //  고치는 곳 — «✏️» 표시가 있는 줄만. 답은 전부 main 안에 씁니다.
 //
 //  🔴 await 는 async 함수 «안»에서만 됩니다 — 아래 main() 이 그 함수입니다.
@@ -44,13 +45,36 @@ async function deadAddress() {
 }
 
 // ───────── 채점 도우미 (건드리지 마세요) ───────────────────────
-let pass = 0, total = 0;
-function check(no, actual, expected) {
-  total++;
+const TOTAL = 9;
+let pass = 0;
+function show(v) {
+  if (v === undefined) return "undefined";
+  if (v instanceof Promise) return "Promise — await 를 빠뜨렸나요?";
+  return JSON.stringify(v, (k, x) => (x === undefined ? "«undefined»" : x instanceof Promise ? "«Promise»" : x))
+    .replace(/"«(undefined|Promise)»"/g, "$1");
+}
+function check(no, getActual, expected) {
+  let actual;
+  try {
+    actual = getActual();
+  } catch (e) {
+    console.log(`⬜ [${no}] 실행 중 오류 — ${e.message}`);
+    return;
+  }
   const ok = JSON.stringify(actual) === JSON.stringify(expected);
   if (ok) pass++;
-  console.log(ok ? `✅ [${no}]` : `⬜ [${no}] 아직 — 지금 값: ${JSON.stringify(actual)}`);
+  console.log(ok ? `✅ [${no}]` : `⬜ [${no}] 아직 — 지금 값: ${show(actual)}`);
 }
+function lineOf(e) {
+  const at = String(e && e.stack).split("\n").find((l) => l.includes(__filename));
+  const m = at && at.match(/:(\d+):\d+\)?$/);
+  return m ? ` (${m[1]}번째 줄)` : "";
+}
+
+// await 를 빠뜨린 fetch 가 터지면 try/catch 도 main 의 catch 도 거치지 않는다 — 여기서 받고 채점은 이어 간다
+process.on("unhandledRejection", (e) => {
+  console.log(`⬜ 실행 중 오류 — ${e && e.message}${lineOf(e)} · 어딘가 fetch 앞에 await 를 빠뜨렸나요?`);
+});
 
 // ───────── 여기서부터 풉니다 ───────────────────────────────────
 async function main() {
@@ -64,14 +88,14 @@ async function main() {
   //     그래서 await 가 두 번입니다. 한 번만 쓰면 Promise 가 담깁니다.
   let articles;
   // ✏️ 여기에 두 줄을 쓰세요 (const res1 = await fetch(…) → articles = await …)
-  check("1", Array.isArray(articles) ? [articles.length, articles[0].title] : "배열이 아닙니다", [6, "여야 예산안 놓고 공방"]);
+  check("1", () => (Array.isArray(articles) ? [articles.length, articles[0].title] : "배열이 아닙니다"), [6, "여야 예산안 놓고 공방"]);
 
   // ── [2] 404 는 «안 터집니다» ─────────────────────────────────
   //  ${BASE}/없는파일.json 을 fetch 하고, 응답의 ok 와 status 를 꺼내세요.
   //  🔴 fetch 는 404 를 «성공»으로 줍니다 — 터지지 않습니다. 그래서 res.ok 를 직접 봐야 합니다.
   let ok2, status2;
   // ✏️ 여기에 fetch 한 줄 + ok2 · status2 에 값을 담는 두 줄
-  check("2", [ok2, status2], [false, 404]);
+  check("2", () => [ok2, status2], [false, 404]);
 
   // ── [3] 서버가 «꺼져 있으면» 터집니다 → try / catch ──────────
   //  DEAD 주소로 fetch 하면 이번에는 «터집니다». catch 에서 오류 이름을 errName 에 담으세요.
@@ -82,7 +106,7 @@ async function main() {
   } catch (e) {
     // ✏️ errName 에 e.name 을 담기
   }
-  check("3", errName, "TypeError");
+  check("3", () => errName, "TypeError");
 
   // ── [4] finally — 어느 길로 끝나도 «한 번» 지납니다 ──────────
   //  try 가 성공해도 · catch 로 가도 finally 는 지납니다. 아래 함수의 finally 에서 runs 를 1 올리세요.
@@ -98,7 +122,7 @@ async function main() {
   }
   await tryFetch(BASE + "/articles.json");   // 성공하는 길
   await tryFetch(DEAD + "/articles.json");   // 터지는 길
-  check("4", runs, 2);
+  check("4", () => runs, 2);
 
   // ── [5] 종합 — React 7일차의 load 와 «같은 모양» ─────────────
   //  state 는 7일차에 useState 로 만들 세 칸(loading · error · articles)과 같습니다.
@@ -114,18 +138,27 @@ async function main() {
 
   // 받는 «동안» — await 없이 부르면 함수는 첫 await 까지만 가고 멈춘 채 Promise 를 돌려줍니다
   const waiting = load(BASE + "/articles.json");
-  check("5-a  받는 동안", state.loading, true);
+  check("5-a  받는 동안", () => state.loading, true);
   await waiting;
-  check("5-b  성공 뒤", [state.loading, state.error, state.articles.length], [false, "", 6]);
+  check("5-b  성공 뒤", () => [state.loading, state.error, state.articles.length], [false, "", 6]);
 
   await load(BASE + "/없는파일.json");
-  check("5-c  404 뒤", [state.loading, state.error.includes("404")], [false, true]);
+  check("5-c  404 뒤", () => [state.loading, state.error.includes("404")], [false, true]);
 
   await load(DEAD + "/articles.json");
-  check("5-d  서버가 꺼졌을 때", [state.loading, state.error !== ""], [false, true]);
+  check("5-d  서버가 꺼졌을 때", () => [state.loading, state.error !== ""], [false, true]);
 
-  console.log(`\n${pass} / ${total} 맞음${pass === total ? " — 7일차 준비 끝!" : ""}`);
+  // 실패한 뒤 다시 받으면 — 지난 오류가 남아 있으면 안 됩니다(① 의 error = "")
+  await load(BASE + "/articles.json");
+  check("5-e  실패 뒤 다시 성공", () => [state.loading, state.error, state.articles.length], [false, "", 6]);
+
+  console.log(`\n${pass} / ${TOTAL} 맞음${pass === TOTAL ? " — 7일차 준비 끝!" : ""}`);
   server.close();
 }
 
-main();
+main().catch((e) => {
+  console.log(`⬜ 실행 중 오류 — ${e.message}${lineOf(e)}`);
+  console.log("   🔴 이 줄을 고치면 뒤 문항이 이어서 채점됩니다.");
+  console.log(`\n${pass} / ${TOTAL} 맞음`);
+  process.exit(1);   // 서버가 열려 있어 그냥 두면 안 끝남
+});
