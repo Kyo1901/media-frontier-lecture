@@ -136,3 +136,6 @@ main.main > .status-msg { grid-column: 1 / -1; margin: 16px; }
   .actbar .act-main { gap: 6px; }
 }
 @media (max-width: 600px) { .actbar .btn { padding: 6px 10px; font-size: 14px; } }
+
+/* 줄바꿈은 «공백(어절)»에서 — 한글이 글자 중간에서 끊기면 읽기 어렵다(2026-12-11). 긴 영문 · 코드 토막은 넘칠 때만 끊는다 */
+body { word-break: keep-all; overflow-wrap: anywhere; }
