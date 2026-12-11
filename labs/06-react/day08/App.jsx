@@ -8,11 +8,12 @@
       자기 파일은 App.내것.jsx 처럼 다른 이름으로 남기십시오.
    🔴 articles.json 은 어제처럼 «public/» 에 있어야 합니다.
    오늘은 고치지 않고 «옮기는» 날입니다 — 아래 ✂ 사이(상태 넷 + 받기 effect)를 useArticles.js 로.
+   실습 ① 앞에 «따라치기»(15~21번 슬라이드) — 같은 폴더의 따라치기/ 두 파일로 옮기는 순서를 먼저 익힙니다.
 
-   ── 실습 ① (40분) ─────────────────────────────────────────
-   [1] 같은 폴더의 useArticles.js 를 src/ 에 두고, 아래 ✂ 사이를 그 함수 안으로 «그대로» 옮긴다 (6번 슬라이드)
-   [2] useArticles 맨 끝에서 App 이 쓰는 넷을 돌려준다 — articles · loading · error · reload (8번 — reload 는 reload: () => … 꼴로 «만들어» 돌려준다)
-   [3] App 에서 한 줄로 받고, 「다시 시도」 단추를 onClick={reload} 로 (9번)
+   ── 실습 ① (22분) ─────────────────────────────────────────
+   [1] 같은 폴더의 useArticles.js 를 src/ 에 두고, 아래 ✂ 사이를 그 함수 안으로 «그대로» 옮긴다 (8번 슬라이드)
+   [2] useArticles 맨 끝에서 App 이 쓰는 넷을 돌려준다 — articles · loading · error · reload (10번 — reload 는 reload: () => … 꼴로 «만들어» 돌려준다)
+   [3] App 에서 한 줄로 받고, 「다시 시도」 단추를 onClick={reload} 로 (11번)
        🔴 맨 위 import { useState, useEffect } 는 지우지 마십시오 — 아래 상태들과 탭 이름 effect 가 아직 씁니다
    [4] public/articles.json 이름을 바꿔 새로고침 → 오류 화면 → 되돌리고 「다시 시도」 — 목록이 돌아옵니까
    ★[5] 이 파일이 몇 줄 줄었는지 센다 (주석 · 빈 줄 빼고)
