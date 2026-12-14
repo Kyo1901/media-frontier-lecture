@@ -1,4 +1,4 @@
-/* 지난 시간 정답 그대로입니다 — 읽음 · 취소(3일차) + 배지 셋(4일차 실습 ② ★[5]). 오늘 [4] 에서 두 군데를 고칩니다 — props 에 id · <a href> → <Link to> (13번).
+/* 지난 시간 정답 그대로입니다 — 읽음 · 취소(3일차) + 배지 셋(4일차 실습 ② ★[5]). 오늘 [4] 에서 두 군데를 고칩니다 — props 에 id · <a href> → <Link to> (17번).
    읽은 카드는 className="card read" 가 됩니다 — index.css 의 .read 가 흐리게 합니다 (3일차 실습 ②[2]) */
 
 import { useState } from 'react';
@@ -23,7 +23,7 @@ function NewsCard({ section, title, reporter, published, views, popular, onRead 
     <li className={isRead ? "card read" : "card"}>
       <span className="badge">{section}</span>
       <span className="hot">{label}</span>
-      {/* 🔴 오늘 [4] — <a href> 를 <Link to> 로 · props 에 id (8 · 13번) */}
+      {/* 🔴 오늘 [4] — <a href> 를 <Link to> 로 · props 에 id (12 · 17번) */}
       <a href="article.html">{title}</a>
       <dl>
         <dt>기자</dt><dd>{reporter}</dd>

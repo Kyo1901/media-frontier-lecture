@@ -1,11 +1,11 @@
 /* ============================================================
    10일차 출발 — App.jsx (= 9일차 정답 그대로)
    이미 되는 것: 검색 · 섹션 다섯(건수) · 정렬 · 인기만 · 초기화 · 많이 본 셋 · 읽음 · 자동 갱신 · 다시 시도 · 검색 폼(SearchForm.jsx)
-   오늘 이 파일에서 할 일 (슬라이드 10 · 13번)
+   오늘 이 파일에서 할 일 (슬라이드 14 · 17번)
      [2] 새 파일 ArticleList.jsx 에 이 파일을 «통째로» 붙여 넣고,
          이름 둘(function App · export default App)을 ArticleList 로
      [3] 이 파일은 틀(function App() { return ( … ); } · export default App)은 두고,
-         import 와 return 안을 라우터로 — Route 둘 (6번) · 나중에 path="*" (21번, 실습 ② [7])
+         import 와 return 안을 라우터로 — Route 둘 (9번) · 나중에 path="*" (25번, 실습 ② [7])
    ============================================================ */
 
 import { useState, useEffect } from 'react';

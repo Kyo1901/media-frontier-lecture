@@ -10,7 +10,7 @@ function NewsList({ articles, onRead }) {
   return (
     <ul>
       {articles.map((a) => (
-        /* 🔴 오늘 [4] — 카드에 id 도 넘깁니다 (13번) */
+        /* 🔴 오늘 [4] — 카드에 id 도 넘깁니다 (17번) */
         <NewsCard key={a.id} section={a.section} title={a.title} reporter={a.reporter}
                   published={a.published} views={a.views} popular={a.views > 3000}
                   onRead={onRead} />
