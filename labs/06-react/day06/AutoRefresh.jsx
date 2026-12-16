@@ -21,7 +21,7 @@
         아래 { increase, search } 와 App 의 search={search} 에서 빼십시오
 
    ── 실습 ② (40분 · 4차시) — App.jsx · NewsCard.jsx 에 칠 코드 ───────
-   [1] App.jsx — 「자동 갱신 켜기 / 끄기」 단추로 붙였다 뗀다 (단추는 폼 «밖», NewsList 위)
+   [1] App.jsx — 「자동 갱신 켜기 / 끄기」 버튼으로 붙였다 뗀다 (버튼은 폼 «밖», NewsList 위)
          const [isOn, setIsOn] = useState(false);
          {isOn ? <AutoRefresh increase={increase} /> : null}
    [2] 🔴 끄면 숫자가 «멈추는지» — 아래 정리 줄(return () => clearInterval(id))을 지우고 다시 켰다 끈다 (되돌리십시오)

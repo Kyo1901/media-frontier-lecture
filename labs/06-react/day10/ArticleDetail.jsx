@@ -5,7 +5,7 @@
               맨 위에 import 두 줄 — useParams 는 19번, useArticles 는 named import:
               import { useArticles } from './useArticles.js';
           [6] 뒤로 · 목록으로 (24번)
-              return <h2> 를 하나로 감쌉니다 — return ( <article> 제목 · 단추 · 링크 </article> );
+              return <h2> 를 하나로 감쌉니다 — return ( <article> 제목 · 버튼 · 링크 </article> );
           [8] 섹션 · 기자 · 발행 · 조회수 — 코드는 슬라이드에 없습니다
    ============================================================ */
 

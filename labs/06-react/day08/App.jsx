@@ -13,7 +13,7 @@
    ── 실습 ① (22분) ─────────────────────────────────────────
    [1] 같은 폴더의 useArticles.js 를 src/ 에 두고, 아래 ✂ 사이를 그 함수 안으로 «그대로» 옮긴다 (16번 슬라이드)
    [2] useArticles 맨 끝에서 App 이 쓰는 넷을 돌려준다 — articles · loading · error · reload (18번 — reload 는 reload: () => … 꼴로 «만들어» 돌려준다)
-   [3] App 에서 한 줄로 받고, 「다시 시도」 단추를 onClick={reload} 로 (19번)
+   [3] App 에서 한 줄로 받고, 「다시 시도」 버튼을 onClick={reload} 로 (19번)
        🔴 맨 위 import { useState, useEffect } 는 지우지 마십시오 — 아래 상태들과 탭 이름 effect 가 아직 씁니다
    [4] public/articles.json 이름을 바꿔 새로고침 → 오류 화면 → 되돌리고 「다시 시도」 — 목록이 돌아옵니까
    ★[5] 이 파일이 몇 줄 줄었는지 센다 (주석 · 빈 줄 빼고)

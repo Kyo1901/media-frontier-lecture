@@ -23,10 +23,10 @@
    ── 따라 치기 (20분 · 3차시) ── AutoRefresh.jsx 맨 위 주석을 보십시오
 
    ── 실습 ② (40분) ─────────────────────────────────────────
-   [1] 「자동 갱신 켜기 / 끄기」 단추 — 켜면 AutoRefresh 가 화면에 붙고, 끄면 떨어진다
+   [1] 「자동 갱신 켜기 / 끄기」 버튼 — 켜면 AutoRefresh 가 화면에 붙고, 끄면 떨어진다
          const [isOn, setIsOn] = useState(false);
          {isOn ? <AutoRefresh increase={increase} /> : null}
-       단추는 폼 «밖», NewsList 위에 둡니다 (4일차 조건부 그대로)
+       버튼은 폼 «밖», NewsList 위에 둡니다 (4일차 조건부 그대로)
    [2] 🔴 끄면 숫자가 «멈추는지» 본다 — 그다음 AutoRefresh 의 정리 줄(return () => clearInterval(id))을 지우고
        다시 켰다 끈다 (확인했으면 되돌리십시오)
    [3] 🔴 「사라질 때」를 본다 — NewsCard.jsx 맨 위 import 에 useEffect 를 더하고, return 위에
@@ -72,7 +72,7 @@ function App() {
     <div>
       <Header readCount={readCount} visible={matched.length} total={articles.length} />
 
-      {/* 🔴 form 안의 단추는 기본이 «제출»입니다 — preventDefault 로 막고, 제출이 아닌 단추는 type="button" */}
+      {/* 🔴 form 안의 버튼은 기본이 «제출»입니다 — preventDefault 로 막고, 제출이 아닌 버튼은 type="button" */}
       <form onSubmit={(e) => e.preventDefault()}>
         <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="제목 검색" />
 

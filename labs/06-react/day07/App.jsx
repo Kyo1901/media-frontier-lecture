@@ -28,7 +28,7 @@
    ★[4] setLoading(false) 를 finally 에서 try 끝으로 옮기고 다시 [3] — 무엇이 남습니까 (되돌리십시오)
 
    ── 실습 ② (35분) ─────────────────────────────────────────
-   [1] 🔴 «오류 화면»에 「다시 시도」 단추 — 누르면 다시 받는다
+   [1] 🔴 «오류 화면»에 「다시 시도」 버튼 — 누르면 다시 받는다
        (🔴 슬라이드에 코드가 없습니다. 6일차 — useEffect 는 «무엇이 바뀌면» 다시 돕니까.
         다시 받을 때도 처음처럼 로딩을 켜고 오류를 비웁니다)
    [2] public/articles.json 이름을 바꾸고 오류 화면이 안 나오면 새로고침(F5) → 되돌리고, 오류 화면이면 [다시 시도]
@@ -84,7 +84,7 @@ function App() {
     <div>
       <Header readCount={readCount} visible={matched.length} total={articles.length} seconds={seconds} />
 
-      {/* 🔴 form 안의 단추는 기본이 «제출»입니다 — preventDefault 로 막고, 제출이 아닌 단추는 type="button" */}
+      {/* 🔴 form 안의 버튼은 기본이 «제출»입니다 — preventDefault 로 막고, 제출이 아닌 버튼은 type="button" */}
       <form onSubmit={(e) => e.preventDefault()}>
         <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="제목 검색" />
 

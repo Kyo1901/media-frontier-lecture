@@ -31,6 +31,6 @@ export function useArticles() {
     load();
   }, [retry]);
 
-  /* 🔴 실습 ① [2] — App 이 쓰는 넷을 돌려줍니다(8일차 18번). reload 는 어제 단추가 하던 한 줄에 이름을 붙인 것 */
+  /* 🔴 실습 ① [2] — App 이 쓰는 넷을 돌려줍니다(8일차 18번). reload 는 어제 버튼이 하던 한 줄에 이름을 붙인 것 */
   return { articles, loading, error, reload: () => setRetry((x) => x + 1) };
 }
