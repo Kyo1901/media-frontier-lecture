@@ -167,7 +167,7 @@ function render() {
   //  ② 검색 폼(#searchForm)의 submit 을 답니다
   //     · 🔴 e.preventDefault() — 없으면 «새로 고쳐져» 그린 것이 전부 사라집니다
   //     · #q 의 값을 state.search 에, #sort 의 값을 state.sort 에 넣고 render()
-  //  ③ 「전체」 단추(#reset)는 상태를 비우고 #q 도 비운 뒤 render()
+  //  ③ 「전체」 버튼(#reset)은 상태를 비우고 #q 도 비운 뒤 render()
   //
   //  그다음 스포츠 메뉴를 코드로 눌러 보십시오 —
   //      $('#nav a[data-section="스포츠"]').click();

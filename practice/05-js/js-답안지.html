@@ -1888,7 +1888,7 @@ for (const c of comments) {
 <h3 id="문제-49-클릭--재생--일시정지-토글">문제 49. 클릭 — 재생 / 일시정지 토글</h3>
 <p><em>코드 작성 · DOM · 이벤트</em></p>
 <p><strong>문제</strong></p>
-<p>단추(<code>#play</code>)를 누를 때마다 상태가 번갈아 바뀌게 하시오.</p>
+<p>버튼(<code>#play</code>)을 누를 때마다 상태가 번갈아 바뀌게 하시오.</p>
 <ul>
 <li>재생으로 바뀌면: 글자 <code>❚❚ 일시정지</code> · <code>aria-pressed=&quot;true&quot;</code></li>
 <li>다시 누르면: 글자 <code>▶ 재생</code> · <code>aria-pressed=&quot;false&quot;</code></li>
@@ -1907,7 +1907,7 @@ btn.addEventListener(&quot;click&quot;, () =&gt; {
 </code></pre>
 <p><strong>해설</strong></p>
 <p>「지금 재생 중인가」를 변수(<code>playing</code>)로 기억하고, 누를 때마다 <code>!playing</code> 으로 뒤집은 뒤 화면을 그 값에 맞춥니다.
-<code>aria-pressed</code> 는 화면 읽기 프로그램에게 「눌린 상태인 단추」라고 알려 줍니다. 값은 글자 <code>&quot;true&quot;</code> · <code>&quot;false&quot;</code> 입니다.</p>
+<code>aria-pressed</code> 는 화면 읽기 프로그램에게 「눌린 상태인 버튼」이라고 알려 줍니다. 값은 글자 <code>&quot;true&quot;</code> · <code>&quot;false&quot;</code> 입니다.</p>
 <p><strong>검사 항목</strong> (3개)</p>
 <ol>
 <li>한 번 누르면 「❚❚ 일시정지」 · aria-pressed true</li>
@@ -1962,10 +1962,10 @@ msg.addEventListener(&quot;input&quot;, () =&gt; {
 });
 </code></pre>
 <hr>
-<h3 id="문제-51-이벤트-위임--삭제-단추">문제 51. 이벤트 위임 — 삭제 단추</h3>
+<h3 id="문제-51-이벤트-위임--삭제-버튼">문제 51. 이벤트 위임 — 삭제 버튼</h3>
 <p><em>오류 고치기 · DOM · 이벤트</em></p>
 <p><strong>문제</strong></p>
-<p>재생 목록에서 <strong>삭제 단추를 누르면 그 곡(<code>li</code>)을 지우는</strong> 코드입니다. 처음부터 있던 곡은 잘 지워지는데, <strong>나중에 JS 로 새로 붙인 곡</strong>의 삭제 단추는 눌러도 아무 일도 없습니다.
+<p>재생 목록에서 <strong>삭제 버튼을 누르면 그 곡(<code>li</code>)을 지우는</strong> 코드입니다. 처음부터 있던 곡은 잘 지워지는데, <strong>나중에 JS 로 새로 붙인 곡</strong>의 삭제 버튼은 눌러도 아무 일도 없습니다.
 이벤트를 <strong>목록(<code>#list</code>)에 한 번만</strong> 거는 방식(위임)으로 고치시오.</p>
 <ul>
 <li>곡 이름(<code>span</code>)을 누르면 아무 일도 일어나지 않아야 합니다</li>
@@ -1993,8 +1993,8 @@ list.addEventListener(&quot;click&quot;, (e) =&gt; {
 });
 </code></pre>
 <p><strong>해설</strong></p>
-<p>클릭은 누른 요소에서 시작해 <strong>바깥 요소로 거슬러 올라갑니다</strong>(버블링). 그래서 목록 하나에만 걸어 두면 안쪽의 어떤 단추를 눌러도 목록이 압니다.
-<code>e.target</code> 은 실제로 누른 요소입니다. <code>closest(&quot;.del&quot;)</code> 로 「삭제 단추를 눌렀나」를 확인하고, 그 단추의 <code>closest(&quot;li&quot;)</code> 를 지웁니다.</p>
+<p>클릭은 누른 요소에서 시작해 <strong>바깥 요소로 거슬러 올라갑니다</strong>(버블링). 그래서 목록 하나에만 걸어 두면 안쪽의 어떤 버튼을 눌러도 목록이 압니다.
+<code>e.target</code> 은 실제로 누른 요소입니다. <code>closest(&quot;.del&quot;)</code> 로 「삭제 버튼을 눌렀나」를 확인하고, 그 버튼의 <code>closest(&quot;li&quot;)</code> 를 지웁니다.</p>
 <p><strong>검사 항목</strong> (3개)</p>
 <ol>
 <li>두 번째 곡의 삭제 → 「새벽 라디오 · 주말 산책」</li>
@@ -2002,7 +2002,7 @@ list.addEventListener(&quot;click&quot;, (e) =&gt; {
 <li>새로 붙인 곡의 삭제도 동작한다</li>
 </ol>
 <p><strong>흔한 오답</strong> — 「새로 붙인 곡의 삭제도 동작한다」에서 걸립니다</p>
-<p>시작 코드 그대로입니다. 단추마다 리스너를 다는 것은 «지금 있는» 단추에만 걸립니다. 나중에 붙인 곡의 단추에는 아무것도 걸려 있지 않습니다.</p>
+<p>시작 코드 그대로입니다. 버튼마다 리스너를 다는 것은 «지금 있는» 버튼에만 걸립니다. 나중에 붙인 곡의 버튼에는 아무것도 걸려 있지 않습니다.</p>
 <pre><code class="language-js">document.querySelectorAll(&quot;.del&quot;).forEach((btn) =&gt; {
   btn.addEventListener(&quot;click&quot;, () =&gt; {
     btn.closest(&quot;li&quot;).remove();
@@ -2013,7 +2013,7 @@ list.addEventListener(&quot;click&quot;, (e) =&gt; {
 <h3 id="문제-52-폼--막고-더하고-비우기">문제 52. 폼 — 막고, 더하고, 비우기</h3>
 <p><em>코드 작성 · DOM · 이벤트</em></p>
 <p><strong>문제</strong></p>
-<p>공연 알림 신청 폼을 만드시오. 제출하면(단추 · Enter) <strong>페이지가 새로 고쳐지지 않게</strong> 막고 —</p>
+<p>공연 알림 신청 폼을 만드시오. 제출하면(버튼 · Enter) <strong>페이지가 새로 고쳐지지 않게</strong> 막고 —</p>
 <ul>
 <li>이메일(앞뒤 공백 제거)이 비었으면 <code>#msg</code>: <code>이메일을 입력하세요</code> (목록은 그대로)</li>
 <li>아니면 <code>#subs</code> 에 <code>&lt;li&gt;</code>(글자는 이메일)를 더하고, <strong>입력칸을 비우고</strong>, <code>#msg</code>: <code>N명 신청</code>(지금까지 신청한 수)</li>
@@ -2046,7 +2046,7 @@ form.addEventListener(&quot;submit&quot;, (e) =&gt; {
 });
 </code></pre>
 <p><strong>해설</strong></p>
-<p>폼의 <code>submit</code> 은 단추 클릭과 Enter 를 <strong>둘 다</strong> 받습니다. <code>e.preventDefault()</code> 가 페이지 새로 고침을 막습니다.
+<p>폼의 <code>submit</code> 은 버튼 클릭과 Enter 를 <strong>둘 다</strong> 받습니다. <code>e.preventDefault()</code> 가 페이지 새로 고침을 막습니다.
 제출이 끝나면 입력칸을 비워 「받았다」는 것을 보여 줍니다. 신청 수는 따로 세지 않고 목록의 <code>children.length</code> 로 읽으면 화면과 어긋날 일이 없습니다.</p>
 <p><strong>검사 항목</strong> (3개)</p>
 <ol>
@@ -2466,7 +2466,7 @@ start();
 <p>재생 목록 화면을 만드시오. <code>episodes</code> 는 이미 <strong>최신순</strong>으로 놓여 있습니다.</p>
 <ul>
 <li>처음: 전부를 <code>#list</code> 에 그리고(<code>&lt;li&gt;</code> 글자는 제목) <code>#total</code> 에 <code>8편 · 총 4시간 52분</code></li>
-<li>분야 단추(<code>#cats</code> 안, 분야는 <code>data-cat</code> — 「전체」는 <code>&quot;&quot;</code>)를 누르면 그 분야만</li>
+<li>분야 버튼(<code>#cats</code> 안, 분야는 <code>data-cat</code> — 「전체」는 <code>&quot;&quot;</code>)을 누르면 그 분야만</li>
 <li>정렬(<code>#sort</code>)을 바꾸면 <code>최신순</code>(주어진 순서) · <code>재생 많은 순</code></li>
 <li>🔴 <strong>분야와 정렬은 함께 적용</strong>됩니다 — 경제를 고른 뒤 정렬을 바꾸면 경제 안에서, 정렬을 바꾼 뒤 분야를 고르면 그 정렬 그대로</li>
 <li><code>#total</code> 은 지금 보이는 회차의 수와 길이 합</li>
@@ -2530,7 +2530,7 @@ document.querySelector(&quot;#sort&quot;).addEventListener(&quot;change&quot;, (
 render();
 </code></pre>
 <p><strong>해설</strong></p>
-<p>「지금 무엇을 골랐나」(분야 · 정렬)를 <strong>상태 객체 하나</strong>에 모으고, 그리는 함수는 <strong>언제나 상태만 보고</strong> 처음부터 그립니다. 단추와 정렬은 상태를 바꾸고 <code>render()</code> 를 부를 뿐입니다.
+<p>「지금 무엇을 골랐나」(분야 · 정렬)를 <strong>상태 객체 하나</strong>에 모으고, 그리는 함수는 <strong>언제나 상태만 보고</strong> 처음부터 그립니다. 버튼과 정렬은 상태를 바꾸고 <code>render()</code> 를 부를 뿐입니다.
 이렇게 하면 조합이 늘어도 그리는 곳이 하나라 어긋나지 않습니다 — 다음 과목(React)이 이 생각 그대로입니다.</p>
 <p><strong>검사 항목</strong> (5개)</p>
 <ol>
@@ -2541,7 +2541,7 @@ render();
 <li>episodes 의 순서는 그대로</li>
 </ol>
 <p><strong>흔한 오답</strong> — 「경제를 고른 뒤 재생 많은 순 → 경제 안에서 정렬」에서 걸립니다</p>
-<p>분야 단추와 정렬이 «각자» 그리면, 경제를 고른 뒤 정렬을 바꾸는 순간 전체 목록이 정렬되어 나옵니다. 「지금 무엇을 골랐나」를 한 곳(상태)에 모아 두지 않아서입니다.</p>
+<p>분야 버튼과 정렬이 «각자» 그리면, 경제를 고른 뒤 정렬을 바꾸는 순간 전체 목록이 정렬되어 나옵니다. 「지금 무엇을 골랐나」를 한 곳(상태)에 모아 두지 않아서입니다.</p>
 <pre><code class="language-js">const list = document.querySelector(&quot;#list&quot;);
 const total = document.querySelector(&quot;#total&quot;);
 

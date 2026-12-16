@@ -1,4 +1,4 @@
-/* 연습장 공용 배치 — 상단 바 56px + [문제 칸 | 막대 | 코드 칸 / 막대 / 결과 칸(탭)] + 맨 아래 단추 막대, 1023px 이하는 한 열로 쌓기.
+/* 연습장 공용 배치 — 상단 바 56px + [문제 칸 | 막대 | 코드 칸 / 막대 / 결과 칸(탭)] + 맨 아래 버튼 막대, 1023px 이하는 한 열로 쌓기.
    색 · 글꼴 · 카드 모양은 각 풀이 페이지의 <style>. 이 파일은 «배치»만 — 페이지 <style> 뒤에 <link> 로 부른다.
    🔴 폭 · 높이는 px · % 로만(em 금지 — 2026-12-10 사이트 작업에서 글자 크기를 따라 폭이 어긋났다).
    🔴 html · body 에 transform · filter · contain 을 걸지 말 것 — React 채점 자리(body 직속 position:fixed)가 «화면 안»이어야 타이머가 안 늦는다(README 「React」).
@@ -22,7 +22,7 @@
 .set-pick-label { position: absolute; left: 0; right: 27px; top: 50%; transform: translateY(-50%); font-size: 16px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.4; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
 .set-pick:disabled + .set-pick-label { right: 5px; }
 @media (forced-colors: active) { .set-pick-label { display: none; } }
-.sum { display: flex; flex-direction: row; align-items: center; gap: 14px; flex: 1 0 auto; min-width: 0; }   /* 줄지 않고(「푼 문제」가 단추에 붙지 않게 — 시범 1024) 남는 폭을 받는다. 모자라면 이름 칸이 준다 */
+.sum { display: flex; flex-direction: row; align-items: center; gap: 14px; flex: 1 0 auto; min-width: 0; }   /* 줄지 않고(「푼 문제」가 버튼에 붙지 않게 — 시범 1024) 남는 폭을 받는다. 모자라면 이름 칸이 준다 */
 .sum-row { flex: none; flex-wrap: nowrap; gap: 12px; white-space: nowrap; }
 .big b { font-size: 17px; }
 .sum .bar { flex: 0 0 120px; }
@@ -37,7 +37,7 @@
 @media (max-width: 1439px) { .lv-stats { display: none; } }
 @media (max-width: 1279px) { .sum .bar { display: none; } }
 
-/* ── 본문 — 화면 높이에 맞춘 세 칸 + 맨 아래 단추 막대. 칸마다 따로 스크롤 ── */
+/* ── 본문 — 화면 높이에 맞춘 세 칸 + 맨 아래 버튼 막대. 칸마다 따로 스크롤 ── */
 html, body { height: 100%; }
 body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; }
 .offline, .backup { flex: none; }
@@ -78,7 +78,7 @@ main.main > .status-msg { grid-column: 1 / -1; margin: 16px; }
 /* 채점 탭 — 맨 위 배너 한 줄 + 검사 항목은 펼치기 */
 .checks-box > summary { cursor: pointer; font-size: 13.5px; color: var(--muted); margin: 2px 0 8px; }
 
-/* ── 아래 단추 막대 — 페이지의 renderProblem 이 #actBar 를 채운다(단추 id 는 페이지 것 그대로) ── */
+/* ── 아래 버튼 막대 — 페이지의 renderProblem 이 #actBar 를 채운다(버튼 id 는 페이지 것 그대로) ── */
 .actbar { flex: none; position: relative; z-index: 4; display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 6px 16px; background: var(--surface); border-top: 1px solid var(--line); }
 .actbar:empty { display: none; }
 .actbar .sp { flex: 1 1 0; }
@@ -107,7 +107,7 @@ main.main > .status-msg { grid-column: 1 / -1; margin: 16px; }
 .nav { position: static; max-height: none; overflow: visible; border: 0; border-radius: 0; background: transparent; }
 .scrim { position: fixed; inset: 0; z-index: 25; background: rgba(0, 0, 0, .45); }
 
-/* ── 1023px 이하 — 한 열로 쌓고 페이지가 스크롤(막대 숨김 · 편집기 높이 고정 · 탭 없이 모두 보임 · 단추 막대는 화면 아래에 붙음) ── */
+/* ── 1023px 이하 — 한 열로 쌓고 페이지가 스크롤(막대 숨김 · 편집기 높이 고정 · 탭 없이 모두 보임 · 버튼 막대는 화면 아래에 붙음) ── */
 @media (max-width: 1023px) {
   html, body { height: auto; }
   body { display: block; overflow: visible; }
@@ -132,7 +132,7 @@ main.main > .status-msg { grid-column: 1 / -1; margin: 16px; }
   .rtabs { display: none; }
   .rpanels { display: flex; flex-direction: column; gap: 14px; }
   .rpanel > .card { border: 1px solid var(--line); border-radius: 12px; }
-  .actbar { position: sticky; bottom: 0; flex-wrap: wrap; justify-content: flex-end; gap: 6px; padding: 8px 12px; }   /* 두 줄로 접혀도 둘째 줄은 오른쪽에 — 주 단추([실행] · [확인])가 오른쪽 끝에 남게(2026-12-10 시범 375) */
+  .actbar { position: sticky; bottom: 0; flex-wrap: wrap; justify-content: flex-end; gap: 6px; padding: 8px 12px; }   /* 두 줄로 접혀도 둘째 줄은 오른쪽에 — 주 버튼([실행] · [확인])이 오른쪽 끝에 남게(2026-12-10 시범 375) */
   .actbar .act-main { gap: 6px; }
 }
 @media (max-width: 600px) { .actbar .btn { padding: 6px 10px; font-size: 14px; } }

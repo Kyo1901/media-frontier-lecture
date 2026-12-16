@@ -4,7 +4,7 @@ function EmptyMessage() {
   return <p className="empty">찾는 기사가 없습니다</p>;
 }
 
-/* 🔴 오늘 [6] — 읽음이 통으로 가면 onRead 는 받지도 넘기지도 않습니다 (6 · 21번) */
+/* 🔴 오늘 [6] — 읽음이 Context 로 가면 onRead 는 받지도 넘기지도 않습니다 (6 · 21번) */
 function NewsList({ articles, onRead }) {
   if (articles.length === 0) return <EmptyMessage />;
 

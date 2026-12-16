@@ -68,7 +68,7 @@
     document.addEventListener("DOMContentLoaded", function () { setTimeout(syncPick, 0); });
   }
 
-  /* 문제 목록 서랍 — 열린 동안 서랍 밖(body 의 다른 자식)을 inert 로: Tab 이 상단 바 · 본문 · 단추 막대로 새지 않는다(2026-12-10 시범).
+  /* 문제 목록 서랍 — 열린 동안 서랍 밖(body 의 다른 자식)을 inert 로: Tab 이 상단 바 · 본문 · 버튼 막대로 새지 않는다(2026-12-10 시범).
      aria-hidden 인 자리(React 채점 자리 · 엔진 확인 iframe)는 건드리지 않는다 */
   var btn = document.getElementById("navBtn"), drawer = document.getElementById("navDrawer"),
       scrim = document.getElementById("navScrim"), closeB = document.getElementById("navClose");
@@ -77,7 +77,7 @@
       return el !== drawer && el !== scrim && el.tagName !== "SCRIPT" && el.getAttribute("aria-hidden") !== "true";
     });
   }
-  /* back: true = ☰ 단추로, "title" = 문제 제목으로(번호를 골라 닫을 때 — 누른 번호 단추는 다시 그려져 없어진다), 그 밖 = 옮기지 않음 */
+  /* back: true = ☰ 버튼으로, "title" = 문제 제목으로(번호를 골라 닫을 때 — 누른 번호 버튼은 다시 그려져 없어진다), 그 밖 = 옮기지 않음 */
   function setNav(open, back) {
     if (!btn || !drawer) return;
     root.classList.toggle("mf-nav-open", open);
@@ -94,7 +94,7 @@
   if (closeB) closeB.addEventListener("click", function () { setNav(false, true); });
   if (scrim) scrim.addEventListener("click", function () { setNav(false, true); });
   /* 번호를 누르면 페이지의 #nav 처리(go)가 먼저 돌고, 여기서 서랍을 닫는다.
-     「즐겨찾기만 보기」는 페이지가 목록을 다시 그려 누른 단추가 없어진다 — 새 단추로 포커스를 되돌린다 */
+     「즐겨찾기만 보기」는 페이지가 목록을 다시 그려 누른 버튼이 없어진다 — 새 버튼으로 포커스를 되돌린다 */
   if (drawer) drawer.addEventListener("click", function (e) {
     if (!e.target.closest) return;
     if (e.target.closest(".nb")) setNav(false, "title");

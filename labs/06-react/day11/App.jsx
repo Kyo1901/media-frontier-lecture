@@ -3,7 +3,7 @@
    오늘 이 파일에서 할 일 (18 · 27번)
      [2] 맨 바깥을 <ArticleProvider> 로 감쌉니다 — 🔴 BrowserRouter «바깥» (14 · 23번)
          위에 import { ArticleProvider } from './ArticleContext.jsx';
-     ★[8] 제공자를 Route 의 element 안으로 옮겨 보고 — 되돌립니다 (23번)
+     ★[8] Provider(제공자)를 Route 의 element 안으로 옮겨 보고 — 되돌립니다 (23번)
    ============================================================ */
 
 import { BrowserRouter, Routes, Route } from 'react-router';

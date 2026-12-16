@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* 색 · 글꼴 · 카드 모양. 배치(상단 바 + 문제 | 코드 / 결과(탭) + 아래 단추 막대 · ☰ 문제 목록 서랍 · 1023px 이하 한 열)는 공용 ../mf-layout.css · ../mf-layout.js */
+/* 색 · 글꼴 · 카드 모양. 배치(상단 바 + 문제 | 코드 / 결과(탭) + 아래 버튼 막대 · ☰ 문제 목록 서랍 · 1023px 이하 한 열)는 공용 ../mf-layout.css · ../mf-layout.js */
 :root {
   --bg: #f3f5f7;
   --surface: #ffffff;
@@ -233,7 +233,7 @@ pre.code { margin: 0 0 12px; padding: 12px 14px; background: var(--code-bg); bor
     <section class="pane pane-out" id="paneOut" aria-label="실행 · 채점 결과"></section>
   </div>
 </main>
-<div class="actbar" id="actBar" role="group" aria-label="실행 · 채점 단추"></div>
+<div class="actbar" id="actBar" role="group" aria-label="실행 · 채점 버튼"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/sql.js@1.8.0/dist/sql-asm.js" onerror="window.__sqlLoadFail=true"></script>
 <script src="../mf-editor.js"></script>
@@ -418,7 +418,7 @@ const MYSQL_SHIM = (() => {
      · a / b → a * 1.0 / b   (MySQL 의 / 는 늘 소수 나눗셈 · SQLite 는 정수끼리면 몫만)
      · a DIV b → 정수 나눗셈 · a MOD b → a % b · && → AND · <=> → IS
      · || → OR   (🔴 MySQL 에서 || 는 «문자열 잇기»가 아니라 OR — 그대로 흉내 내고 안내문을 붙인다)
-     · LEFT( · RIGHT( → 함수 이름을 바꿔 부른다 (SQLite 에서는 JOIN 낱말이라 함수로 못 쓴다)
+     · LEFT( · RIGHT( → 함수 이름을 바꿔 부른다 (SQLite 에서는 JOIN 단어라 함수로 못 쓴다)
      · TIMESTAMPDIFF(YEAR, …) · INTERVAL 3 DAY → 함수가 받을 수 있는 글자로
      · AUTO_INCREMENT · ENGINE= · CHARSET= 지우기 · CAST(… AS DATE) → AS TEXT */
   const RENAME = { LEFT: "MY_LEFT", RIGHT: "MY_RIGHT" };

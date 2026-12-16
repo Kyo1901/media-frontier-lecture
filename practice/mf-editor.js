@@ -17,7 +17,7 @@
  *   한계: JSX 글자 속 `'`(It's) 뒤 태그는 못 닫는다(색칠기가 ' 를 문자열 시작으로 본다 — 안 닫힐 뿐 잘못 넣지 않는다). 태그 사이 Enter 는 세 줄로 안 벌어진다.
  * - Emmet(emmet: true — HTML/CSS · React 연습장): emmet-monaco-es 5.7.0(MIT)을 jsDelivr 에서 편집기와 «나란히» 늦게 받아 등록한다(SRI 고정).
  *   못 받으면(10초) 조용히 끈다 — 편집기 · closeTag · closeJsx 는 그대로. 약어는 자동완성 목록 항목으로 뜨고 Tab · Enter 로 고른다.
- *   HTML · CSS 는 라이브러리 공급자를 감싸 거른다 — 본문 글자 끝의 낱말(`<p>메뉴 nav`)은 숨기고(줄 첫머리 · `>` 뒤 공백뿐일 때만),
+ *   HTML · CSS 는 라이브러리 공급자를 감싸 거른다 — 본문 글자 끝의 단어(`<p>메뉴 nav`)는 숨기고(줄 첫머리 · `>` 뒤 공백뿐일 때만),
  *   CSS 는 약어가 속성 이름의 앞부분이면(`mar` → margin) 숨겨 Monaco 의 속성 제안에 맡긴다. `!` 는 수업 꼴(lang="ko" · meta charset · viewport 없음).
  *   JSX 는 라이브러리 공급자(emmetJSX)를 안 쓰고 우리 공급자가 expandAbbreviation 만 빌린다 — JSX 태그 자리(return ( · => · 태그 끝 > 뒤 …)에서만,
  *   문서에 있는 소문자 이름(title · main)은 숨김(대문자 컴포넌트는 예외), 빈 요소는 `/>`, class → className.
@@ -158,7 +158,7 @@
     return cssProps;
   }
   function itemLabel(s) { return typeof s.label === "string" ? s.label : (s.label && s.label.label) || ""; }
-  /** H 규칙 — 약어 앞이 줄 첫머리이거나 마지막 `>` 뒤가 공백뿐일 때만(본문 글자 끝의 낱말은 숨김) */
+  /** H 규칙 — 약어 앞이 줄 첫머리이거나 마지막 `>` 뒤가 공백뿐일 때만(본문 글자 끝의 단어는 숨김) */
   function keepHtml(s, line) {
     var r = s.range, sc = r && (r.startColumn || (r.insert && r.insert.startColumn));
     if (!sc) return true;

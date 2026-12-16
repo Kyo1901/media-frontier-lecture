@@ -812,7 +812,7 @@ for (const c of comments) {
 <h2 id="고급-12문제">고급 (12문제)</h2>
 <h3 id="문제-49-클릭--재생--일시정지-토글">문제 49. 클릭 — 재생 / 일시정지 토글</h3>
 <p><em>코드 작성 · DOM · 이벤트</em></p>
-<p>단추(<code>#play</code>)를 누를 때마다 상태가 번갈아 바뀌게 하시오.</p>
+<p>버튼(<code>#play</code>)을 누를 때마다 상태가 번갈아 바뀌게 하시오.</p>
 <ul>
 <li>재생으로 바뀌면: 글자 <code>❚❚ 일시정지</code> · <code>aria-pressed=&quot;true&quot;</code></li>
 <li>다시 누르면: 글자 <code>▶ 재생</code> · <code>aria-pressed=&quot;false&quot;</code></li>
@@ -836,9 +836,9 @@ for (const c of comments) {
 <p><strong>작성할 것 — DOM · 이벤트</strong></p>
 <pre><code class="language-js">
 </code></pre>
-<h3 id="문제-51-이벤트-위임--삭제-단추">문제 51. 이벤트 위임 — 삭제 단추</h3>
+<h3 id="문제-51-이벤트-위임--삭제-버튼">문제 51. 이벤트 위임 — 삭제 버튼</h3>
 <p><em>오류 고치기 · DOM · 이벤트</em></p>
-<p>재생 목록에서 <strong>삭제 단추를 누르면 그 곡(<code>li</code>)을 지우는</strong> 코드입니다. 처음부터 있던 곡은 잘 지워지는데, <strong>나중에 JS 로 새로 붙인 곡</strong>의 삭제 단추는 눌러도 아무 일도 없습니다.
+<p>재생 목록에서 <strong>삭제 버튼을 누르면 그 곡(<code>li</code>)을 지우는</strong> 코드입니다. 처음부터 있던 곡은 잘 지워지는데, <strong>나중에 JS 로 새로 붙인 곡</strong>의 삭제 버튼은 눌러도 아무 일도 없습니다.
 이벤트를 <strong>목록(<code>#list</code>)에 한 번만</strong> 거는 방식(위임)으로 고치시오.</p>
 <ul>
 <li>곡 이름(<code>span</code>)을 누르면 아무 일도 일어나지 않아야 합니다</li>
@@ -859,7 +859,7 @@ for (const c of comments) {
 </code></pre>
 <h3 id="문제-52-폼--막고-더하고-비우기">문제 52. 폼 — 막고, 더하고, 비우기</h3>
 <p><em>코드 작성 · DOM · 이벤트</em></p>
-<p>공연 알림 신청 폼을 만드시오. 제출하면(단추 · Enter) <strong>페이지가 새로 고쳐지지 않게</strong> 막고 —</p>
+<p>공연 알림 신청 폼을 만드시오. 제출하면(버튼 · Enter) <strong>페이지가 새로 고쳐지지 않게</strong> 막고 —</p>
 <ul>
 <li>이메일(앞뒤 공백 제거)이 비었으면 <code>#msg</code>: <code>이메일을 입력하세요</code> (목록은 그대로)</li>
 <li>아니면 <code>#subs</code> 에 <code>&lt;li&gt;</code>(글자는 이메일)를 더하고, <strong>입력칸을 비우고</strong>, <code>#msg</code>: <code>N명 신청</code>(지금까지 신청한 수)</li>
@@ -1053,7 +1053,7 @@ start();
 <p>재생 목록 화면을 만드시오. <code>episodes</code> 는 이미 <strong>최신순</strong>으로 놓여 있습니다.</p>
 <ul>
 <li>처음: 전부를 <code>#list</code> 에 그리고(<code>&lt;li&gt;</code> 글자는 제목) <code>#total</code> 에 <code>8편 · 총 4시간 52분</code></li>
-<li>분야 단추(<code>#cats</code> 안, 분야는 <code>data-cat</code> — 「전체」는 <code>&quot;&quot;</code>)를 누르면 그 분야만</li>
+<li>분야 버튼(<code>#cats</code> 안, 분야는 <code>data-cat</code> — 「전체」는 <code>&quot;&quot;</code>)을 누르면 그 분야만</li>
 <li>정렬(<code>#sort</code>)을 바꾸면 <code>최신순</code>(주어진 순서) · <code>재생 많은 순</code></li>
 <li>🔴 <strong>분야와 정렬은 함께 적용</strong>됩니다 — 경제를 고른 뒤 정렬을 바꾸면 경제 안에서, 정렬을 바꾼 뒤 분야를 고르면 그 정렬 그대로</li>
 <li><code>#total</code> 은 지금 보이는 회차의 수와 길이 합</li>

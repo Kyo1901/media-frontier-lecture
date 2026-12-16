@@ -1,7 +1,7 @@
 /* ============================================================
    11일차 출발 — NewsCard.jsx (= 10일차 정답 그대로)
    읽은 카드는 className="card read" — index.css 의 .read 가 흐리게 합니다
-   🔴 오늘 [6] — 읽음을 통으로: useState(isRead) · onRead · markRead 를 지우고
+   🔴 오늘 [6] — 읽음을 Context 로: useState(isRead) · onRead · markRead 를 지우고
       useArticleContext() 에서 readIds · toggleRead 를 꺼냅니다 (21 · 22번)
    ============================================================ */
 

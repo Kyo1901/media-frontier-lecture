@@ -711,11 +711,11 @@ p.score   { color: blue; }
 <p><strong>흔한 오답</strong> — ①</p>
 <p>HTML 에 적은 class 순서가 영향을 줄 것 같아 보입니다. 순서를 보는 곳은 <strong>CSS 쪽</strong>뿐입니다.</p>
 <hr>
-<h3 id="문제-19-단추는-글꼴을-물려받지-않는다">문제 19. 단추는 글꼴을 물려받지 않는다</h3>
+<h3 id="문제-19-버튼은-글꼴을-물려받지-않는다">문제 19. 버튼은 글꼴을 물려받지 않는다</h3>
 <p><em>고쳐 쓰기 · CSS</em></p>
 <p><strong>문제</strong></p>
-<p>문단은 둘러싼 <code>.sub</code> 의 글꼴(Georgia · 18px)을 물려받는데, <strong>단추는 물려받지 않아서</strong> 누군가 시작 코드처럼 값을 다시 적어 맞춰 두었습니다.
-지금 화면은 맞지만, <code>.sub</code> 의 글꼴을 바꾸는 날 단추만 옛 글꼴로 남습니다. 단추가 <strong>둘러싼 글꼴을 물려받게</strong> 고치시오. 단추 규칙에 글꼴 이름 · 크기 값을 직접 쓰지 말 것.</p>
+<p>문단은 둘러싼 <code>.sub</code> 의 글꼴(Georgia · 18px)을 물려받는데, <strong>버튼은 물려받지 않아서</strong> 누군가 시작 코드처럼 값을 다시 적어 맞춰 두었습니다.
+지금 화면은 맞지만, <code>.sub</code> 의 글꼴을 바꾸는 날 버튼만 옛 글꼴로 남습니다. 버튼이 <strong>둘러싼 글꼴을 물려받게</strong> 고치시오. 버튼 규칙에 글꼴 이름 · 크기 값을 직접 쓰지 말 것.</p>
 <p><strong>HTML (고정)</strong></p>
 <pre><code class="language-html">&lt;section class=&quot;sub&quot;&gt;
   &lt;p&gt;매주 금요일, 새 회차 알림을 받아 보세요.&lt;/p&gt;
@@ -742,11 +742,11 @@ p.score   { color: blue; }
 <code>inherit</code> 는 「둘러싼 요소의 값을 그대로」입니다. <code>font: inherit;</code> 한 줄로 글꼴 · 크기 · 굵기를 한꺼번에 물려받게 할 수도 있습니다.</p>
 <p><strong>검사 항목</strong> (3개)</p>
 <ol>
-<li>단추 글자 크기 18px</li>
-<li>단추 글꼴이 문단과 같다</li>
-<li>.sub 의 글꼴을 바꾸면 단추도 따라 바뀐다</li>
+<li>버튼 글자 크기 18px</li>
+<li>버튼 글꼴이 문단과 같다</li>
+<li>.sub 의 글꼴을 바꾸면 버튼도 따라 바뀐다</li>
 </ol>
-<p><strong>흔한 오답</strong> — 「.sub 의 글꼴을 바꾸면 단추도 따라 바뀐다」에서 걸립니다</p>
+<p><strong>흔한 오답</strong> — 「.sub 의 글꼴을 바꾸면 버튼도 따라 바뀐다」에서 걸립니다</p>
 <p>시작 코드 그대로입니다. 지금 화면은 정답과 똑같아서 고칠 이유를 못 느끼지만, 값이 두 곳에 있어 한쪽만 바뀌는 날 어긋납니다.</p>
 <pre><code class="language-css">button {
   font-family: Georgia, serif;
@@ -791,7 +791,7 @@ p.score   { color: blue; }
 <h3 id="문제-21-오른쪽-끝에-모으기">문제 21. 오른쪽 끝에 모으기</h3>
 <p><em>빈칸 채우기 · CSS</em></p>
 <p><strong>문제</strong></p>
-<p>공연 예매 화면 아래의 단추 줄입니다. 두 단추를 한 줄에 나란히(사이 <code>8px</code>) 두고 <strong>오른쪽 끝</strong>에 모으려 합니다. <strong>Flexbox 로</strong> — 빈칸(<code>___</code>) 두 곳을 채우시오.</p>
+<p>공연 예매 화면 아래의 버튼 줄입니다. 두 버튼을 한 줄에 나란히(사이 <code>8px</code>) 두고 <strong>오른쪽 끝</strong>에 모으려 합니다. <strong>Flexbox 로</strong> — 빈칸(<code>___</code>) 두 곳을 채우시오.</p>
 <p><strong>HTML (고정)</strong></p>
 <pre><code class="language-html">&lt;div class=&quot;bar&quot;&gt;
   &lt;button type=&quot;button&quot;&gt;취소&lt;/button&gt;
@@ -819,12 +819,12 @@ button { margin: 0; }
 </code></pre>
 <p><strong>해설</strong></p>
 <p><code>justify-content</code> 는 <strong>주축(가로)</strong> 에서 아이템을 어디로 모을지 정합니다. <code>flex-start</code>(기본 — 왼쪽) · <code>center</code> · <code>flex-end</code>(오른쪽) · <code>space-between</code>(양 끝).
-확인 · 다음 같은 «앞으로 가는» 단추를 오른쪽 끝에 두는 것은 흔한 화면 관례입니다.</p>
+확인 · 다음 같은 «앞으로 가는» 버튼을 오른쪽 끝에 두는 것은 흔한 화면 관례입니다.</p>
 <p><strong>검사 항목</strong> (4개)</p>
 <ol>
-<li>두 단추가 한 줄</li>
+<li>두 버튼이 한 줄</li>
 <li>「좌석 선택 완료」가 줄의 오른쪽 끝</li>
-<li>단추 사이 8px</li>
+<li>버튼 사이 8px</li>
 <li>Flexbox 로 풀었다 (.bar 가 flex 상자)</li>
 </ol>
 <p><strong>흔한 오답</strong> — 「「좌석 선택 완료」가 줄의 오른쪽 끝」에서 걸립니다</p>
@@ -1312,10 +1312,10 @@ td {
 <p><strong>문제</strong></p>
 <p>공연 예매 사이트에서 보라색 <code>#6b3fa0</code> 이 다섯 군데에 쓰였습니다. 이 색을 <code>:root { --brand: #6b3fa0; }</code> 하나로 묶으려 합니다.
 <strong>브랜드 색을 바꾸는 날 함께 바뀌어야 하는 것</strong>만 <code>var(--brand)</code> 로 묶어야 합니다. 묶어도 되는 것을 <strong>모두</strong> 고르시오.</p>
-<p>① 로고 글자 색<br>② 「예매하기」 단추의 바탕색<br>③ 선택한 좌석의 테두리 색<br>④ 「매진 임박」 경고 글자 색 — 남은 좌석이 적다는 알림<br>⑤ 메뉴에서 «지금 보는 곳»을 표시하는 밑줄 색</p>
+<p>① 로고 글자 색<br>② 「예매하기」 버튼의 바탕색<br>③ 선택한 좌석의 테두리 색<br>④ 「매진 임박」 경고 글자 색 — 남은 좌석이 적다는 알림<br>⑤ 메뉴에서 «지금 보는 곳»을 표시하는 밑줄 색</p>
 <p><strong>정답</strong> — ① ② ③ ⑤</p>
 <p><strong>해설</strong></p>
-<p>변수는 <strong>같은 숫자가 아니라 같은 뜻</strong>을 묶습니다. 로고 · 예매 단추 · 선택한 좌석 · 지금 보는 곳 표시는 모두 「우리 브랜드」라는 뜻이라 함께 바뀌어야 합니다.
+<p>변수는 <strong>같은 숫자가 아니라 같은 뜻</strong>을 묶습니다. 로고 · 예매 버튼 · 선택한 좌석 · 지금 보는 곳 표시는 모두 「우리 브랜드」라는 뜻이라 함께 바뀌어야 합니다.
 「매진 임박」은 <strong>경고</strong>라는 다른 뜻인데 지금 우연히 같은 색일 뿐입니다. <code>--warn</code> 같은 다른 이름으로 따로 두어야 브랜드 색을 바꿔도 경고는 경고로 남습니다.</p>
 <p><strong>흔한 오답</strong> — ① ② ③ ④ ⑤</p>
 <p>값이 지금 똑같이 <code>#6b3fa0</code> 이라 다섯 개를 다 묶기 쉽습니다. 그러면 브랜드 색을 초록으로 바꾸는 날 「매진 임박」 경고까지 초록이 되어 경고로 안 보입니다.</p>
@@ -1325,7 +1325,7 @@ td {
 <p><em>코드 작성 · CSS</em></p>
 <p><strong>문제</strong></p>
 <p>창이 <strong>넓으면 3열</strong>, 창 폭이 <strong>600px 이하면 1열</strong>이 되게 하시오. (601px 이면 3열입니다.) <code>.grid</code> 는 이미 grid 상자입니다 — Grid 의 열로 푸십시오.
-미리보기 위의 폭 단추로 375 · 600 · 1000 을 눌러 확인할 수 있습니다.</p>
+미리보기 위의 폭 버튼으로 375 · 600 · 1000 을 눌러 확인할 수 있습니다.</p>
 <p><strong>HTML (고정)</strong></p>
 <pre><code class="language-html">&lt;div class=&quot;grid&quot;&gt;
   &lt;div class=&quot;item&quot;&gt;1&lt;/div&gt;

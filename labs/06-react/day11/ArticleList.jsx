@@ -15,7 +15,7 @@ function ArticleList() {
   /* 🔴 오늘 [3] — 이 줄과 아래 useSearch 줄을 useArticleContext() 한 줄로 (11 · 12 · 18번) */
   const { articles, loading, error, reload } = useArticles();
 
-  /* 🔴 오늘 [6] — 읽음은 통으로 갑니다. 이 두 줄을 지우고 Header 에는 readIds.length (21 · 27번)
+  /* 🔴 오늘 [6] — 읽음은 Context 로 갑니다. 이 두 줄을 지우고 Header 에는 readIds.length (21 · 27번)
      🔴 아래 NewsList 의 onRead={notify} 도 같이 지웁니다 — 남기면 빌드는 되고 화면이 빕니다 */
   const [readCount, setReadCount] = useState(0);
   const notify = (delta) => setReadCount((x) => x + delta);
