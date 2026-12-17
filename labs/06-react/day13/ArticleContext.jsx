@@ -1,8 +1,8 @@
 /* ============================================================
    13일차 출발 — 12일차 정답 그대로
-     (11일차) 실습 ① [1] ① createContext · ② 제공자 · ③ 꺼내는 훅
+     (11일차) 실습 ① [1] ① createContext · ② Provider(제공자) · ③ 꺼내는 훅
      (11일차) 실습 ② [6] 읽음 readIds · toggleRead   [7] 지킴 줄
-   🔴 받기 effect 는 옮기지 않았습니다 — 10일차 훅 둘을 제공자 안에서 «한 번» 부릅니다.
+   🔴 데이터를 가져오는 effect 는 옮기지 않았습니다 — 10일차 훅 둘을 Provider 안에서 «한 번» 부릅니다.
       부르는 곳이 한 군데라 상태도 한 군데입니다 (11일차 3 · 11번).
    🔴 import 가 '.jsx' 인 것은 이 저장소 검사기 규칙(solution.<이름>.jsx). 훈련생은 './useArticles.js'.
    ============================================================ */
@@ -28,7 +28,7 @@ export function ArticleProvider({ children }) {
 
 export function useArticleContext() {
   const value = useContext(ArticleContext);
-  /* (11일차 실습 ② [7]) 제공자 밖에서 부르면 사람이 읽을 말로 (11일차 25번) */
+  /* (11일차 실습 ② [7]) Provider 밖에서 부르면 사람이 읽을 말로 (11일차 25번) */
   if (value === null) throw new Error("useArticleContext 는 <ArticleProvider> 안에서만 쓸 수 있습니다");
   return value;
 }

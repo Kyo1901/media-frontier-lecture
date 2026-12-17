@@ -14,7 +14,7 @@ import SearchForm from './SearchForm.jsx';
 const SECTIONS = ["정치", "경제", "문화", "스포츠", "사회"];
 
 function ArticleList() {
-  /* 🔴 (11일차 실습 ① [3]) 10일차 훅 두 줄이 한 줄로. 받는 것도 검색도 «통»에서 (11일차 11 · 18번) */
+  /* 🔴 (11일차 실습 ① [3]) 10일차 훅 두 줄이 한 줄로. 가져오는 것도 검색도 «Context»에서 (11일차 11 · 18번) */
   const { articles, loading, error, reload, search, onType, clear, readIds } = useArticleContext();
   const [section, setSection] = useState("");
   const [popularOnly, setPopularOnly] = useState(false);
@@ -22,7 +22,7 @@ function ArticleList() {
   const [seconds, setSeconds] = useState(0);
   const [sort, setSort] = useState("최신");
 
-  /* 받아 온 articles 에 «그대로» 걸립니다 — 처음엔 빈 배열, 받으면 6건 */
+  /* 가져온 articles 에 «그대로» 걸립니다 — 처음엔 빈 배열, 가져오면 6건 */
   const sorted = [...articles].sort((a, b) =>
     sort === "조회"
       ? b.views - a.views
@@ -34,7 +34,7 @@ function ArticleList() {
     .filter((a) => section === "" || a.section === section)
     .filter((a) => !popularOnly || a.views > 3000);
 
-  /* 섹션별 건수 — 거르기와 상관없이 받은 «전체»에서 셉니다 */
+  /* 섹션별 건수 — 거르기와 상관없이 가져온 «전체»에서 셉니다 */
   const countOf = (s) => articles.filter((a) => a.section === s).length;
 
   /* (6일차) 탭 이름 — 검색이 바뀔 때만 */
@@ -66,7 +66,7 @@ function ArticleList() {
   );
   else body = (
     <div>
-      {/* 12일차 실습 ② [4] — 성공한 뒤에도 다시 받기 · 🔴 13일차 실습 ① 단계 4 — 이 버튼에도 className="btn" */}
+      {/* 12일차 실습 ② [4] — 성공한 뒤에도 다시 가져오기 · 🔴 13일차 실습 ① 단계 4 — 이 버튼에도 className="btn" */}
       <button type="button" onClick={reload}>새로 받기</button>
       <TopThree articles={articles} />
       <NewsList articles={matched} />
@@ -75,8 +75,8 @@ function ArticleList() {
 
   return (
     <div>
-      {/* (7일차 실습 ① ★[4]) 받는 동안 머리말은 「…」 */}
-      {/* (11일차 실습 ② [6]) 읽은 수는 통의 readIds 에서 셉니다 */}
+      {/* (7일차 실습 ① ★[4]) 가져오는 동안 머리말은 「…」 */}
+      {/* (11일차 실습 ② [6]) 읽은 수는 Context 의 readIds 에서 셉니다 */}
       <Header readCount={readIds.length} visible={matched.length} total={articles.length}
               seconds={seconds} loading={loading} />
 

@@ -48,7 +48,7 @@ export function useArticles() {
     load();
   }, [retry]);   /* 🔴 dispatch 는 늘 같은 함수라 안 넣어도 됩니다(12일차 18번 · 2026-12-06 실측 — 렌더링마다 같은 함수 · Oxlint 경고 0) */
 
-  /* 실습 ① [3] — 돌려주는 이름은 어제와 같습니다. 값만 state. 에서 → 제공자 · 화면은 한 글자도 안 바뀝니다 */
+  /* 실습 ① [3] — 돌려주는 이름은 어제와 같습니다. 값만 state. 에서 → Provider(제공자) · 화면은 한 글자도 안 바뀝니다 */
   return { articles: state.articles, loading: state.loading, error: state.error,
            reload: () => setRetry((x) => x + 1) };
 }
