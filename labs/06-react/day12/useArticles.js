@@ -5,10 +5,10 @@
 
 import { useState, useEffect } from 'react';
 
-/* 실습 ① [1] — 여기(함수 밖)에 initialState 와 articlesReducer 를 만듭니다 (15 · 16번) */
+/* 실습 ① [1] — 여기(함수 밖)에 initialState 와 articlesReducer 를 만듭니다 (17 · 18번) */
 
 export function useArticles() {
-  /* 실습 ① [2] — 아래 셋을 useReducer 하나로. retry 는 그대로 (16번) */
+  /* 실습 ① [2] — 아래 셋을 useReducer 하나로. retry 는 그대로 (18번) */
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");

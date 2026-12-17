@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>React · MUI 정리 — 미디어 프론티어</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+:root{color-scheme:dark;--paper:#121B23;--panel:#1A2630;--line:#2B3B47;--text:#DDE7ED;--muted:#9DB0BE;--accent:#5CC6DE;--warn:#F2C879;
+--sans:"Pretendard Variable",Pretendard,-apple-system,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+--mono:"D2Coding","Cascadia Code",Consolas,"JetBrains Mono",Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font-family:var(--sans);line-height:1.7;font-size:17px}
+html{scroll-padding-top:72px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.skip{position:absolute;left:-9999px;top:8px;z-index:30;background:var(--panel);color:var(--text);padding:6px 12px;border-radius:6px}.skip:focus{left:12px}
+.top{position:sticky;top:0;z-index:20;height:56px;display:flex;align-items:center;gap:14px;padding:0 20px;background:#0C1318;border-bottom:1px solid var(--line)}
+.brand{font-weight:700;font-size:19px;color:var(--text);white-space:nowrap}.brand:hover{text-decoration:none;color:var(--accent)}
+.course{color:var(--muted);font-size:14px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .next{margin:0 0 0 auto;font-size:14px;white-space:nowrap}
+.menu-btn{display:none;align-items:center;justify-content:center;width:40px;height:40px;margin-left:-8px;font-size:22px;line-height:1;color:var(--text);background:none;border:0;border-radius:50%;cursor:pointer}.menu-btn:hover{background:var(--panel)}
+.shell{display:grid;grid-template-columns:256px minmax(0,1fr)}
+.side{position:sticky;top:56px;align-self:start;height:calc(100vh - 56px);overflow-y:auto;padding:12px 12px 32px 0;border-right:1px solid var(--line);font-size:15px;line-height:1.45}
+.side-h{color:var(--muted);font-size:13px;margin:18px 0 4px 20px;letter-spacing:.05em}
+.side summary.side-h{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;margin-left:2px;padding:2px 12px 2px 0;border-radius:0 12px 12px 0}
+.side summary.side-h::-webkit-details-marker{display:none}
+.side summary.side-h::before{content:"▸";width:12px;font-size:15px;line-height:1}.side details[open]>summary.side-h::before{content:"▾"}
+.side summary.side-h:hover{color:var(--text)}
+.side ul{list-style:none;margin:0;padding:0}
+.side a{display:flex;align-items:baseline;gap:8px;padding:7px 12px 7px 20px;border-radius:0 18px 18px 0;color:var(--text)}
+.side a:hover{background:var(--panel);text-decoration:none}
+.side a[aria-current]{background:var(--panel);color:var(--accent);font-weight:600;box-shadow:inset 3px 0 0 var(--accent)}
+.side .n{margin-left:auto;color:var(--muted);font-size:13px;font-weight:400;white-space:nowrap}.side .now{color:var(--warn);font-size:12px;white-space:nowrap}
+.side hr{margin:14px 0 14px 20px}
+main{min-width:0;padding:32px 40px 80px}
+.scrim{position:fixed;inset:56px 0 0 0;z-index:14;background:rgba(0,0,0,.55)}
+@media (max-width:1023px){
+ .shell{grid-template-columns:minmax(0,1fr)}
+ main{padding:24px 16px 64px}
+ html:not(.js) .side{position:static;height:auto;padding-right:0;border-right:0;border-bottom:1px solid var(--line)}
+ .js .menu-btn{display:inline-flex}
+ .js .side{position:fixed;top:56px;left:0;bottom:0;height:auto;align-self:auto;width:min(256px,85vw);z-index:15;background:var(--paper);visibility:hidden;transform:translateX(-100%)}
+ .js.side-open .side{visibility:visible;transform:none}
+}
+@media (max-width:767px){.course{display:none}}
+@media (max-width:599px){.top .next{display:none}}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:34px;margin:6px 0 4px;font-weight:700}h2{font-size:22px;margin:40px 0 14px;font-weight:700;border-bottom:2px solid var(--accent);padding-bottom:6px}
+h3{font-size:19px;margin:28px 0 10px}
+.sub{color:var(--muted);margin:0}
+.cards{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;height:100%;word-break:keep-all;overflow-wrap:break-word}
+.card:hover{border-color:var(--accent);text-decoration:none}
+.card .t{display:block;color:var(--text);font-weight:600}.card .s{display:block;color:var(--muted);font-size:14px}
+.days{list-style:none;padding:0;margin:0}
+.days li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px;word-break:keep-all;overflow-wrap:break-word}
+.days .when{display:block;color:var(--muted);font-size:14px}
+.days .deck{font-weight:600;font-size:18px}.days .s{display:block;color:var(--muted);font-size:15px}
+.days .labs{display:block;margin-top:6px;font-size:14px;overflow-wrap:anywhere}
+.note{color:var(--muted);font-size:15px}.next strong{color:var(--warn)}
+footer{margin-top:48px;color:var(--muted);font-size:14px}
+kbd{font-family:var(--mono);border:1px solid var(--line);border-radius:4px;padding:0 5px}
+code{font-family:var(--mono);background:#0C1318;border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:.92em}
+pre{background:#0C1318;border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto}pre code{border:0;padding:0;background:none}
+blockquote{margin:16px 0;padding:8px 16px;border-left:4px solid var(--accent);background:var(--panel);border-radius:0 8px 8px 0}
+table{border-collapse:collapse;width:100%;margin:12px 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}th{background:var(--panel)}
+img{max-width:100%;height:auto;border-radius:6px}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.back{margin:0 0 8px}
+article.guide{max-width:1600px}
+article.guide>:is(p,ul,ol,blockquote,h2,h3,h4,dl,hr){max-width:calc(52 * 17px)}
+article.guide>p:has(img){max-width:none}
+article.guide :is(p,li)>a{overflow-wrap:anywhere}
+article.guide :is(p,li) code{overflow-wrap:anywhere}
+.code-wrap{position:relative}.code-wrap pre{padding-right:96px}
+.copy-btn{position:absolute;top:8px;right:8px;font:600 13px/1.2 var(--sans);color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer}
+.copy-btn:hover{border-color:var(--accent)}.copy-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.copy-msg{display:block;color:var(--warn);font-size:14px;margin:-8px 0 12px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top"><button class="menu-btn" type="button" aria-controls="side" aria-expanded="false" aria-label="메뉴 열기">☰</button><a class="brand" href="../index.html">강의 자료</a><span class="course">[미디어 프론티어] 데이터 분석을 통한 고객경험 설계과정</span><p class="note next top-next">다음 공개 — <strong>12/22 (화)</strong> React</p></header>
+<div class="shell">
+<nav id="side" class="side" aria-label="사이트 메뉴"><ul><li><a href="../index.html">처음으로</a></li></ul><details class="side-g" data-g="과목별 슬라이드" open><summary class="side-h">과목별 슬라이드</summary><ul><li><a href="../index.html#s-01-db">DB (MySQL)<span class="n">9일</span></a></li><li><a href="../index.html#s-02-htmlcss">HTML/CSS<span class="n">6일</span></a></li><li><a href="../index.html#s-03-crawling">크롤링 (Python)<span class="n">4일</span></a></li><li><a href="../index.html#s-04-mini">미니프로젝트<span class="n">3일</span></a></li><li><a href="../index.html#s-05-js">JavaScript<span class="n">9일</span></a></li><li><a href="../index.html#s-06-react">React<span class="now">수업 중</span><span class="n">14일</span></a></li></ul></details><details class="side-g" data-g="연습 문제" open><summary class="side-h">연습 문제</summary><ul><li><a href="../practice/01-db/sql.html">SQL 연습장<span class="n">110문제</span></a></li><li><a href="../practice/02-htmlcss/htmlcss.html">HTML/CSS 연습장<span class="n">40문제</span></a></li><li><a href="../practice/05-js/js.html">JS 연습장<span class="n">60문제</span></a></li><li><a href="../practice/06-react/react-1.html">React 연습장 ①<span class="n">20문제</span></a></li><li><a href="../practice/06-react/react-2.html">React 연습장 ②<span class="n">20문제</span></a></li></ul></details><details class="side-g" data-g="참고 문서" open><summary class="side-h">참고 문서</summary><ul><li><a href="../guides/10_HTML-%ED%83%9C%EA%B7%B8-%EC%A0%95%EB%A6%AC.html">HTML 태그 정리</a></li><li><a href="../guides/11_CSS-%EC%A0%95%EB%A6%AC.html">CSS 정리</a></li><li><a href="../guides/11_Flexbox-%EC%8B%A4%EC%8A%B5.html">Flexbox 속성 실습</a></li><li><a href="../guides/12_JavaScript-%EC%A0%95%EB%A6%AC.html">JavaScript 정리</a></li><li><a href="../guides/13_React-MUI-%EC%A0%95%EB%A6%AC.html" aria-current="page">React · MUI 정리</a></li></ul></details><details class="side-g" data-g="설치 · 환경" open><summary class="side-h">설치 · 환경</summary><ul><li><a href="../slides/00-ot/ot.html">오리엔테이션</a></li><li><a href="../guides/00_%EC%9B%8C%ED%81%AC%EC%8A%A4%ED%8E%98%EC%9D%B4%EC%8A%A4.html">작업 폴더 만들기</a></li><li><a href="../guides/01_MySQL-%EC%84%A4%EC%B9%98.html">MySQL 설치 가이드</a></li><li><a href="../guides/02_VSCode-%EC%84%A4%EC%B9%98.html">VS Code 설치 가이드</a></li><li><a href="../guides/03_Node-%EC%84%A4%EC%B9%98.html">Node.js 설치 가이드</a></li><li><a href="../guides/04_React-%EB%8F%84%EA%B5%AC.html">React 도구 가이드</a></li></ul></details><hr><ul><li><a href="https://github.com/Kyo1901/media-frontier-2026" target="_blank" rel="noopener">수업 중 작성한 코드 (GitHub) ↗</a></li></ul></nav>
+<main id="main">
+<p class="back"><a href="../index.html">← 처음으로</a></p>
+<article class="guide"><h1 id="react--mui-정리">React · MUI 정리</h1>
+<blockquote>
+<p><strong>★ 표시 = 우리 수업에서 직접 다룬 것</strong>입니다 — React 13일차(시연) · 14일차(고를 거리).
+★ 이 없는 것은 <strong>프로젝트에서 필요할 때 찾아보는 용도</strong>입니다.</p>
+<p>🔴 <strong>MUI 는 「모양」만 바꿉니다.</strong> 상태 · 주소 · 서버에서 받기는 지금까지 배운 그대로 여러분 코드가 합니다.</p>
+</blockquote>
+<h2 id="목차">목차</h2>
+<ol>
+<li><a href="#1-mui-%EA%B0%80-%EB%AC%B4%EC%97%87%EC%9D%B8%EA%B0%80">MUI 가 무엇인가</a></li>
+<li><a href="#2-%EC%84%A4%EC%B9%98-">설치 ★</a></li>
+<li><a href="#3-%EC%93%B0%EB%8A%94-%EB%B2%95--import-%ED%95%98%EA%B3%A0-props-%EB%A1%9C-%EA%B3%A0%EB%A5%B8%EB%8B%A4-">쓰는 법 — import 하고 props 로 고른다 ★</a></li>
+<li><a href="#4-%EC%9E%90%EC%A3%BC-%EC%93%B0%EB%8A%94-%EB%B6%80%ED%92%88">자주 쓰는 부품</a></li>
+<li><a href="#5-%EC%98%88%EC%A0%9C--%EC%9A%B0%EB%A6%AC-%EB%89%B4%EC%8A%A4-%EC%95%B1%EC%97%90-%EB%B6%99%EC%9D%B4%EA%B8%B0-">예제 — 우리 뉴스 앱에 붙이기 ★</a></li>
+<li><a href="#6-sx--mui-%EC%9D%98-%EC%9D%B8%EB%9D%BC%EC%9D%B8-%EC%8A%A4%ED%83%80%EC%9D%BC"><code>sx</code> — MUI 의 인라인 스타일</a></li>
+<li><a href="#7-%ED%85%8C%EB%A7%88--%EC%83%89%EC%9D%84-%ED%95%9C-%EA%B3%B3%EC%97%90%EC%84%9C">테마 — 색을 한 곳에서</a></li>
+<li><a href="#8-%EC%9E%90%EC%A3%BC-%ED%95%98%EB%8A%94-%EC%8B%A4%EC%88%98-">자주 하는 실수 ★</a></li>
+<li><a href="#9-%EA%B3%B5%EC%8B%9D-%EB%AC%B8%EC%84%9C-%EC%B0%BE%EB%8A%94-%EB%B2%95">공식 문서 찾는 법</a></li>
+</ol>
+<hr>
+<h2 id="1-mui-가-무엇인가">1. MUI 가 무엇인가</h2>
+<p><strong>남이 만들어 둔 화면 부품 모음</strong>입니다. 버튼 · 입력칸 · 카드 · 알림 같은 것을 <strong>CSS 없이</strong> 가져다 씁니다.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>내 CSS (13일차)</th>
+<th>MUI</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>모양을 정하는 법</td>
+<td>CSS 를 <strong>직접 적는다</strong></td>
+<td><strong>props 로 고른다</strong> (React 2일차)</td>
+</tr>
+<tr>
+<td>빠르기</td>
+<td>느리다</td>
+<td><strong>빠르다</strong> — 다 만들어져 있다</td>
+</tr>
+<tr>
+<td>마음대로 고치기</td>
+<td><strong>된다</strong></td>
+<td>MUI 모양을 <strong>따라야</strong> 한다</td>
+</tr>
+<tr>
+<td>빌드 크기</td>
+<td>작다</td>
+<td><strong>커진다</strong> — 14일차 앱 기준 JS 약 1.9배</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>둘 다 맞습니다. 🔴 <strong>바탕 · 글꼴 · 머리는 내 CSS 로 두고, 버튼 · 카드 · 입력칸만 MUI</strong> 로 바꾸는 것이 흔한 방식입니다.</p>
+</blockquote>
+<hr>
+<h2 id="2-설치-">2. 설치 ★</h2>
+<p>개발 서버를 <code>Ctrl + C</code> 로 끄고, <strong>프로젝트 폴더에서</strong> 한 번:</p>
+<pre><code>npm install @mui/material @emotion/react @emotion/styled
+</code></pre>
+<ul>
+<li>셋을 <strong>같이</strong> 받아야 합니다. <code>@emotion/…</code> 둘은 MUI 가 안에서 스타일을 그릴 때 씁니다</li>
+<li>다시 <code>npm run dev</code> 를 켜고 화면이 그대로 뜨면 준비 끝입니다</li>
+<li>🔴 다른 폴더에서 설치하면 <code>Failed to resolve import &quot;@mui/material/…&quot;</code> 이 납니다 — <code>package.json</code> 이 있는 폴더인지 보십시오</li>
+</ul>
+<hr>
+<h2 id="3-쓰는-법--import-하고-props-로-고른다-">3. 쓰는 법 — import 하고 props 로 고른다 ★</h2>
+<pre><code class="language-jsx">import Button from &#39;@mui/material/Button&#39;;
+import Chip from &#39;@mui/material/Chip&#39;;
+
+&lt;Chip label=&quot;정치&quot; color=&quot;primary&quot; size=&quot;small&quot; /&gt;
+&lt;Button variant=&quot;contained&quot;&gt;다시 시도&lt;/Button&gt;
+</code></pre>
+<ul>
+<li><strong>부품마다 import 한 줄</strong>입니다 — <code>@mui/material/부품이름</code></li>
+<li>모양은 <strong>props</strong> 로 고릅니다. <code>variant</code> 는 「어떤 모양」, <code>color</code> 는 「무슨 색」, <code>size</code> 는 「크기」</li>
+<li>🔴 <code>color</code> 는 <strong>MUI 색 이름</strong>만 받습니다 — <code>primary</code> · <code>secondary</code> · <code>success</code> · <code>warning</code> · <code>error</code> · <code>info</code></li>
+</ul>
+<hr>
+<h2 id="4-자주-쓰는-부품">4. 자주 쓰는 부품</h2>
+<table>
+<thead>
+<tr>
+<th>부품</th>
+<th>무엇</th>
+<th>지금까지 쓰던 것</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Button</code> ★</td>
+<td>버튼</td>
+<td><code>&lt;button&gt;</code></td>
+</tr>
+<tr>
+<td><code>TextField</code> ★</td>
+<td>입력칸 (이름표 포함)</td>
+<td><code>&lt;input&gt;</code></td>
+</tr>
+<tr>
+<td><code>NativeSelect</code> ★</td>
+<td>고르기 — 안에 진짜 <code>&lt;select&gt;</code></td>
+<td><code>&lt;select&gt;</code></td>
+</tr>
+<tr>
+<td><code>Card</code> · <code>CardContent</code> ★</td>
+<td>카드 상자</td>
+<td><code>&lt;li className=&quot;card&quot;&gt;</code></td>
+</tr>
+<tr>
+<td><code>Chip</code> ★</td>
+<td>배지</td>
+<td><code>&lt;span className=&quot;badge&quot;&gt;</code></td>
+</tr>
+<tr>
+<td><code>Typography</code> ★</td>
+<td>글자 (크기 · 색을 정해 둔)</td>
+<td><code>&lt;p&gt;</code> · <code>&lt;h1&gt;</code></td>
+</tr>
+<tr>
+<td><code>Stack</code> ★</td>
+<td>가로 · 세로로 늘어놓기</td>
+<td><code>display: flex</code></td>
+</tr>
+<tr>
+<td><code>Link</code> ★</td>
+<td>링크 — Router 와 합쳐 씀</td>
+<td><code>&lt;Link to&gt;</code></td>
+</tr>
+<tr>
+<td><code>Alert</code> ★</td>
+<td>오류 · 안내 상자</td>
+<td><code>&lt;p className=&quot;error&quot;&gt;</code></td>
+</tr>
+<tr>
+<td><code>CircularProgress</code></td>
+<td>도는 로딩 표시</td>
+<td><code>&lt;p&gt;불러오는 중…&lt;/p&gt;</code></td>
+</tr>
+<tr>
+<td><code>Box</code></td>
+<td>아무 상자 (<code>sx</code> 를 쓰려고)</td>
+<td><code>&lt;div&gt;</code></td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="5-예제--우리-뉴스-앱에-붙이기-">5. 예제 — 우리 뉴스 앱에 붙이기 ★</h2>
+<p>전부 <strong>14일차 앱에 실제로 붙여 빌드 · 실행해 본 코드</strong>입니다.</p>
+<h3 id="배지--chip">배지 → <code>Chip</code></h3>
+<pre><code class="language-jsx">import Chip from &#39;@mui/material/Chip&#39;;
+
+const colors = { 정치: &#39;primary&#39;, 경제: &#39;warning&#39;, 스포츠: &#39;success&#39; };
+
+function Badge({ type }) {
+  return &lt;Chip label={type} size=&quot;small&quot; color={colors[type] ?? &#39;default&#39;} sx={{ mr: 1, mb: 0.5 }} /&gt;;
+}
+</code></pre>
+<h3 id="카드--card--링크는-router-와-합친다">카드 → <code>Card</code> · 링크는 Router 와 합친다</h3>
+<pre><code class="language-jsx">import { Link as RouterLink } from &#39;react-router&#39;;
+import Card from &#39;@mui/material/Card&#39;;
+import CardContent from &#39;@mui/material/CardContent&#39;;
+import Link from &#39;@mui/material/Link&#39;;
+import Typography from &#39;@mui/material/Typography&#39;;
+
+&lt;Card component=&quot;li&quot; variant=&quot;outlined&quot;&gt;
+  &lt;CardContent&gt;
+    &lt;Badge type={section} /&gt;
+    &lt;Link component={RouterLink} to={`/기사/${id}`} variant=&quot;h6&quot; underline=&quot;hover&quot; display=&quot;block&quot;&gt;
+      {title}
+    &lt;/Link&gt;
+    &lt;Typography variant=&quot;body2&quot; color=&quot;text.secondary&quot;&gt;
+      {reporter} · {published} · 조회 {views.toLocaleString()}
+    &lt;/Typography&gt;
+  &lt;/CardContent&gt;
+&lt;/Card&gt;
+</code></pre>
+<ul>
+<li><code>component=&quot;li&quot;</code> — 모양은 MUI 카드, <strong>태그는 <code>li</code></strong> 로 그립니다. 목록 안에 들어가니까요</li>
+<li><code>component={RouterLink}</code> 와 <code>to</code> — 모양은 MUI, <strong>주소 이동은 Router</strong> 입니다</li>
+</ul>
+<h3 id="검색줄--textfield--nativeselect--button">검색줄 → <code>TextField</code> · <code>NativeSelect</code> · <code>Button</code></h3>
+<pre><code class="language-jsx">&lt;Stack component=&quot;form&quot; direction=&quot;row&quot; spacing={1} onSubmit={(e) =&gt; e.preventDefault()}&gt;
+  &lt;TextField size=&quot;small&quot; label=&quot;제목 검색&quot; value={search}
+             onChange={(e) =&gt; toQuery({ q: e.target.value })} /&gt;
+  &lt;NativeSelect value={sort} onChange={(e) =&gt; toQuery({ sort: e.target.value })}&gt;
+    &lt;option value=&quot;최신&quot;&gt;최신순&lt;/option&gt;
+    &lt;option value=&quot;조회&quot;&gt;조회순&lt;/option&gt;
+  &lt;/NativeSelect&gt;
+  &lt;Button variant=&quot;contained&quot; onClick={() =&gt; load(false)}&gt;다시 시도&lt;/Button&gt;
+&lt;/Stack&gt;
+</code></pre>
+<ul>
+<li><code>value</code> · <code>onChange</code> 는 <strong>5일차 제어 컴포넌트 그대로</strong>입니다. <code>e.target.value</code> 도 같습니다</li>
+<li>MUI <code>Button</code> 은 기본이 <code>type=&quot;button&quot;</code> 이라 <strong>form 안에서도 제출되지 않습니다</strong> (맨 <code>&lt;button&gt;</code> 은 기본이 submit)</li>
+</ul>
+<h3 id="오류--로딩">오류 · 로딩</h3>
+<pre><code class="language-jsx">import Alert from &#39;@mui/material/Alert&#39;;
+import CircularProgress from &#39;@mui/material/CircularProgress&#39;;
+
+{loading ? &lt;CircularProgress /&gt; : error ? &lt;Alert severity=&quot;error&quot;&gt;{error}&lt;/Alert&gt; : &lt;List /&gt;}
+</code></pre>
+<ul>
+<li><code>severity</code> 로 색을 고릅니다 — <code>error</code> · <code>warning</code> · <code>info</code> · <code>success</code></li>
+</ul>
+<hr>
+<h2 id="6-sx--mui-의-인라인-스타일">6. <code>sx</code> — MUI 의 인라인 스타일</h2>
+<pre><code class="language-jsx">&lt;Box sx={{ mt: 2, p: 1, bgcolor: &#39;grey.100&#39;, borderRadius: 1 }}&gt;상자&lt;/Box&gt;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>적은 것</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>mt: 2</code></td>
+<td><code>margin-top</code> <strong>16px</strong> — 숫자 1 이 <strong>간격 한 칸(8px)</strong> 입니다</td>
+</tr>
+<tr>
+<td><code>p: 1</code></td>
+<td><code>padding</code> <strong>8px</strong></td>
+</tr>
+<tr>
+<td><code>mr</code> · <code>mb</code> · <code>ml</code> · <code>px</code> · <code>py</code></td>
+<td>오른쪽 · 아래 · 왼쪽 · 좌우 · 위아래</td>
+</tr>
+<tr>
+<td><code>color: &#39;text.secondary&#39;</code></td>
+<td>테마에 정해 둔 «흐린 글자색»</td>
+</tr>
+</tbody></table>
+<ul>
+<li>13일차 인라인 <code>style={{ }}</code> 과 모양이 같습니다 — <strong>중괄호 둘</strong></li>
+<li>🔴 <code>style</code> 과 달리 <strong>간격 숫자는 px 이 아니라 칸</strong>입니다. <code>mt: 2</code> 는 2px 이 아닙니다</li>
+</ul>
+<hr>
+<h2 id="7-테마--색을-한-곳에서">7. 테마 — 색을 한 곳에서</h2>
+<p>2과목에서 <code>--brand</code> 하나로 색을 모았던 것과 같은 일입니다.</p>
+<pre><code class="language-jsx">// main.jsx — 원래 있던 import 들은 그대로 두고 이 줄을 더합니다
+import { createTheme, ThemeProvider } from &#39;@mui/material/styles&#39;;
+
+const theme = createTheme({ palette: { primary: { main: &#39;#1f5065&#39; } } });
+
+createRoot(document.getElementById(&#39;root&#39;)).render(
+  &lt;ThemeProvider theme={theme}&gt;
+    &lt;App /&gt;
+  &lt;/ThemeProvider&gt;
+);
+</code></pre>
+<ul>
+<li>이제 <code>color=&quot;primary&quot;</code> 인 버튼 · 칩이 <strong>전부 <code>#1f5065</code></strong> 로 칠해집니다</li>
+<li>11일차 <code>Context</code> 의 「Provider(제공자)로 감싼다」와 같은 모양입니다</li>
+</ul>
+<hr>
+<h2 id="8-자주-하는-실수-">8. 자주 하는 실수 ★</h2>
+<table>
+<thead>
+<tr>
+<th>증상</th>
+<th>원인</th>
+<th>고치는 법</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Failed to resolve import &quot;@mui/material/…&quot;</code></td>
+<td>설치를 안 했거나 <strong>다른 폴더</strong>에서 했다</td>
+<td>프로젝트 폴더에서 다시 설치</td>
+</tr>
+<tr>
+<td>카드 테두리가 <strong>두 겹</strong></td>
+<td><code>className=&quot;card&quot;</code> 를 남겼다 — 전역 <code>.card</code> 가 같이 칠한다</td>
+<td><code>className</code> 을 지운다</td>
+</tr>
+<tr>
+<td>제목을 누르면 <strong>페이지가 새로 뜬다</strong></td>
+<td><code>Link</code> 에 <code>href</code> 를 썼다</td>
+<td><code>component={RouterLink}</code> 와 <code>to</code></td>
+</tr>
+<tr>
+<td>색이 <strong>안 바뀐다</strong></td>
+<td><code>color=&quot;red&quot;</code> — MUI 색 이름이 아니다 (기본 회색 그대로)</td>
+<td><code>primary</code> 등 이름, 또는 <code>sx={{ bgcolor: &#39;#…&#39; }}</code></td>
+</tr>
+<tr>
+<td>간격이 <strong>너무 좁다</strong></td>
+<td><code>sx={{ mt: 2 }}</code> 를 2px 로 생각했다</td>
+<td>칸 단위 — <code>mt: 2</code> 가 16px</td>
+</tr>
+<tr>
+<td>블로그 코드가 <strong>안 돈다</strong></td>
+<td><code>@material-ui/…</code> · <code>makeStyles</code> 는 <strong>옛 버전</strong> 코드다</td>
+<td><code>@mui/material</code> 과 <code>sx</code> 로 쓴 글을 찾는다</td>
+</tr>
+<tr>
+<td>빌드가 <strong>커졌다</strong></td>
+<td>MUI 를 붙인 값이다 — 14일차 앱 기준 JS 234.07 kB → 445.21 kB</td>
+<td>작은 앱에서는 괜찮다. 15일차처럼 <strong>먼저 잰다</strong></td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="9-공식-문서-찾는-법">9. 공식 문서 찾는 법</h2>
+<ul>
+<li><strong>mui.com</strong> → Material UI → <strong>Components</strong> 에 부품마다 쪽이 있습니다</li>
+<li>쪽마다 <strong>예제 코드</strong>와 <strong>props 목록(API)</strong> 이 있습니다 — 「이 props 가 무엇을 받나」는 API 쪽을 보십시오</li>
+<li>🔴 검색할 때 <strong>「mui v9」</strong> 처럼 버전을 붙이면 옛 글을 덜 만납니다</li>
+</ul>
+<hr>
+</article>
+</main>
+</div>
+<div class="scrim" hidden></div>
+<script>(function menuScript() {
+  var root = document.documentElement, btn = document.querySelector(".menu-btn"), side = document.getElementById("side"),
+      main = document.getElementById("main"), scrim = document.querySelector(".scrim");
+  if (!btn || !side || !main || !scrim) return;
+  var mq = matchMedia("(max-width:1023px)");
+  var cur = side.querySelector("[aria-current]"), KEY = "mf-side-closed", closed = [];
+  try { closed = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
+  side.querySelectorAll("details.side-g").forEach(function (d) {
+    if (closed.indexOf(d.dataset.g) >= 0 && !(cur && d.contains(cur))) d.open = false;   // 현재 항목이 든 묶음은 늘 펼침
+    d.addEventListener("toggle", function () {   // 이 묶음 하나만 고쳐 적는다
+      if (d.open && cur && d.contains(cur)) return;   // 🔴 open 속성으로 그려진 묶음도 처음에 toggle 이 한 번 온다 — 현재 항목 때문에 펼친 묶음의 «접어 둠» 기억을 지우지 않게
+      var g = d.dataset.g, c = closed.filter(function (x) { return x !== g; });
+      if (!d.open) c.push(g);
+      closed = c; try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {}
+    });
+  });
+  if (cur && !mq.matches && cur.offsetTop + cur.offsetHeight > side.clientHeight) side.scrollTop = cur.offsetTop - side.clientHeight / 3;
+  function set(open, focusBack) {
+    root.classList.toggle("side-open", open);
+    btn.setAttribute("aria-expanded", String(open));
+    btn.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+    main.inert = open; scrim.hidden = !open;
+    if (open) { var a = side.querySelector("a"); if (a) a.focus(); } else if (focusBack) btn.focus();
+  }
+  btn.addEventListener("click", function () { set(!root.classList.contains("side-open"), true); });
+  scrim.addEventListener("click", function () { set(false, true); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && root.classList.contains("side-open")) set(false, true); });
+  side.addEventListener("click", function (e) { if (mq.matches && e.target.closest("a")) set(false, false); });
+  mq.addEventListener("change", function () { if (!mq.matches) set(false, false); });
+})();</script><script>(function copyButtons() {
+  document.querySelectorAll('article.guide pre > code[class*="language-"]').forEach(function (code) {
+    var pre = code.parentNode, wrap = document.createElement("div");
+    wrap.className = "code-wrap";
+    pre.parentNode.insertBefore(wrap, pre);
+    wrap.appendChild(pre);
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "copy-btn"; btn.textContent = "복사";
+    btn.setAttribute("aria-label", "코드 복사");
+    wrap.appendChild(btn);
+    btn.addEventListener("click", function () {
+      var text = code.textContent.replace(/[\r\n]+$/, "");
+      function done() { btn.textContent = "복사했습니다"; setTimeout(function () { btn.textContent = "복사"; }, 1500); }
+      function fail() {
+        var r = document.createRange(), t = code.firstChild;
+        if (code.childNodes.length === 1 && t.nodeType === 3) { r.setStart(t, 0); r.setEnd(t, text.length); }
+        else r.selectNodeContents(code);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        var m = wrap.querySelector(".copy-msg");
+        if (!m) { m = document.createElement("span"); m.className = "copy-msg"; m.setAttribute("role", "status"); wrap.appendChild(m); }
+        m.textContent = "자동 복사가 막혀 있습니다 — 글자를 선택해 두었으니 Ctrl + C 로 복사하세요.";
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fail);
+      else fail();
+    });
+  });
+})();</script></body>
+</html>
