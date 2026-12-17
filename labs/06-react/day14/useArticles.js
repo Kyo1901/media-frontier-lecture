@@ -46,7 +46,7 @@ export function useArticles() {
       /* 🔴 finally 가 없어졌습니다 — 로딩을 끄는 것도 '성공' · '실패' 갈래가 적습니다 */
     }
     load();
-  }, [retry]);   /* 🔴 dispatch 는 늘 같은 함수라 안 넣어도 됩니다(12일차 18번 · 2026-12-06 실측 — 렌더마다 같은 함수 · Oxlint 경고 0) */
+  }, [retry]);   /* 🔴 dispatch 는 늘 같은 함수라 안 넣어도 됩니다(12일차 18번 · 2026-12-06 실측 — 렌더링마다 같은 함수 · Oxlint 경고 0) */
 
   /* 실습 ① [3] — 돌려주는 이름은 어제와 같습니다. 값만 state. 에서 → 제공자 · 화면은 한 글자도 안 바뀝니다 */
   return { articles: state.articles, loading: state.loading, error: state.error,
