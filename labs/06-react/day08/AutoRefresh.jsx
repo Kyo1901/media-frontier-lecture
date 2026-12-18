@@ -17,7 +17,7 @@ function AutoRefresh({ increase }) {
       console.log("[타이머] 껐다");
       clearInterval(id);
     };
-  }, []);          /* 🔴 따라 치기 ★[4] 의 끝 모양 — 함수가 바뀌어도 다시 걸 이유가 없습니다(15일차) */
+  }, []);          /* 🔴 따라 치기 ★[4] 의 끝 모양 — 함수가 바뀌어도 다시 걸 이유가 없습니다(16일차) */
 
   return null;
 }
