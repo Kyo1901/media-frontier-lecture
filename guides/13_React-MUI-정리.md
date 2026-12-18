@@ -61,7 +61,7 @@ import Chip from '@mui/material/Chip';
 
 - **부품마다 import 한 줄**입니다 — `@mui/material/부품이름`
 - 모양은 **props** 로 고릅니다. `variant` 는 「어떤 모양」, `color` 는 「무슨 색」, `size` 는 「크기」
-- 🔴 `color` 는 **MUI 색 이름**만 받습니다 — `primary` · `secondary` · `success` · `warning` · `error` · `info`
+- 🔴 `color` 는 **MUI 색 이름**만 받습니다 — `primary` · `secondary` · `success` · `warning` · `error` · `info`. 그 밖에 `Chip` 은 `default`(기본 회색), `Button` 은 `inherit` 도 받습니다
 
 ---
 
@@ -80,6 +80,79 @@ import Chip from '@mui/material/Chip';
 | `Alert` ★ | 오류 · 안내 상자 | `<p className="error">` |
 | `CircularProgress` | 도는 로딩 표시 | `<p>불러오는 중…</p>` |
 | `Box` | 아무 상자 (`sx` 를 쓰려고) | `<div>` |
+| `Container` | 가운데 놓고 최대 폭을 정한 상자 (`maxWidth`) | `max-width` 와 `margin: 0 auto` 를 준 상자 |
+| `AppBar` · `Toolbar` | 화면 맨 위 헤더 (앱 이름 · 메뉴 줄) | `<header>` |
+| `Grid` | 격자 — `container` 안에서 `size` 로 칸 나누기 | `display: grid` |
+| `Paper` | 바탕이 있는 상자 — 그림자(`elevation`) 또는 테두리(`variant="outlined"`) | `<section>` + CSS |
+| `Divider` | 구분선 | `<hr>` |
+| `CardActions` | 카드 아래 버튼 줄 | 카드 안 버튼 `<div>` |
+| `Skeleton` | 가져오는 동안 보이는 회색 자리 | `<p>불러오는 중…</p>` |
+| `Pagination` | 쪽 번호 | 직접 만든 쪽 버튼 |
+| `Dialog` | 화면 위에 뜨는 창 | 직접 만든 모달 |
+| `CssBaseline` | 브라우저 기본 모양을 MUI 기준으로 맞춤 | `* { margin: 0 }` 같은 리셋 |
+
+### 예 — 헤더 · 본문 틀 (`AppBar` · `Container` · `Grid`)
+
+```jsx
+import AppBar from '@mui/material/AppBar';
+import Toolbar from '@mui/material/Toolbar';
+import Typography from '@mui/material/Typography';
+import Container from '@mui/material/Container';
+import Grid from '@mui/material/Grid';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+
+<>
+  <AppBar position="static">
+    <Toolbar>
+      <Typography variant="h6">뉴스</Typography>
+    </Toolbar>
+  </AppBar>
+  <Container maxWidth="md">
+    <Grid container spacing={2}>
+      {articles.map((a) => (
+        <Grid key={a.id} size={{ xs: 12, md: 4 }}>
+          <Card variant="outlined">
+            <CardContent>{a.title}</CardContent>
+          </Card>
+        </Grid>
+      ))}
+    </Grid>
+  </Container>
+</>
+```
+
+- `Grid container` 가 격자, 안쪽 `Grid` 가 칸입니다. 한 줄은 **12칸** — `size={{ xs: 12, md: 4 }}` 는 「좁으면 12칸(한 줄에 하나), `md` 부터 4칸(한 줄에 셋)」
+- 🔴 옛 글의 `<Grid item xs={4}>` 는 v9 꼴이 아닙니다 — 지금 `Grid` 에는 `item` · `xs` props 가 없고 `size` 로 씁니다
+
+### 예 — 상자 · 구분선 · 카드 버튼 줄 (`Paper` · `Divider` · `CardActions`)
+
+```jsx
+import Paper from '@mui/material/Paper';
+import Divider from '@mui/material/Divider';
+import Typography from '@mui/material/Typography';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import CardActions from '@mui/material/CardActions';
+import Button from '@mui/material/Button';
+
+<>
+  <Paper variant="outlined" sx={{ p: 2 }}>
+    <Typography variant="h6">많이 본 기사</Typography>
+    <Divider sx={{ my: 1 }} />
+    <Typography variant="body2">환율 정책 발표에 업계 촉각</Typography>
+  </Paper>
+
+  <Card variant="outlined">
+    <CardContent>{title}</CardContent>
+    <CardActions>
+      <Button>읽음</Button>
+    </CardActions>
+  </Card>
+</>
+```
+
+- `Paper variant="outlined"` 는 그림자 대신 **테두리**입니다. 그림자를 원하면 `variant` 를 빼고 `elevation={2}` 처럼 숫자를 줍니다
 
 ---
 
@@ -127,6 +200,11 @@ import Typography from '@mui/material/Typography';
 ### 검색줄 → `TextField` · `NativeSelect` · `Button`
 
 ```jsx
+import Stack from '@mui/material/Stack';
+import TextField from '@mui/material/TextField';
+import NativeSelect from '@mui/material/NativeSelect';
+import Button from '@mui/material/Button';
+
 <Stack component="form" direction="row" spacing={1} onSubmit={(e) => e.preventDefault()}>
   <TextField size="small" label="제목 검색" value={search}
              onChange={(e) => toQuery({ q: e.target.value })} />
@@ -205,6 +283,7 @@ createRoot(document.getElementById('root')).render(
 | 간격이 **너무 좁다** | `sx={{ mt: 2 }}` 를 2px 로 생각했다 | 칸 단위 — `mt: 2` 가 16px |
 | 블로그 코드가 **안 돈다** | `@material-ui/…` · `makeStyles` 는 **옛 버전** 코드다 | `@mui/material` 과 `sx` 로 쓴 글을 찾는다 |
 | 빌드가 **커졌다** | MUI 를 붙인 값이다 — 뉴스 앱 기준 JS 234.07 kB → 445.21 kB(2026-12-08 실측 · 옛 14일차 MUI 판) | 작은 앱에서는 괜찮다. 16일차처럼 **먼저 잰다** |
+| `<Button variant="contained">` 에 Tailwind `bg-red-500` · `rounded-full` 을 줬는데 파랑 · 모서리 4px 그대로 | MUI 컴포넌트의 모양은 MUI 가 정한다 — Tailwind 클래스는 붙어도 안 먹는다 | `sx` 나 테마(6 · 7절). Tailwind 는 맨 태그에 (가이드 [「Tailwind 정리」](14_Tailwind-정리.html)) |
 
 ---
 
