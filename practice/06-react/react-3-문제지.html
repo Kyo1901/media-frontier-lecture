@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>React 연습 문제지 ③ — 라우팅 · Context · useReducer · memo — 미디어 프론티어</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+:root{color-scheme:dark;--paper:#121B23;--panel:#1A2630;--line:#2B3B47;--text:#DDE7ED;--muted:#9DB0BE;--accent:#5CC6DE;--warn:#F2C879;
+--sans:"Pretendard Variable",Pretendard,-apple-system,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+--mono:"D2Coding","Cascadia Code",Consolas,"JetBrains Mono",Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font-family:var(--sans);line-height:1.7;font-size:17px}
+html{scroll-padding-top:72px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.skip{position:absolute;left:-9999px;top:8px;z-index:30;background:var(--panel);color:var(--text);padding:6px 12px;border-radius:6px}.skip:focus{left:12px}
+.top{position:sticky;top:0;z-index:20;height:56px;display:flex;align-items:center;gap:14px;padding:0 20px;background:#0C1318;border-bottom:1px solid var(--line)}
+.brand{font-weight:700;font-size:19px;color:var(--text);white-space:nowrap}.brand:hover{text-decoration:none;color:var(--accent)}
+.course{color:var(--muted);font-size:14px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .next{margin:0 0 0 auto;font-size:14px;white-space:nowrap}
+.menu-btn{display:none;align-items:center;justify-content:center;width:40px;height:40px;margin-left:-8px;font-size:22px;line-height:1;color:var(--text);background:none;border:0;border-radius:50%;cursor:pointer}.menu-btn:hover{background:var(--panel)}
+.shell{display:grid;grid-template-columns:256px minmax(0,1fr)}
+.side{position:sticky;top:56px;align-self:start;height:calc(100vh - 56px);overflow-y:auto;padding:12px 12px 32px 0;border-right:1px solid var(--line);font-size:15px;line-height:1.45}
+.side-h{color:var(--muted);font-size:13px;margin:18px 0 4px 20px;letter-spacing:.05em}
+.side summary.side-h{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;margin-left:2px;padding:2px 12px 2px 0;border-radius:0 12px 12px 0}
+.side summary.side-h::-webkit-details-marker{display:none}
+.side summary.side-h::before{content:"▸";width:12px;font-size:15px;line-height:1}.side details[open]>summary.side-h::before{content:"▾"}
+.side summary.side-h:hover{color:var(--text)}
+.side ul{list-style:none;margin:0;padding:0}
+.side a{display:flex;align-items:baseline;gap:8px;padding:7px 12px 7px 20px;border-radius:0 18px 18px 0;color:var(--text)}
+.side a:hover{background:var(--panel);text-decoration:none}
+.side a[aria-current]{background:var(--panel);color:var(--accent);font-weight:600;box-shadow:inset 3px 0 0 var(--accent)}
+.side .n{margin-left:auto;color:var(--muted);font-size:13px;font-weight:400;white-space:nowrap}.side .now{color:var(--warn);font-size:12px;white-space:nowrap}
+.side hr{margin:14px 0 14px 20px}
+main{min-width:0;padding:32px 40px 80px}
+.scrim{position:fixed;inset:56px 0 0 0;z-index:14;background:rgba(0,0,0,.55)}
+@media (max-width:1023px){
+ .shell{grid-template-columns:minmax(0,1fr)}
+ main{padding:24px 16px 64px}
+ html:not(.js) .side{position:static;height:auto;padding-right:0;border-right:0;border-bottom:1px solid var(--line)}
+ .js .menu-btn{display:inline-flex}
+ .js .side{position:fixed;top:56px;left:0;bottom:0;height:auto;align-self:auto;width:min(256px,85vw);z-index:15;background:var(--paper);visibility:hidden;transform:translateX(-100%)}
+ .js.side-open .side{visibility:visible;transform:none}
+}
+@media (max-width:767px){.course{display:none}}
+@media (max-width:599px){.top .next{display:none}}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:34px;margin:6px 0 4px;font-weight:700}h2{font-size:22px;margin:40px 0 14px;font-weight:700;border-bottom:2px solid var(--accent);padding-bottom:6px}
+h3{font-size:19px;margin:28px 0 10px}
+.sub{color:var(--muted);margin:0}
+.cards{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;height:100%;word-break:keep-all;overflow-wrap:break-word}
+.card:hover{border-color:var(--accent);text-decoration:none}
+.card .t{display:block;color:var(--text);font-weight:600}.card .s{display:block;color:var(--muted);font-size:14px}
+.days{list-style:none;padding:0;margin:0}
+.days>li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px;word-break:keep-all;overflow-wrap:break-word}
+.days .when{display:block;color:var(--muted);font-size:14px}
+.days .deck{font-weight:600;font-size:18px}.days .s{display:block;color:var(--muted);font-size:15px}
+.note{color:var(--muted);font-size:15px}.next strong{color:var(--warn)}
+footer{margin-top:48px;color:var(--muted);font-size:14px}
+kbd{font-family:var(--mono);border:1px solid var(--line);border-radius:4px;padding:0 5px}
+code{font-family:var(--mono);background:#0C1318;border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:.92em}
+pre{background:#0C1318;border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto}pre code{border:0;padding:0;background:none}
+blockquote{margin:16px 0;padding:8px 16px;border-left:4px solid var(--accent);background:var(--panel);border-radius:0 8px 8px 0}
+table{border-collapse:collapse;width:100%;margin:12px 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}th{background:var(--panel)}
+img{max-width:100%;height:auto;border-radius:6px}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.back{margin:0 0 8px}
+article.guide{max-width:1600px}
+article.guide>:is(p,ul,ol,blockquote,h2,h3,h4,dl,hr){max-width:calc(52 * 17px)}
+article.guide>p:has(img){max-width:none}
+article.guide :is(p,li)>a{overflow-wrap:anywhere}
+article.guide :is(p,li) code{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top"><button class="menu-btn" type="button" aria-controls="side" aria-expanded="false" aria-label="메뉴 열기">☰</button><a class="brand" href="../../index.html">강의 자료</a><span class="course">[미디어 프론티어] 데이터 분석을 통한 고객경험 설계과정</span><p class="note next top-next">다음 공개 — <strong>12/23 (수)</strong> React</p></header>
+<div class="shell">
+<nav id="side" class="side" aria-label="사이트 메뉴"><ul><li><a href="../../index.html">처음으로</a></li></ul><details class="side-g" data-g="과목별 슬라이드" open><summary class="side-h">과목별 슬라이드</summary><ul><li><a href="../../index.html#s-01-db">DB (MySQL)<span class="n">9일</span></a></li><li><a href="../../index.html#s-02-htmlcss">HTML/CSS<span class="n">6일</span></a></li><li><a href="../../index.html#s-03-crawling">크롤링 (Python)<span class="n">4일</span></a></li><li><a href="../../index.html#s-04-mini">미니프로젝트<span class="n">3일</span></a></li><li><a href="../../index.html#s-05-js">JavaScript<span class="n">9일</span></a></li><li><a href="../../index.html#s-06-react">React<span class="now">수업 중</span><span class="n">15일</span></a></li></ul></details><details class="side-g" data-g="연습 문제" open><summary class="side-h">연습 문제</summary><ul><li><a href="../../practice/01-db/sql.html">SQL 연습장<span class="n">110문제</span></a></li><li><a href="../../practice/02-htmlcss/htmlcss.html">HTML/CSS 연습장<span class="n">40문제</span></a></li><li><a href="../../practice/05-js/js.html">JS 연습장<span class="n">60문제</span></a></li><li><a href="../../practice/06-react/react-1.html">React 연습장 ①<span class="n">20문제</span></a></li><li><a href="../../practice/06-react/react-2.html">React 연습장 ②<span class="n">20문제</span></a></li><li><a href="../../practice/06-react/react-3.html" aria-current="true">React 연습장 ③<span class="n">20문제</span></a></li></ul></details><details class="side-g" data-g="참고 문서" open><summary class="side-h">참고 문서</summary><ul><li><a href="../../guides/10_HTML-%ED%83%9C%EA%B7%B8-%EC%A0%95%EB%A6%AC.html">HTML 태그 정리</a></li><li><a href="../../guides/11_CSS-%EC%A0%95%EB%A6%AC.html">CSS 정리</a></li><li><a href="../../guides/11_Flexbox-%EC%8B%A4%EC%8A%B5.html">Flexbox 속성 실습</a></li><li><a href="../../guides/12_JavaScript-%EC%A0%95%EB%A6%AC.html">JavaScript 정리</a></li><li><a href="../../guides/13_React-MUI-%EC%A0%95%EB%A6%AC.html">React · MUI 정리</a></li><li><a href="../../guides/14_Tailwind-%EC%A0%95%EB%A6%AC.html">Tailwind 정리</a></li></ul></details><details class="side-g" data-g="설치 · 환경" open><summary class="side-h">설치 · 환경</summary><ul><li><a href="../../slides/00-ot/ot.html">오리엔테이션</a></li><li><a href="../../guides/00_%EC%9B%8C%ED%81%AC%EC%8A%A4%ED%8E%98%EC%9D%B4%EC%8A%A4.html">작업 폴더 만들기</a></li><li><a href="../../guides/01_MySQL-%EC%84%A4%EC%B9%98.html">MySQL 설치 가이드</a></li><li><a href="../../guides/02_VSCode-%EC%84%A4%EC%B9%98.html">VS Code 설치 가이드</a></li><li><a href="../../guides/03_Node-%EC%84%A4%EC%B9%98.html">Node.js 설치 가이드</a></li><li><a href="../../guides/04_React-%EB%8F%84%EA%B5%AC.html">React 도구 가이드</a></li></ul></details><hr><ul><li><a href="https://github.com/Kyo1901/media-frontier-2026" target="_blank" rel="noopener">수업 중 작성한 코드 (GitHub) ↗</a></li></ul></nav>
+<main id="main">
+<p class="back"><a href="../../index.html">← 처음으로</a> · <a href="react-3.html">풀러 가기</a></p>
+<article class="guide"><h1 id="react-연습-문제지-③--라우팅--context--usereducer--memo">React 연습 문제지 ③ — 라우팅 · Context · useReducer · memo</h1>
+<blockquote>
+<p>총 <strong>20문제</strong> — 초급 7 · 중급 9 · 고급 4 · 번호가 커질수록 어려워집니다
+유형: 결과 예측 2 · 빈칸 채우기 3 · 오류 고치기 4 · 코드 작성 10 · 종합 구현 1
+공개 범위: React <strong>10~15일차</strong>에 배운 것만 씁니다(각 문제에 「N일차」).
+소재는 <strong>작은 상점의 상품</strong>(<code>PRODUCTS</code>)입니다 — 수업의 뉴스 기사와 다른 소재로, 같은 개념을 새로 짜서 묻습니다. 스타일링(13일차)은 다루지 않습니다.
+풀이 페이지(<strong>React 연습장 ③</strong>)에서 바로 돌려 보고 채점할 수 있습니다. 정답과 해설은 <a href="react-3-%EB%8B%B5%EC%95%88%EC%A7%80.html"><code>react-3-답안지.html</code></a> 에 있습니다.</p>
+</blockquote>
+<h2 id="채점은-이렇게-합니다">채점은 이렇게 합니다</h2>
+<ul>
+<li>여러분의 코드를 <strong>실제로 돌려</strong> 화면을 봅니다 — 그려진 글자 · 요소 개수 · 누른 뒤의 모습 · <code>console.log</code> 로 찍힌 줄. <strong>쓰는 방법은 자유</strong>입니다.</li>
+<li>화면 문제는 <code>export default function App()</code> 이 그립니다. 채점기가 직접 <strong>누르고 · 입력하고 · 제출해 보고</strong> 화면을 봅니다. 컴포넌트 · 훅 문제는 채점기가 그 이름을 직접 불러 봅니다 — 문제에 적힌 <strong>이름을 그대로</strong> 쓰십시오.</li>
+<li>🔴 <strong>인터넷이 필요합니다</strong> — 채점 엔진(Babel · React)을 인터넷에서 받아 씁니다. 못 받으면 코드 문제는 실행 · 채점할 수 없고, 고르기 · 답 적기 문제는 그대로 풀 수 있습니다.</li>
+<li>수업의 Vite 템플릿처럼 <strong><code>StrictMode</code></strong> 로 감싸 그립니다 — 개발 중에는 <code>useEffect</code> 가 두 번 돕니다. <code>key</code> 경고 같은 <strong>개발 경고도 채점에 씁니다.</strong></li>
+<li>문제에 「채점기는 … 바꿔서도 … 봅니다」라고 적힌 문제는 <strong>주어진 데이터(또는 가짜 서버의 답)를 바꿔 끼운 숨은 검사</strong>가 있습니다 — 화면 글자를 그대로 적은 답은 걸립니다.</li>
+<li>라우터 문제는 <code>BrowserRouter</code> 를 수업처럼 그대로 쓰십시오 — 채점기가 <code>MemoryRouter</code> 로 바꿔 시작 주소를 정합니다.</li>
+<li><code>fetch</code> 는 인터넷 대신 문제의 <strong>가짜 서버</strong> 표대로 답합니다(404 · 500 · 지연도 흉내 냅니다).</li>
+<li>끝나지 않는 코드는 5초 뒤 멈추고 알려 줍니다. 오류 문구는 수업의 Vite 화면과 조금 다를 수 있습니다(이 연습장은 Babel 로 바꿉니다).</li>
+<li>코드를 쓰지 않는 문제도 있습니다 — <strong>하나 고르기</strong> · <strong>모두 고르기</strong>(맞는 것을 빠짐없이) · <strong>답 적기</strong>(찍히는 값을 적는다). 「빈칸 채우기」 · 「오류 고치기」는 시작 코드를 고쳐서 냅니다.</li>
+</ul>
+<h2 id="목차">목차</h2>
+<ul>
+<li><strong>초급</strong> (1~7번, 7문제): Routes · Route · Link · 없는 주소 · useParams 는 글자 · Context</li>
+<li><strong>중급</strong> (8~16번, 9문제): useNavigate · 목록 → 상세 · 장바구니 Context · children · useReducer · useSearchParams · ??</li>
+<li><strong>고급</strong> (17~20번, 4문제): 장바구니 reducer · 하나만 바꾸면 지워지는 주소 · memo · 종합</li>
+</ul>
+<h2 id="초급-7문제">초급 (7문제)</h2>
+<h3 id="문제-1-주소마다-다른-화면">문제 1. 주소마다 다른 화면</h3>
+<p><em>빈칸 채우기 · App 화면 · 10일차</em></p>
+<p>주소가 <code>/</code> 이면 <code>Home</code>, <code>/about</code> 이면 <code>About</code> 을 그리시오. 빈칸(<code>___</code>)을 채우시오.</p>
+<p><strong>라우터</strong> — <code>BrowserRouter</code> 는 수업처럼 그대로 쓰십시오. 채점기가 주소를 대신 정합니다</p>
+<p><strong>작성할 것 — App 화면</strong></p>
+<pre><code class="language-jsx">import { BrowserRouter, Routes, Route } from &quot;react-router&quot;;
+
+function Home() {
+  return &lt;h1&gt;작은 상점&lt;/h1&gt;;
+}
+
+function About() {
+  return &lt;h1&gt;가게 소개&lt;/h1&gt;;
+}
+
+export default function App() {
+  return (
+    &lt;BrowserRouter&gt;
+      &lt;___&gt;
+        &lt;Route path=&quot;/&quot; element={&lt;Home /&gt;} /&gt;
+        &lt;Route path=&quot;/about&quot; element={___} /&gt;
+      &lt;/___&gt;
+    &lt;/BrowserRouter&gt;
+  );
+}
+</code></pre>
+<h3 id="문제-2-link-로-이동">문제 2. Link 로 이동</h3>
+<p><em>코드 작성 · App 화면 · 10일차</em></p>
+<p><code>&lt;nav&gt;</code> 에 메뉴 두 개를 만드시오 — <code>상품</code>(<code>/</code>) · <code>장바구니</code>(<code>/cart</code>).</p>
+<ul>
+<li>누르면 <strong>페이지를 새로 불러오지 않고</strong> 화면만 바뀌어야 합니다</li>
+<li>(채점기는 맨 <code>&lt;a href&gt;</code> 로 «페이지째» 이동하려 하면 막고 알려 줍니다)</li>
+</ul>
+<p><strong>라우터</strong> — <code>BrowserRouter</code> 는 수업처럼 그대로 쓰십시오. 채점기가 주소를 대신 정합니다</p>
+<p><strong>작성할 것 — App 화면</strong></p>
+<pre><code class="language-jsx">import { BrowserRouter, Routes, Route, Link } from &quot;react-router&quot;;
+
+function Products() {
+  return &lt;h1&gt;상품 목록&lt;/h1&gt;;
+}
+
+function Cart() {
+  return &lt;h1&gt;장바구니&lt;/h1&gt;;
+}
+
+export default function App() {
+  return (
+    &lt;BrowserRouter&gt;
+      &lt;nav&gt;
+
+      &lt;/nav&gt;
+      &lt;Routes&gt;
+        &lt;Route path=&quot;/&quot; element={&lt;Products /&gt;} /&gt;
+        &lt;Route path=&quot;/cart&quot; element={&lt;Cart /&gt;} /&gt;
+      &lt;/Routes&gt;
+    &lt;/BrowserRouter&gt;
+  );
+}
+</code></pre>
+<h3 id="문제-3-없는-주소">문제 3. 없는 주소</h3>
+<p><em>코드 작성 · App 화면 · 10일차</em></p>
+<p>정해 두지 않은 주소(예: <code>/nope</code>)로 들어오면 <code>NotFound</code> 를 그리시오. <code>/</code> 에서는 상품 목록만 보여야 합니다.</p>
+<p><strong>라우터</strong> — <code>BrowserRouter</code> 는 수업처럼 그대로 쓰십시오. 채점기가 주소를 대신 정합니다</p>
+<p><strong>작성할 것 — App 화면</strong></p>
+<pre><code class="language-jsx">import { BrowserRouter, Routes, Route } from &quot;react-router&quot;;
+
+function Home() {
+  return &lt;h1&gt;상품 목록&lt;/h1&gt;;
+}
+
+function NotFound() {
+  return &lt;p&gt;페이지를 찾을 수 없습니다&lt;/p&gt;;
+}
+
+export default function App() {
+  return (
+    &lt;BrowserRouter&gt;
+      &lt;Routes&gt;
+        &lt;Route path=&quot;/&quot; element={&lt;Home /&gt;} /&gt;
+      &lt;/Routes&gt;
+    &lt;/BrowserRouter&gt;
+  );
+}
+</code></pre>
+<h3 id="문제-4-useparams-는-글자">문제 4. useParams 는 글자</h3>
+<p><em>오류 고치기 · App 화면 · 10일차</em></p>
+<p><code>/products/3</code> 으로 들어오면 3번 상품의 이름이 보여야 하는데, 언제나 「없는 상품」이 나옵니다. 고치시오.</p>
+<p><strong>주어진 코드</strong> — 이미 들어 있습니다(다시 선언하지 마십시오 · import 없이 그대로 씁니다)</p>
+<pre><code class="language-jsx">const PRODUCTS = [
+  { id: 1, name: &quot;젤리 펜&quot;, category: &quot;문구&quot;, price: 1500, stock: 30 },
+  { id: 2, name: &quot;머그컵&quot;, category: &quot;생활&quot;, price: 8000, stock: 5 },
+  { id: 3, name: &quot;초코 쿠키&quot;, category: &quot;간식&quot;, price: 2500, stock: 12 },
+  { id: 4, name: &quot;스프링 노트&quot;, category: &quot;문구&quot;, price: 3000, stock: 0 },
+  { id: 5, name: &quot;수세미 세트&quot;, category: &quot;생활&quot;, price: 4500, stock: 8 },
+  { id: 6, name: &quot;보리 과자&quot;, category: &quot;간식&quot;, price: 1800, stock: 20 },
+];
+</code></pre>
+<p><strong>라우터</strong> — <code>BrowserRouter</code> 는 수업처럼 그대로 쓰십시오. 채점기가 주소를 대신 정합니다</p>
+<p><strong>작성할 것 — App 화면</strong></p>
+<pre><code class="language-jsx">import { BrowserRouter, Routes, Route, useParams } from &quot;react-router&quot;;
+
+function Detail() {
+  const { id } = useParams();
+  const product = PRODUCTS.find((p) =&gt; p.id === id);
+  if (!product) return &lt;p&gt;없는 상품&lt;/p&gt;;
+  return &lt;h2&gt;{product.name}&lt;/h2&gt;;
+}
+
+export default function App() {
+  return (
+    &lt;BrowserRouter&gt;
+      &lt;Routes&gt;
+        &lt;Route path=&quot;/products/:id&quot; element={&lt;Detail /&gt;} /&gt;
+      &lt;/Routes&gt;
+    &lt;/BrowserRouter&gt;
+  );
+}
+</code></pre>
+<h3 id="문제-5-routes-없는-route">문제 5. Routes 없는 Route</h3>
+<p><em>오류 고치기 · App 화면 · 10일차</em></p>
+<p>실행하면 화면이 비고 오류가 납니다. <code>/</code> 에서 「상품 목록」이 보이게 고치시오.</p>
+<p><strong>라우터</strong> — <code>BrowserRouter</code> 는 수업처럼 그대로 쓰십시오. 채점기가 주소를 대신 정합니다</p>
+<p><strong>작성할 것 — App 화면</strong></p>
+<pre><code class="language-jsx">import { BrowserRouter, Routes, Route } from &quot;react-router&quot;;
+
+function Products() {
+  return &lt;h1&gt;상품 목록&lt;/h1&gt;;
+}
+
+export default function App() {
+  return (
+    &lt;BrowserRouter&gt;
+      &lt;Route path=&quot;/&quot; element={&lt;Products /&gt;} /&gt;
+    &lt;/BrowserRouter&gt;
+  );
+}
+</code></pre>
+<h3 id="문제-6-context-만들고-쓰기">문제 6. Context 만들고 쓰기</h3>
+<p><em>빈칸 채우기 · App 화면 · 11일차</em></p>
+<p><code>App</code> 이 정한 테마(<code>밤</code>)를 깊은 곳의 <code>Label</code> 이 props 없이 읽게 하시오. 빈칸(<code>___</code>)을 채우시오.</p>
+<p><strong>작성할 것 — App 화면</strong></p>
+<pre><code class="language-jsx">import { createContext, useContext } from &quot;react&quot;;
+
+const ThemeContext = ___(&quot;낮&quot;);
+
+function Label() {
+  const theme = ___(ThemeContext);
+  return &lt;p&gt;테마: {theme}&lt;/p&gt;;
+}
+
+function Panel() {
+  return (
+    &lt;div className=&quot;panel&quot;&gt;
+      &lt;Label /&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default function App() {
+  return (
+    &lt;ThemeContext.___ value=&quot;밤&quot;&gt;
+      &lt;Panel /&gt;
+    &lt;/ThemeContext.___&gt;
+  );
+}
+</code></pre>
+<h3 id="문제-7-제공자-밖에서-읽으면">문제 7. 제공자 밖에서 읽으면</h3>
+<p><em>결과 예측 · 하나 고르기 · 11일차</em></p>
+<p>다음 화면의 두 줄은 무엇으로 보입니까?</p>
+<pre><code class="language-jsx">import { createContext, useContext } from &quot;react&quot;;
+
+const ThemeContext = createContext(&quot;낮&quot;);
+
+function Label() {
+  const theme = useContext(ThemeContext);
+  return &lt;p&gt;테마: {theme}&lt;/p&gt;;
+}
+
+export default function App() {
+  return (
+    &lt;div&gt;
+      &lt;Label /&gt;
+      &lt;ThemeContext.Provider value=&quot;밤&quot;&gt;
+        &lt;Label /&gt;
+      &lt;/ThemeContext.Provider&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p>① <code>테마: 낮</code> · <code>테마: 밤</code><br>② <code>테마: 밤</code> · <code>테마: 밤</code><br>③ <code>테마: </code> · <code>테마: 밤</code> (첫 줄은 빈 값)<br>④ 첫 줄에서 오류가 난다</p>
+<h2 id="중급-9문제">중급 (9문제)</h2>
+<h3 id="문제-8-주문하고-이동--usenavigate">문제 8. 주문하고 이동 — useNavigate</h3>
+<p><em>코드 작성 · App 화면 · 10일차</em></p>
+<p>「주문」 폼을 제출하면 <code>/done</code> 화면(<code>&lt;h1&gt;</code> 「주문 완료」)으로 이동하게 하시오.</p>
+<ul>
+<li><code>Order</code> 의 <code>&lt;form&gt;</code> 을 제출하면 <code>/done</code> 으로 갑니다</li>
+<li>제출의 기본 동작(새로 고침)은 막습니다</li>
+</ul>
+<p><strong>라우터</strong> — <code>BrowserRouter</code> 는 수업처럼 그대로 쓰십시오. 채점기가 주소를 대신 정합니다</p>
+<p><strong>작성할 것 — App 화면</strong></p>
+<pre><code class="language-jsx">import { BrowserRouter, Routes, Route, useNavigate } from &quot;react-router&quot;;
+
+function Order() {
+  return (
+    &lt;form&gt;
+      &lt;h1&gt;주문하기&lt;/h1&gt;
+      &lt;button&gt;주문&lt;/button&gt;
+    &lt;/form&gt;
+  );
+}
+
+export default function App() {
+  return (
+    &lt;BrowserRouter&gt;
+      &lt;Routes&gt;
+        &lt;Route path=&quot;/&quot; element={&lt;Order /&gt;} /&gt;
+        &lt;Route path=&quot;/done&quot; element={&lt;h1&gt;주문 완료&lt;/h1&gt;} /&gt;
+      &lt;/Routes&gt;
+    &lt;/BrowserRouter&gt;
+  );
+}
+</code></pre>
+<h3 id="문제-9-목록--상세">문제 9. 목록 → 상세</h3>
+<p><em>코드 작성 · App 화면 · 10일차</em></p>
+<p>상품 목록과 상세 화면을 만드시오.</p>
+<ul>
+<li><code>/</code> — <code>&lt;ul&gt;</code> 의 <code>&lt;li&gt;</code> 마다 상품 이름을 <code>&lt;Link&gt;</code> 로, 누르면 <code>/products/번호</code></li>
+<li><code>/products/:id</code> — <code>&lt;h2&gt;</code> 상품 이름 · <code>&lt;p&gt;</code> 가격(<code>4,500원</code> 처럼)
+(채점기는 <code>PRODUCTS</code> 를 다른 상품들로 바꿔서도 눌러 봅니다)</li>
+</ul>
+<p><strong>주어진 코드</strong> — 이미 들어 있습니다(다시 선언하지 마십시오 · import 없이 그대로 씁니다)</p>
+<pre><code class="language-jsx">const PRODUCTS = [
+  { id: 1, name: &quot;젤리 펜&quot;, category: &quot;문구&quot;, price: 1500, stock: 30 },
+  { id: 2, name: &quot;머그컵&quot;, category: &quot;생활&quot;, price: 8000, stock: 5 },
+  { id: 3, name: &quot;초코 쿠키&quot;, category: &quot;간식&quot;, price: 2500, stock: 12 },
+  { id: 4, name: &quot;스프링 노트&quot;, category: &quot;문구&quot;, price: 3000, stock: 0 },
+  { id: 5, name: &quot;수세미 세트&quot;, category: &quot;생활&quot;, price: 4500, stock: 8 },
+  { id: 6, name: &quot;보리 과자&quot;, category: &quot;간식&quot;, price: 1800, stock: 20 },
+];
+</code></pre>
+<p><strong>라우터</strong> — <code>BrowserRouter</code> 는 수업처럼 그대로 쓰십시오. 채점기가 주소를 대신 정합니다</p>
+<p><strong>작성할 것 — App 화면</strong></p>
+<pre><code class="language-jsx">import { BrowserRouter, Routes, Route, Link, useParams } from &quot;react-router&quot;;
+
+function List() {
+
+}
+
+function Detail() {
+
+}
+
+export default function App() {
+  return (
+    &lt;BrowserRouter&gt;
+      &lt;Routes&gt;
+        &lt;Route path=&quot;/&quot; element={&lt;List /&gt;} /&gt;
+        &lt;Route path=&quot;/products/:id&quot; element={&lt;Detail /&gt;} /&gt;
+      &lt;/Routes&gt;
+    &lt;/BrowserRouter&gt;
+  );
+}
+</code></pre>
+<h3 id="문제-10-헤더에-장바구니-개수">문제 10. 헤더에 장바구니 개수</h3>
+<p><em>코드 작성 · App 화면 · 11일차</em></p>
+<p>깊은 곳의 「담기」 버튼을 누르면 <strong>헤더</strong>의 개수가 늘게 하시오. props 를 여러 층 내려보내지 말고 Context 로.</p>
+<ul>
+<li><code>&lt;header&gt;</code> 에 「장바구니 N」 (처음 「장바구니 0」)</li>
+<li><code>&lt;main&gt;</code> 안의 <code>&lt;ul&gt;</code> 에 상품마다 <code>&lt;li&gt;</code> — 이름과 <code>&lt;button&gt;</code> 「담기」
+(채점기는 <code>PRODUCTS</code> 를 다른 상품들로 바꿔서도 눌러 봅니다)</li>
+</ul>
+<p><strong>주어진 코드</strong> — 이미 들어 있습니다(다시 선언하지 마십시오 · import 없이 그대로 씁니다)</p>
+<pre><code class="language-jsx">const PRODUCTS = [
+  { id: 1, name: &quot;젤리 펜&quot;, category: &quot;문구&quot;, price: 1500, stock: 30 },
+  { id: 2, name: &quot;머그컵&quot;, category: &quot;생활&quot;, price: 8000, stock: 5 },
+  { id: 3, name: &quot;초코 쿠키&quot;, category: &quot;간식&quot;, price: 2500, stock: 12 },
+  { id: 4, name: &quot;스프링 노트&quot;, category: &quot;문구&quot;, price: 3000, stock: 0 },
+  { id: 5, name: &quot;수세미 세트&quot;, category: &quot;생활&quot;, price: 4500, stock: 8 },
+  { id: 6, name: &quot;보리 과자&quot;, category: &quot;간식&quot;, price: 1800, stock: 20 },
+];
+</code></pre>
+<p><strong>작성할 것 — App 화면</strong></p>
+<pre><code class="language-jsx">import { createContext, useContext, useState } from &quot;react&quot;;
+
+const CartContext = createContext({ count: 0, add: () =&gt; {} });
+
+export default function App() {
+
+}
+</code></pre>
+<h3 id="문제-11-children-받는-상자">문제 11. children 받는 상자</h3>
+<p><em>코드 작성 · 컴포넌트 · 11일차</em></p>
+<p>제목과 <strong>안에 넣은 내용</strong>을 함께 그리는 상자 컴포넌트 <code>Panel</code> 을 만드시오.</p>
+<pre><code class="language-jsx">&lt;Panel title=&quot;오늘의 특가&quot;&gt;
+  &lt;p&gt;머그컵 20% 할인&lt;/p&gt;
+&lt;/Panel&gt;
+</code></pre>
+<p>가 아래처럼 그려져야 합니다.</p>
+<pre><code class="language-html">&lt;section&gt;&lt;h2&gt;오늘의 특가&lt;/h2&gt;&lt;p&gt;머그컵 20% 할인&lt;/p&gt;&lt;/section&gt;
+</code></pre>
+<p>(채점기가 <code>Panel</code> 을 여러 내용으로 직접 불러 봅니다)</p>
+<p><strong>작성할 것 — 컴포넌트</strong></p>
+<pre><code class="language-jsx">function Panel({ title, children }) {
+
+}
+</code></pre>
+<h3 id="문제-12-불러오기-상태를-usereducer-로">문제 12. 불러오기 상태를 useReducer 로</h3>
+<p><em>코드 작성 · App 화면 · 12일차</em></p>
+<p><code>/api/products</code> 에서 상품을 받는 «로딩 · 성공 · 실패»를 <code>useReducer</code> 로 다루시오.</p>
+<ul>
+<li>state 는 <code>{ loading, error, items }</code> 하나, action 은 <code>시작</code> · <code>성공</code> · <code>실패</code> 셋</li>
+<li>받는 동안 <code>&lt;p&gt;</code> 「불러오는 중…」, 실패하면 <code>&lt;p&gt;</code> 「불러오지 못했습니다」(로딩 글자는 없앰), 성공하면 이름을 <code>&lt;ul&gt;</code> 의 <code>&lt;li&gt;</code> 로
+(채점기는 서버를 500 으로 바꿔서도 돌려 봅니다)</li>
+</ul>
+<p><strong>가짜 서버</strong> — <code>fetch</code> 는 인터넷 대신 이 표대로 답합니다. 그 밖의 주소는 404</p>
+<table>
+<thead>
+<tr>
+<th>주소</th>
+<th>답</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>api/products</code></td>
+<td>200 · JSON 배열 6건 · 300ms 뒤</td>
+</tr>
+</tbody></table>
+<p><strong>작성할 것 — App 화면</strong></p>
+<pre><code class="language-jsx">import { useReducer, useEffect } from &quot;react&quot;;
+
+const initial = { loading: true, error: null, items: [] };
+
+function reducer(state, action) {
+
+}
+
+export default function App() {
+
+}
+</code></pre>
+<h3 id="문제-13-reducer-가-state-를-고쳤다">문제 13. reducer 가 state 를 고쳤다</h3>
+<p><em>오류 고치기 · App 화면 · 12일차</em></p>
+<p>「하나 더」를 눌러도 숫자가 늘지 않습니다. 오류도 없습니다. 누를 때마다 1씩 늘게 고치시오.</p>
+<p><strong>작성할 것 — App 화면</strong></p>
+<pre><code class="language-jsx">import { useReducer } from &quot;react&quot;;
+
+function reducer(state, action) {
+  switch (action.type) {
+    case &quot;더하기&quot;:
+      state.count++;
+      return state;
+    default:
+      return state;
+  }
+}
+
+export default function App() {
+  const [state, dispatch] = useReducer(reducer, { count: 0 });
+  return (
+    &lt;div&gt;
+      &lt;p&gt;{state.count}개&lt;/p&gt;
+      &lt;button onClick={() =&gt; dispatch({ type: &quot;더하기&quot; })}&gt;하나 더&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<h3 id="문제-14-default-가-없으면">문제 14. default 가 없으면</h3>
+<p><em>결과 예측 · 하나 고르기 · 12일차</em></p>
+<p>「빼기」 버튼을 누르면 어떻게 됩니까? (reducer 에는 <code>&quot;빼기&quot;</code> 도 <code>default</code> 도 없습니다)</p>
+<pre><code class="language-jsx">import { useReducer } from &quot;react&quot;;
+
+function reducer(state, action) {
+  switch (action.type) {
+    case &quot;더하기&quot;:
+      return { count: state.count + 1 };
+  }
+}
+
+export default function App() {
+  const [state, dispatch] = useReducer(reducer, { count: 0 });
+  return (
+    &lt;div&gt;
+      &lt;p&gt;{state.count}개&lt;/p&gt;
+      &lt;button onClick={() =&gt; dispatch({ type: &quot;빼기&quot; })}&gt;빼기&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p>① <code>0개</code> 그대로 — 모르는 action 은 무시된다<br>② 화면이 사라지고 오류 <code>Cannot read properties of undefined (reading &#39;count&#39;)</code><br>③ <code>-1개</code> 가 된다<br>④ 경고만 나오고 화면은 그대로</p>
+<h3 id="문제-15-주소로-거르기--usesearchparams">문제 15. 주소로 거르기 — useSearchParams</h3>
+<p><em>코드 작성 · App 화면 · 14일차</em></p>
+<p>분류 버튼으로 상품을 거르되, 고른 분류를 <strong>주소</strong>(<code>?cat=간식</code>)에 담으시오. 주소를 복사해 보내면 같은 화면이 열려야 합니다.</p>
+<ul>
+<li>버튼 <code>전체</code> · <code>문구</code> · <code>생활</code> · <code>간식</code> — <code>전체</code> 는 <code>?cat</code> 없이(<code>/</code>), 나머지는 <code>/?cat=문구</code> 처럼</li>
+<li>주소의 <code>cat</code> 에 맞는 상품 이름을 <code>&lt;ul&gt;</code> 의 <code>&lt;li&gt;</code> 로(없으면 전체)
+(채점기는 주소를 <code>/?cat=간식</code> 처럼 정해서 열어 보고, <code>PRODUCTS</code> 를 다른 상품들로 바꿔서도 돌려 봅니다)</li>
+</ul>
+<p><strong>주어진 코드</strong> — 이미 들어 있습니다(다시 선언하지 마십시오 · import 없이 그대로 씁니다)</p>
+<pre><code class="language-jsx">const PRODUCTS = [
+  { id: 1, name: &quot;젤리 펜&quot;, category: &quot;문구&quot;, price: 1500, stock: 30 },
+  { id: 2, name: &quot;머그컵&quot;, category: &quot;생활&quot;, price: 8000, stock: 5 },
+  { id: 3, name: &quot;초코 쿠키&quot;, category: &quot;간식&quot;, price: 2500, stock: 12 },
+  { id: 4, name: &quot;스프링 노트&quot;, category: &quot;문구&quot;, price: 3000, stock: 0 },
+  { id: 5, name: &quot;수세미 세트&quot;, category: &quot;생활&quot;, price: 4500, stock: 8 },
+  { id: 6, name: &quot;보리 과자&quot;, category: &quot;간식&quot;, price: 1800, stock: 20 },
+];
+</code></pre>
+<p><strong>라우터</strong> — <code>BrowserRouter</code> 는 수업처럼 그대로 쓰십시오. 채점기가 주소를 대신 정합니다</p>
+<p><strong>작성할 것 — App 화면</strong></p>
+<pre><code class="language-jsx">import { BrowserRouter, Routes, Route, useSearchParams } from &quot;react-router&quot;;
+
+const CATS = [&quot;전체&quot;, &quot;문구&quot;, &quot;생활&quot;, &quot;간식&quot;];
+
+function List() {
+
+}
+
+export default function App() {
+  return (
+    &lt;BrowserRouter&gt;
+      &lt;Routes&gt;
+        &lt;Route path=&quot;/&quot; element={&lt;List /&gt;} /&gt;
+      &lt;/Routes&gt;
+    &lt;/BrowserRouter&gt;
+  );
+}
+</code></pre>
+<h3 id="문제-16-없으면-기본값--">문제 16. 없으면 기본값 — ??</h3>
+<p><em>빈칸 채우기 · App 화면 · 14일차</em></p>
+<p>주소에 <code>?sort=</code> 가 없으면 <code>낮은가격</code> 을 쓰시오. 빈칸(<code>___</code>)을 채우시오.</p>
+<p><strong>라우터</strong> — <code>BrowserRouter</code> 는 수업처럼 그대로 쓰십시오. 채점기가 주소를 대신 정합니다</p>
+<p><strong>작성할 것 — App 화면</strong></p>
+<pre><code class="language-jsx">import { BrowserRouter, Routes, Route, useSearchParams } from &quot;react-router&quot;;
+
+function List() {
+  const [searchParams] = useSearchParams();
+  const sort = searchParams.get(&quot;sort&quot;) ___ &quot;낮은가격&quot;;
+  return &lt;p&gt;정렬: {sort}&lt;/p&gt;;
+}
+
+export default function App() {
+  return (
+    &lt;BrowserRouter&gt;
+      &lt;Routes&gt;
+        &lt;Route path=&quot;/&quot; element={&lt;List /&gt;} /&gt;
+      &lt;/Routes&gt;
+    &lt;/BrowserRouter&gt;
+  );
+}
+</code></pre>
+<h2 id="고급-4문제">고급 (4문제)</h2>
+<h3 id="문제-17-장바구니-reducer--담기--빼기--수량">문제 17. 장바구니 reducer — 담기 · 빼기 · 수량</h3>
+<p><em>코드 작성 · App 화면 · 12일차</em></p>
+<p>장바구니를 <code>useReducer</code> 로 만드시오.</p>
+<ul>
+<li><code>&lt;ul className=&quot;shop&quot;&gt;</code> — 상품마다 <code>&lt;li&gt;</code>: 이름과 <code>&lt;button&gt;</code> 「담기」</li>
+<li><code>&lt;ul className=&quot;cart&quot;&gt;</code> — 담은 것마다 <code>&lt;li&gt;</code>: <code>&lt;span&gt;</code> 「이름 × 수량」과 <code>&lt;button&gt;</code> 「빼기」</li>
+<li>🔴 <strong>같은 상품을 다시 담으면 줄이 늘지 않고 수량이 1 늘어납니다.</strong> 「빼기」는 수량을 1 줄이고, 0 이 되면 줄을 없앱니다</li>
+<li>action 은 <code>담기</code> · <code>빼기</code>, <code>switch</code> 에 <code>default</code> 도
+(채점기는 <code>PRODUCTS</code> 를 다른 상품들로 바꿔서도 눌러 봅니다)</li>
+</ul>
+<p><strong>주어진 코드</strong> — 이미 들어 있습니다(다시 선언하지 마십시오 · import 없이 그대로 씁니다)</p>
+<pre><code class="language-jsx">const PRODUCTS = [
+  { id: 1, name: &quot;젤리 펜&quot;, category: &quot;문구&quot;, price: 1500, stock: 30 },
+  { id: 2, name: &quot;머그컵&quot;, category: &quot;생활&quot;, price: 8000, stock: 5 },
+  { id: 3, name: &quot;초코 쿠키&quot;, category: &quot;간식&quot;, price: 2500, stock: 12 },
+  { id: 4, name: &quot;스프링 노트&quot;, category: &quot;문구&quot;, price: 3000, stock: 0 },
+  { id: 5, name: &quot;수세미 세트&quot;, category: &quot;생활&quot;, price: 4500, stock: 8 },
+  { id: 6, name: &quot;보리 과자&quot;, category: &quot;간식&quot;, price: 1800, stock: 20 },
+];
+</code></pre>
+<p><strong>작성할 것 — App 화면</strong></p>
+<pre><code class="language-jsx">import { useReducer } from &quot;react&quot;;
+
+function cartReducer(cart, action) {
+
+}
+
+export default function App() {
+
+}
+</code></pre>
+<h3 id="문제-18-하나만-바꾸면-나머지가-지워진다">문제 18. 하나만 바꾸면 나머지가 지워진다</h3>
+<p><em>오류 고치기 · App 화면 · 14일차</em></p>
+<p><code>/?q=펜</code> 으로 검색한 화면에서 정렬을 바꾸면 <strong>검색어가 사라집니다</strong>(주소가 <code>/?sort=높은가격</code> 이 됨).
+정렬을 바꿔도 다른 값(<code>q</code>)은 남게 고치시오. 검색어가 없을 때 주소에 <code>q=</code> 나 <code>q=null</code> 이 붙으면 안 됩니다.</p>
+<p><strong>주어진 코드</strong> — 이미 들어 있습니다(다시 선언하지 마십시오 · import 없이 그대로 씁니다)</p>
+<pre><code class="language-jsx">const PRODUCTS = [
+  { id: 1, name: &quot;젤리 펜&quot;, category: &quot;문구&quot;, price: 1500, stock: 30 },
+  { id: 2, name: &quot;머그컵&quot;, category: &quot;생활&quot;, price: 8000, stock: 5 },
+  { id: 3, name: &quot;초코 쿠키&quot;, category: &quot;간식&quot;, price: 2500, stock: 12 },
+  { id: 4, name: &quot;스프링 노트&quot;, category: &quot;문구&quot;, price: 3000, stock: 0 },
+  { id: 5, name: &quot;수세미 세트&quot;, category: &quot;생활&quot;, price: 4500, stock: 8 },
+  { id: 6, name: &quot;보리 과자&quot;, category: &quot;간식&quot;, price: 1800, stock: 20 },
+];
+</code></pre>
+<p><strong>라우터</strong> — <code>BrowserRouter</code> 는 수업처럼 그대로 쓰십시오. 채점기가 주소를 대신 정합니다</p>
+<p><strong>작성할 것 — App 화면</strong></p>
+<pre><code class="language-jsx">import { BrowserRouter, Routes, Route, useSearchParams } from &quot;react-router&quot;;
+
+function List() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const q = searchParams.get(&quot;q&quot;) ?? &quot;&quot;;
+  const sort = searchParams.get(&quot;sort&quot;) ?? &quot;낮은가격&quot;;
+  const list = PRODUCTS.filter((p) =&gt; p.name.includes(q)).sort((a, b) =&gt; (sort === &quot;낮은가격&quot; ? a.price - b.price : b.price - a.price));
+  function changeSort(value) {
+    setSearchParams({ sort: value });
+  }
+  return (
+    &lt;div&gt;
+      &lt;p&gt;검색어: {q}&lt;/p&gt;
+      &lt;select value={sort} onChange={(e) =&gt; changeSort(e.target.value)}&gt;
+        &lt;option&gt;낮은가격&lt;/option&gt;
+        &lt;option&gt;높은가격&lt;/option&gt;
+      &lt;/select&gt;
+      &lt;ul&gt;
+        {list.map((p) =&gt; (
+          &lt;li key={p.id}&gt;{p.name}&lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default function App() {
+  return (
+    &lt;BrowserRouter&gt;
+      &lt;Routes&gt;
+        &lt;Route path=&quot;/&quot; element={&lt;List /&gt;} /&gt;
+      &lt;/Routes&gt;
+    &lt;/BrowserRouter&gt;
+  );
+}
+</code></pre>
+<h3 id="문제-19-memo--안-바뀐-줄은-다시-안-그린다">문제 19. memo — 안 바뀐 줄은 다시 안 그린다</h3>
+<p><em>코드 작성 · App 화면 · 15일차</em></p>
+<p>검색칸에 한 글자 칠 때마다 상품 줄(<code>ProductRow</code>)이 <strong>전부</strong> 다시 그려집니다. <code>memo</code> 로, 그대로인 줄은 다시 그리지 않게 하시오.</p>
+<ul>
+<li>검색칸(<code>&lt;input&gt;</code>) — 이름에 그 글자가 든 상품만</li>
+<li><code>&lt;p&gt;</code> 「고른 상품: 이름」 — 줄의 「고르기」를 누르면 바뀜</li>
+<li><code>ProductRow</code> 맨 윗줄 <code>window.__rows</code> 는 채점용입니다(그린 횟수를 셉니다 — 지우지 마십시오)</li>
+<li>🔴 <code>useMemo</code> · <code>useCallback</code> 은 쓰지 않습니다(수업에서 이름만 봄)
+(채점기는 <code>PRODUCTS</code> 를 다른 상품들로 바꿔서도 그려 봅니다)</li>
+</ul>
+<p><strong>주어진 코드</strong> — 이미 들어 있습니다(다시 선언하지 마십시오 · import 없이 그대로 씁니다)</p>
+<pre><code class="language-jsx">const PRODUCTS = [
+  { id: 1, name: &quot;젤리 펜&quot;, category: &quot;문구&quot;, price: 1500, stock: 30 },
+  { id: 2, name: &quot;머그컵&quot;, category: &quot;생활&quot;, price: 8000, stock: 5 },
+  { id: 3, name: &quot;초코 쿠키&quot;, category: &quot;간식&quot;, price: 2500, stock: 12 },
+  { id: 4, name: &quot;스프링 노트&quot;, category: &quot;문구&quot;, price: 3000, stock: 0 },
+  { id: 5, name: &quot;수세미 세트&quot;, category: &quot;생활&quot;, price: 4500, stock: 8 },
+  { id: 6, name: &quot;보리 과자&quot;, category: &quot;간식&quot;, price: 1800, stock: 20 },
+];
+</code></pre>
+<p><strong>작성할 것 — App 화면</strong></p>
+<pre><code class="language-jsx">import { useState } from &quot;react&quot;;
+
+function ProductRow({ product, onPick }) {
+  window.__rows = (window.__rows || 0) + 1;
+  return (
+    &lt;li&gt;
+      {product.name} &lt;button onClick={() =&gt; onPick(product.name)}&gt;고르기&lt;/button&gt;
+    &lt;/li&gt;
+  );
+}
+
+export default function App() {
+  const [q, setQ] = useState(&quot;&quot;);
+  const [picked, setPicked] = useState(&quot;&quot;);
+  const list = PRODUCTS.filter((p) =&gt; p.name.includes(q));
+  return (
+    &lt;div&gt;
+      &lt;input value={q} onChange={(e) =&gt; setQ(e.target.value)} placeholder=&quot;검색&quot; /&gt;
+      &lt;p&gt;고른 상품: {picked}&lt;/p&gt;
+      &lt;ul&gt;
+        {list.map((p) =&gt; (
+          &lt;ProductRow key={p.id} product={p} onPick={(name) =&gt; setPicked(name)} /&gt;
+        ))}
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<h3 id="문제-20-작은-상점">문제 20. 작은 상점</h3>
+<p><em>종합 구현 · App 화면 · 14일차</em></p>
+<p>10~14일차를 모아 작은 상점을 만드시오.</p>
+<ul>
+<li><strong>장바구니는 Context + useReducer</strong> — 같은 상품을 다시 담으면 수량 +1</li>
+<li><code>&lt;header&gt;</code> — <code>&lt;Link&gt;</code> 「상점」(<code>/</code>)과 <code>&lt;Link&gt;</code> 「장바구니 N」(<code>/cart</code>, N 은 담은 수량의 합) — <strong>어느 화면에서나</strong> 보입니다</li>
+<li><code>/</code> — 분류 버튼 <code>전체</code> · <code>문구</code> · <code>생활</code> · <code>간식</code>(고른 것은 주소 <code>?cat=</code> 에) · <code>&lt;ul className=&quot;shop&quot;&gt;</code> 의 <code>&lt;li&gt;</code> 마다 이름 <code>&lt;Link&gt;</code>(→ <code>/products/번호</code>)와 <code>&lt;button&gt;</code> 「담기」</li>
+<li><code>/products/:id</code> — <code>&lt;h2&gt;</code> 이름과 <code>&lt;button&gt;</code> 「담기」</li>
+<li><code>/cart</code> — <code>&lt;h1&gt;</code> 「장바구니」와 <code>&lt;ul className=&quot;cart&quot;&gt;</code> 의 <code>&lt;li&gt;</code> 「이름 × 수량」
+(채점기는 <code>PRODUCTS</code> 를 다른 상품들로 바꿔서도 돌려 봅니다)</li>
+</ul>
+<p><strong>주어진 코드</strong> — 이미 들어 있습니다(다시 선언하지 마십시오 · import 없이 그대로 씁니다)</p>
+<pre><code class="language-jsx">const PRODUCTS = [
+  { id: 1, name: &quot;젤리 펜&quot;, category: &quot;문구&quot;, price: 1500, stock: 30 },
+  { id: 2, name: &quot;머그컵&quot;, category: &quot;생활&quot;, price: 8000, stock: 5 },
+  { id: 3, name: &quot;초코 쿠키&quot;, category: &quot;간식&quot;, price: 2500, stock: 12 },
+  { id: 4, name: &quot;스프링 노트&quot;, category: &quot;문구&quot;, price: 3000, stock: 0 },
+  { id: 5, name: &quot;수세미 세트&quot;, category: &quot;생활&quot;, price: 4500, stock: 8 },
+  { id: 6, name: &quot;보리 과자&quot;, category: &quot;간식&quot;, price: 1800, stock: 20 },
+];
+</code></pre>
+<p><strong>라우터</strong> — <code>BrowserRouter</code> 는 수업처럼 그대로 쓰십시오. 채점기가 주소를 대신 정합니다</p>
+<p><strong>작성할 것 — App 화면</strong></p>
+<pre><code class="language-jsx">import { createContext, useContext, useReducer } from &quot;react&quot;;
+import { BrowserRouter, Routes, Route, Link, useParams, useSearchParams } from &quot;react-router&quot;;
+
+const CartContext = createContext({ cart: [], dispatch: () =&gt; {} });
+
+export default function App() {
+
+}
+</code></pre>
+</article>
+</main>
+</div>
+<div class="scrim" hidden></div>
+<script>(function menuScript() {
+  var root = document.documentElement, btn = document.querySelector(".menu-btn"), side = document.getElementById("side"),
+      main = document.getElementById("main"), scrim = document.querySelector(".scrim");
+  if (!btn || !side || !main || !scrim) return;
+  var mq = matchMedia("(max-width:1023px)");
+  var cur = side.querySelector("[aria-current]"), KEY = "mf-side-closed", closed = [];
+  try { closed = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
+  side.querySelectorAll("details.side-g").forEach(function (d) {
+    if (closed.indexOf(d.dataset.g) >= 0 && !(cur && d.contains(cur))) d.open = false;   // 현재 항목이 든 묶음은 늘 펼침
+    d.addEventListener("toggle", function () {   // 이 묶음 하나만 고쳐 적는다
+      if (d.open && cur && d.contains(cur)) return;   // 🔴 open 속성으로 그려진 묶음도 처음에 toggle 이 한 번 온다 — 현재 항목 때문에 펼친 묶음의 «접어 둠» 기억을 지우지 않게
+      var g = d.dataset.g, c = closed.filter(function (x) { return x !== g; });
+      if (!d.open) c.push(g);
+      closed = c; try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {}
+    });
+  });
+  if (cur && !mq.matches && cur.offsetTop + cur.offsetHeight > side.clientHeight) side.scrollTop = cur.offsetTop - side.clientHeight / 3;
+  function set(open, focusBack) {
+    root.classList.toggle("side-open", open);
+    btn.setAttribute("aria-expanded", String(open));
+    btn.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+    if (open) { try { document.querySelectorAll(":popover-open").forEach(function (p) { p.hidePopover(); }); } catch (e) {} }   // 떠 있는 목록(실습 파일 · 연습 문제)을 닫는다 — 키보드로 ☰ 에 오면 바깥 클릭이 없어 목록이 서랍 위에 남았다(2026-12-21 verify h2). :popover-open 을 모르는 브라우저는 여기서 던지고 지나감
+    main.inert = open; scrim.hidden = !open;
+    if (open) { var a = side.querySelector("a"); if (a) a.focus(); } else if (focusBack) btn.focus();
+  }
+  btn.addEventListener("click", function () { set(!root.classList.contains("side-open"), true); });
+  scrim.addEventListener("click", function () { set(false, true); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && root.classList.contains("side-open")) set(false, true); });
+  side.addEventListener("click", function (e) { if (mq.matches && e.target.closest("a")) set(false, false); });
+  mq.addEventListener("change", function () { if (!mq.matches) set(false, false); });
+})();</script></body>
+</html>
