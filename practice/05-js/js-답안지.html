@@ -54,10 +54,9 @@ h3{font-size:19px;margin:28px 0 10px}
 .card:hover{border-color:var(--accent);text-decoration:none}
 .card .t{display:block;color:var(--text);font-weight:600}.card .s{display:block;color:var(--muted);font-size:14px}
 .days{list-style:none;padding:0;margin:0}
-.days li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px;word-break:keep-all;overflow-wrap:break-word}
+.days>li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px;word-break:keep-all;overflow-wrap:break-word}
 .days .when{display:block;color:var(--muted);font-size:14px}
 .days .deck{font-weight:600;font-size:18px}.days .s{display:block;color:var(--muted);font-size:15px}
-.days .labs{display:block;margin-top:6px;font-size:14px;overflow-wrap:anywhere}
 .note{color:var(--muted);font-size:15px}.next strong{color:var(--warn)}
 footer{margin-top:48px;color:var(--muted);font-size:14px}
 kbd{font-family:var(--mono);border:1px solid var(--line);border-radius:4px;padding:0 5px}
@@ -2595,6 +2594,7 @@ draw(episodes);
     root.classList.toggle("side-open", open);
     btn.setAttribute("aria-expanded", String(open));
     btn.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+    if (open) { try { document.querySelectorAll(":popover-open").forEach(function (p) { p.hidePopover(); }); } catch (e) {} }   // 떠 있는 목록(실습 파일 · 연습 문제)을 닫는다 — 키보드로 ☰ 에 오면 바깥 클릭이 없어 목록이 서랍 위에 남았다(2026-12-21 verify h2). :popover-open 을 모르는 브라우저는 여기서 던지고 지나감
     main.inert = open; scrim.hidden = !open;
     if (open) { var a = side.querySelector("a"); if (a) a.focus(); } else if (focusBack) btn.focus();
   }
