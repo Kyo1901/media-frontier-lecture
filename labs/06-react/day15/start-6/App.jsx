@@ -16,7 +16,7 @@ import SiteHeader from './SiteHeader.jsx';
 function App() {
   return (
     <ArticleProvider>
-      {/* 🔴 한글 — 라우터는 주소 갱신을 Transition(급하지 않은 갱신)으로 미뤄 처리합니다. 입력칸 값이 주소에서 늦게 오면 한글 조합이 끊겨(「가나」 → ㄱ가간가나나) 그것을 끕니다 (2026-12-21 강사 PC 실제 입력기 확인) */}
+      {/* 🔴 한글 — 라우터는 주소 갱신을 Transition 으로 미뤄 처리합니다. 입력칸 값이 주소에서 늦게 오면 한글 조합이 끊겨(「가나」 → ㄱ가간나) 그것을 끕니다 (2026-12-21 강사 PC 실제 입력기 확인) */}
       <BrowserRouter useTransitions={false}>
         <SiteHeader />
         <Routes>
