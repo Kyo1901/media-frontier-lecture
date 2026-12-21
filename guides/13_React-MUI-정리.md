@@ -11,7 +11,7 @@
 1. [MUI 가 무엇인가](#1-mui-가-무엇인가)
 2. [설치 ★](#2-설치-)
 3. [쓰는 법 — import 하고 props 로 고른다 ★](#3-쓰는-법--import-하고-props-로-고른다-)
-4. [자주 쓰는 부품](#4-자주-쓰는-부품)
+4. [자주 쓰는 컴포넌트](#4-자주-쓰는-컴포넌트)
 5. [예제 — 우리 뉴스 앱에 붙이기 ★](#5-예제--우리-뉴스-앱에-붙이기-)
 6. [`sx` — MUI 의 인라인 스타일](#6-sx--mui-의-인라인-스타일)
 7. [테마 — 색을 한 곳에서](#7-테마--색을-한-곳에서)
@@ -22,7 +22,7 @@
 
 ## 1. MUI 가 무엇인가
 
-**남이 만들어 둔 화면 부품 모음**입니다. 버튼 · 입력칸 · 카드 · 알림 같은 것을 **CSS 없이** 가져다 씁니다.
+**남이 만들어 둔 화면 컴포넌트 모음**입니다. 버튼 · 입력칸 · 카드 · 알림 같은 것을 **CSS 없이** 가져다 씁니다.
 
 | | 내 CSS (13일차) | MUI |
 | --- | --- | --- |
@@ -59,15 +59,15 @@ import Chip from '@mui/material/Chip';
 <Button variant="contained">다시 시도</Button>
 ```
 
-- **부품마다 import 한 줄**입니다 — `@mui/material/부품이름`
+- **컴포넌트마다 import 한 줄**입니다 — `@mui/material/컴포넌트이름`
 - 모양은 **props** 로 고릅니다. `variant` 는 「어떤 모양」, `color` 는 「무슨 색」, `size` 는 「크기」
 - 🔴 `color` 는 **MUI 색 이름**만 받습니다 — `primary` · `secondary` · `success` · `warning` · `error` · `info`. 그 밖에 `Chip` 은 `default`(기본 회색), `Button` 은 `inherit` 도 받습니다
 
 ---
 
-## 4. 자주 쓰는 부품
+## 4. 자주 쓰는 컴포넌트
 
-| 부품 | 무엇 | 지금까지 쓰던 것 |
+| 컴포넌트 | 무엇 | 지금까지 쓰던 것 |
 | --- | --- | --- |
 | `Button` ★ | 버튼 | `<button>` |
 | `TextField` ★ | 입력칸 (이름표 포함) | `<input>` |
@@ -289,7 +289,7 @@ createRoot(document.getElementById('root')).render(
 
 ## 9. 공식 문서 찾는 법
 
-- **mui.com** → Material UI → **Components** 에 부품마다 쪽이 있습니다
+- **mui.com** → Material UI → **Components** 에 컴포넌트마다 쪽이 있습니다
 - 쪽마다 **예제 코드**와 **props 목록(API)** 이 있습니다 — 「이 props 가 무엇을 받나」는 API 쪽을 보십시오
 - 🔴 검색할 때 **「mui v9」** 처럼 버전을 붙이면 옛 글을 덜 만납니다
 
