@@ -9,7 +9,7 @@
 import Chip from '@mui/material/Chip';
 
 /* 섹션마다 MUI 가 정해 둔 색 이름을 고릅니다 (primary · warning · success …).
-   🔴 없는 섹션은 ?? 로 'default'(회색) — 14일차 6번(JS 2일차 12번)의 그 ?? 입니다. */
+   🔴 없는 섹션은 ?? 로 'default'(회색) — 14일차 7번(JS 2일차 12번)의 그 ?? 입니다. */
 const colors = { 정치: 'primary', 경제: 'warning', 스포츠: 'success' };
 
 function Badge({ type }) {

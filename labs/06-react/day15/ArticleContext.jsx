@@ -3,7 +3,7 @@
      (11일차) 실습 ① [1] ① createContext · ② Provider(제공자) · ③ 꺼내는 훅
      (11일차) 실습 ② [6] 읽음 readIds · toggleRead   [7] 지킴 줄
    🔴 Context 에 남은 것은 둘 — 가져온 것(articles · loading · error · reload) · 읽음(readIds · toggleRead).
-      둘 다 «두 화면 이상»이 씁니다(목록 · 상세 / 카드 · 머리말). 검색 · 정렬은 «주소»로 갔습니다(8번).
+      둘 다 «두 화면 이상»이 씁니다(목록 · 상세 / 카드 · 머리말). 검색 · 정렬은 «주소»로 갔습니다(14일차 14번).
    🔴 useSearch 를 여기서 부르면 안 됩니다 — 이 Provider 는 BrowserRouter «바깥»이라 주소를 못 읽습니다(App.jsx 끝).
    ============================================================ */
 

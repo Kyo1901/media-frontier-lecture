@@ -10,12 +10,12 @@ import { useSearchParams } from 'react-router';
 
 export function useSearch() {
   const [searchParams, setSearchParams] = useSearchParams();
-  /* 🔴 get 은 없으면 null — ?? "" (6번) */
+  /* 🔴 get 은 없으면 null — ?? "" (14일차 7번) */
   const search = searchParams.get('q') ?? "";
   const sort = searchParams.get('sort') ?? "최신";
   const section = searchParams.get('section') ?? "";   /* 제작 ② 단계 1 */
 
-  /* 🔴 하나만 바꿔도 나머지를 «같이» 넘깁니다 — setSearchParams 는 주소를 통째로 새로 씁니다(7번).
+  /* 🔴 하나만 바꿔도 나머지를 «같이» 넘깁니다 — setSearchParams 는 주소를 통째로 새로 씁니다(14일차 12번).
      기본값(빈 검색어 · 「최신」)은 «넣지 않습니다» — 주소가 짧아야 읽고 건네주기 좋습니다.
      delete 를 쓰지 않고 «넣을 것만 넣는» 쪽으로 — 배운 것만으로 됩니다. */
   function toQuery(changes) {

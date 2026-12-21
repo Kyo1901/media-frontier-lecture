@@ -22,7 +22,7 @@ function ArticleList() {
   const [popularOnly, setPopularOnly] = useState(false);
   const [isOn, setIsOn] = useState(false);
   const [seconds, setSeconds] = useState(0);
-  /* 제작 ① 단계 3 — 이 줄은 useSearch.js 로 갑니다(sort · onSort) */
+  /* 제작 ① 단계 4 — 이 줄은 useSearch.js 로 갑니다(sort · onSort) */
   const [sort, setSort] = useState("최신");
 
   /* 가져온 articles 에 «그대로» 걸립니다 — 처음엔 빈 배열, 가져오면 6건 */
@@ -49,12 +49,12 @@ function ArticleList() {
   /* (6일차) AutoRefresh 가 1초마다 부를 함수 */
   const increase = () => setSeconds((x) => x + 1);
 
-  /* ★[4](5일차) 거르는 셋 + 제작 ① [3] 정렬까지 넷을 되돌립니다. 🔴 검색은 useSearch 가 준 clear 로 (8일차 실습 ② [2]) */
+  /* ★[4](5일차) 거르는 셋 + 제작 ① [4] 정렬까지 넷을 되돌립니다. 🔴 검색은 useSearch 가 준 clear 로 (8일차 실습 ② [2]) */
   function reset() {
     clear();
     setSection("");
     setPopularOnly(false);
-    /* 단계 3 — 정렬이 주소로 가면 이 줄은 지웁니다. clear() 가 주소를 통째로 비웁니다 */
+    /* 단계 4 — 정렬이 주소로 가면 이 줄은 지웁니다. clear() 가 주소를 통째로 비웁니다 */
     setSort("최신");
   }
 

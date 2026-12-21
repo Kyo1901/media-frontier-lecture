@@ -16,7 +16,7 @@ const ArticleContext = createContext(null);
 export function ArticleProvider({ children }) {
   const { articles, loading, error, reload } = useArticles();
   /* 제작 ① 단계 1 — 이 줄과 아래 value 의 search · onType · clear 를 지웁니다(검색은 ArticleList.jsx 로).
-     🔴 여기서는 주소를 못 읽습니다 — 이 Provider 는 BrowserRouter «바깥»입니다(App.jsx · 8번) */
+     🔴 여기서는 주소를 못 읽습니다 — 이 Provider 는 BrowserRouter «바깥»입니다(App.jsx · 14번) */
   const { search, onType, clear } = useSearch();
 
   /* (11일차 실습 ② [6]) 읽음은 «id 목록». 카드가 사라져도 여기 남습니다 (11일차 21 · 22번) */
