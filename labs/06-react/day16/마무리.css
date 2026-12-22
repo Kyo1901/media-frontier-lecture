@@ -1,0 +1,84 @@
+/* ===== 16일차 마무리 : 뉴스 화면 스타일 =====
+   이 파일을 통째로 복사해 style.css «맨 끝»에 붙입니다. 있던 줄은 지우지 않습니다.
+   슬라이드 6~8번과 같은 글입니다. */
+
+/* 가운데 · 버튼은 옆으로 나란히 */
+body { max-width: 1100px; margin: 0 auto; }
+.btn {
+  display: inline-block;
+  font-family: inherit; line-height: inherit;
+  margin: 0 8px 8px 0;
+}
+nav .btn,
+.toolbar .btn { margin: 0; }
+h1 {
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--brand);
+}
+
+/* 메뉴 띠 */
+nav {
+  display: flex; flex-wrap: wrap;
+  gap: 4px; padding: 8px;
+  margin-bottom: var(--gap);
+  background: var(--brand);
+  border-radius: var(--radius);
+}
+nav .btn.on {
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* 검색 줄 · 오른쪽 끝 버튼 둘 */
+.toolbar {
+  display: flex; flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center; gap: var(--gap);
+  margin-bottom: var(--gap);
+}
+.toolbar .search { margin-bottom: 0; }
+.actions { display: flex; gap: 8px; }
+.actions { align-items: center; }
+p.counts { margin: 12px 0; font-size: 14px; }
+p.counts { color: var(--muted); }
+
+/* 기사 카드 */
+.card a, ul li a {
+  display: block; margin: 8px 0;
+  font-size: 18px; font-weight: 600;
+}
+.card dl, li dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 8px; margin-bottom: 12px;
+  font-size: 14px; color: var(--muted);
+}
+.hot { margin: 0 8px; }
+
+/* 기자별 기사 */
+hr {
+  margin-top: 24px; border: 0;
+  border-top: 1px solid var(--line);
+}
+ul.reporters { margin: 24px 0; }
+.reporters ul { display: block; }
+.reporters li li {
+  padding: 0; border: 0;
+  font-size: 14px; font-weight: 400;
+  color: var(--muted);
+}
+
+.reporters li {
+  padding: var(--gap);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+/* 상세 화면 */
+article {
+  padding: 24px; background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}

@@ -1,0 +1,20 @@
+/* ===== 16일차 실습 ① ★ : 어두운 화면 =====
+   이 파일을 통째로 복사해 style.css «맨 끝»에 붙입니다(마무리.css 보다 아래).
+   2과목 6일차 27번의 그 블록입니다. 그날의 변수 셋에 --line · --muted 를 더했습니다.
+   화면을 어둡게 둔 PC 에서만 바뀝니다. 밝은 화면은 그대로입니다. */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16202a;
+    --surface: #1f2c38;
+    --line: #3a4b5a;
+    --text: #e8eef3;
+    --muted: #9db0be;
+  }
+
+  /* MUI 카드 · 회색 배지 · 오류 글자는 우리 변수를 쓰지 않고 색을 따로 정합니다. 그래서 따로 적습니다.
+     [class*="글자"] 는 «class 에 그 글자가 들어 있는 요소»라는 뜻입니다. MUI 를 안 쓴 앱에서는 아무 일도 없습니다 */
+  li[class*="MuiCard-root"] { background: var(--surface); color: var(--text); }
+  body [class*="MuiChip-colorDefault"] { background: var(--line); color: var(--text); }
+  .error { color: #ffb4ab; }
+}
