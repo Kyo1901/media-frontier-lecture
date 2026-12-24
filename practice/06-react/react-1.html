@@ -280,13 +280,16 @@ const MF_REACT = (() => {
     router: "https://esm.sh/react-router@8.3.1?dev&deps=react@19.3.1,react-dom@19.3.1",
   };
   const TIMEOUT = 5000;
-  /* react-router 바꿔치기 — 나머지는 그대로 내보내고 BrowserRouter 만 MemoryRouter 로(모듈의 직접 export 가 export * 보다 앞선다 — 2026-12-02 실측) */
+  /* react-router 바꿔치기 — 나머지는 그대로 내보내고 BrowserRouter 만 MemoryRouter 로(모듈의 직접 export 가 export * 보다 앞선다 — 2026-12-02 실측)
+     🔴 useTransitions: false 를 지우지 말 것 — 라우터는 이동을 startTransition 으로 그리고, React 는 그것을 약 5ms 조각으로 나눠 그린다.
+        t.flush 는 첫 조각만 기다려, 느린 PC 에서 옛 화면을 채점해 맞는 답이 떨어졌다(2026-12-24 실측 — 일반 Chrome 에서 react-3 9번이 5번 중 5번).
+        끄면 한 번에 그린다. react-router 판을 올리면 이 prop 이 아직 있는지 볼 것 — verify-practice.js 의 checkSlowRouter 가 잡는다 */
   const ROUTER_SHIM = 'export * from "' + CDN.router + '";\n' +
     'import { MemoryRouter, useLocation } from "' + CDN.router + '";\n' +
     'import { createElement } from "react";\n' +
     'function Spy() { const l = useLocation(); window.__MF_LOC = l.pathname + l.search; return null; }\n' +
     'export function BrowserRouter({ children }) {\n' +
-    '  return createElement(MemoryRouter, { initialEntries: [window.__MF_START || "/"] }, createElement(Spy), children);\n' +
+    '  return createElement(MemoryRouter, { initialEntries: [window.__MF_START || "/"], useTransitions: false }, createElement(Spy), children);\n' +
     '}\n';
   const IMPORT_MAP = JSON.stringify({ imports: {
     "react": CDN.react, "react/jsx-runtime": CDN.jsxRuntime, "react-dom": CDN.reactDom, "react-dom/client": CDN.reactDomClient,

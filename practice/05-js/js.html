@@ -368,13 +368,14 @@ const MF_ENGINE = (() => {
     return koError(m.err) + (line && line - offset > 0 && (!n || line - offset <= n) ? "  (내 코드 " + (line - offset) + "번째 줄)" : "");
   };
 
-  /* 화면 밖의 iframe 자리 */
+  /* 채점용 iframe 자리 — 🔴 화면 «밖»(left:-20000px)에 두면 Chrome 이 그 iframe 의 타이머를 약 1초 단위로 늦춘다. 59번 정답이 3초 한도 중 2초를 쓰고,
+     PC 가 바쁘면 시간 초과로 떨어졌다(2026-12-24 실측). 화면 «안»에 두고 투명 · 클릭 안 받게 한다 — React 연습장과 같은 자리(practice/README.md 「React 세트」 실측) */
   let host = null;
   const frameHost = () => {
     if (host && host.isConnected) return host;
     host = document.createElement("div");
     host.setAttribute("aria-hidden", "true");
-    host.style.cssText = "position:fixed;left:-20000px;top:0;width:800px;height:600px;overflow:hidden;";
+    host.style.cssText = "position:fixed;left:0;top:0;width:800px;height:600px;overflow:hidden;opacity:0;pointer-events:none;z-index:-1;";
     document.body.appendChild(host);
     return host;
   };
