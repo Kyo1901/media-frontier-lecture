@@ -51,7 +51,7 @@ body { background: var(--bg); color: var(--ink); font-family: var(--font-body); 
 button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* 코드 글꼴의 합자를 끈다 — 켜 두면 === 가 긴 ≡, == 가 ═, => 가 ⇒ 로 그려져 「== 와 === 의 차이」 같은 문제를 눈으로 가를 수 없다(2026-11-25) */
-code, pre, .out, .tab, .chip, .mf-ta, .short-in input, .bk-grid textarea { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+code, pre, .out, .tab, .chip, .mf-ta, .short-in input { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
 code { font-family: var(--font-mono); font-size: 0.92em; background: var(--code-bg); padding: 1px 6px; border-radius: 4px; }
 
 /* 상단 요약 */
@@ -179,19 +179,6 @@ pre.code { margin: 0 0 12px; padding: 12px 14px; background: var(--code-bg); bor
 .cloud { font-size: 12px; color: var(--muted); }
 .cloud.ok { color: var(--ok); }
 .cloud.bad { color: var(--bad); }
-.backup { background: var(--surface); border-bottom: 1px solid var(--line); }
-.backup-in { max-width: 1240px; margin: 0 auto; padding: 16px; }
-.backup h2 { margin: 0 0 6px; font-size: 16px; }
-.backup p { margin: 0 0 12px; color: var(--muted); font-size: 13.5px; max-width: 80ch; }
-.bk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.bk-grid textarea { width: 100%; height: 96px; resize: vertical; font-family: var(--font-mono); font-size: 12px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); word-break: break-all; }
-.bk-opt { display: block; margin-top: 6px; font-size: 13px; color: var(--muted); }
-.bk-msg { font-size: 13px; color: var(--muted); }
-.bk-msg.ok { color: var(--ok); }
-.bk-msg.bad { color: var(--bad); }
-@media (max-width: 900px) {
-  .bk-grid { grid-template-columns: 1fr; }
-}
 @media (max-width: 600px) {
   .card { padding: 14px 16px; }
 }
@@ -216,6 +203,7 @@ table.routes td.muted { font-size: 12.5px; }
 .lock-why { font-size: 12.5px; color: var(--bad); }
 </style>
 <link rel="stylesheet" href="../mf-layout.css">
+<link rel="stylesheet" href="../mf-backup.css">
 </head>
 <body>
 <header class="top">
@@ -240,31 +228,12 @@ table.routes td.muted { font-size: 12.5px; }
     <div class="top-btns">
       <button class="btn primary" id="nextOpen" type="button">다음 미해결 문제</button>
       <button class="btn" id="backupBtn" type="button" aria-expanded="false">백업·복원</button>
-      <button class="btn ghost" id="reset" type="button">진행 초기화</button>
+      <button class="btn ghost" id="reset" type="button">이 연습장 초기화</button>
     </div>
   </div>
 </header>
 <div class="offline" id="offline" hidden><div class="banner bad" role="alert">⚠ 채점 엔진을 받지 못했습니다 — 코드 문제는 실행 · 채점할 수 없습니다. 이 연습장은 인터넷에서 Babel(cdn.jsdelivr.net)과 React(esm.sh)를 받아 씁니다. 인터넷 연결을 확인하고 새로 고침 하십시오. 학원 · 회사 네트워크라면 두 주소가 막혀 있을 수 있습니다. 고르기 · 답 적기 문제는 그대로 풀 수 있습니다.</div></div>
-<section class="backup" id="backupPanel" hidden>
-  <div class="backup-in">
-    <h2>다른 PC로 진행 상황 옮기기</h2>
-    <p>진행 상황(푼 문제 · 즐겨찾기)은 이 PC의 이 브라우저에만 저장됩니다. 다른 PC에서 이어서 풀려면 ① 지금 PC에서 <b>백업 코드</b>를 복사하고, ② 다른 PC에서 이 페이지를 열어 <b>백업·복원</b>의 붙여넣기 칸에 넣은 뒤 [복원]을 누르세요. 기존 진행 상황과 합쳐집니다.</p>
-    <p>공용 PC(실습실)에서는 사용을 마친 뒤 코드를 복사해 두고 [진행 초기화]를 눌러 주세요. 다음 사람에게 내 진행 상황이 보일 수 있습니다.</p>
-    <div class="bk-grid">
-      <div>
-        <div class="sec-label">백업 코드 (이 PC)</div>
-        <textarea id="bkOut" readonly spellcheck="false"></textarea>
-        <label class="bk-opt"><input type="checkbox" id="bkFull"> 작성 중인 코드도 포함 (코드가 길어집니다)</label>
-        <div class="actions"><button class="btn primary" id="bkCopy" type="button">코드 복사</button><button class="btn" id="bkSave" type="button">파일로 저장</button><span class="bk-msg" id="bkCopyMsg"></span></div>
-      </div>
-      <div>
-        <div class="sec-label">백업 코드 붙여넣기 (복원)</div>
-        <textarea id="bkIn" spellcheck="false" placeholder="다른 PC에서 복사한 백업 코드를 여기에 붙여넣으세요"></textarea>
-        <div class="actions"><button class="btn" id="bkRestore" type="button">복원</button><button class="btn" id="bkFile" type="button">파일에서 불러오기</button><input type="file" id="bkFileIn" accept=".txt,.json,text/plain" hidden><span class="bk-msg" id="bkRestoreMsg"></span></div>
-      </div>
-    </div>
-  </div>
-</section>
+<section class="backup" id="backupPanel" aria-label="백업 · 복원" hidden></section>
 
 <aside class="nav-drawer" id="navDrawer">
   <div class="nav-drawer-head">문제 목록<button class="btn ghost" id="navClose" type="button">닫기 ✕</button></div>
@@ -285,6 +254,7 @@ table.routes td.muted { font-size: 12.5px; }
 <div class="actbar" id="actBar" role="group" aria-label="실행 · 채점 버튼"></div>
 <script src="../mf-editor.js"></script>
 <script src="../mf-layout.js"></script>
+<script src="../mf-backup.js"></script>
 <script src="../mf-sets.js"></script>
 <script src="../mf-nav.js"></script>
 <script>
@@ -731,38 +701,12 @@ const MODE = { app: "App 화면", comp: "컴포넌트", hook: "커스텀 훅", c
 const isPick = (p) => p.m === "choice" || p.m === "multi" || p.m === "short";
 const CIRCLED = ["①", "②", "③", "④", "⑤", "⑥"];
 
-/* ── 진행 상태 저장 (localStorage 가 막혀도 동작) ── */
+/* ── 진행 상태 저장 — 읽기 · 쓰기 · 합치기는 공용 ../mf-backup.js (localStorage 가 막혀도 동작) ── */
 const KEY = "react2-practice-v1";   /* 🔴 공개 뒤 문제 순서를 바꾸면 버전을 올린다(tools/practice-react.js 의 SETS) — «푼 번호»가 다른 문제를 가리키게 된다 */
-const emptyStore = () => ({ solved: {}, tried: {}, drafts: {}, draftsAt: {}, fav: {}, favAt: {}, favOnly: false, last: 1, updated: 0, resetAt: 0 });
-let store = emptyStore();
-try { const raw = localStorage.getItem(KEY); if (raw) store = Object.assign(store, JSON.parse(raw)); } catch (e) {}
-function saveLocal() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+const mergeStores = MFBackup.merge;
+let store = MFBackup.load(KEY);
+function saveLocal() { store = MFBackup.write(KEY, store); }
 function save() { store.updated = Date.now(); saveLocal(); schedulePush(); }
-
-/** 두 진행 상황 합치기: 정답은 합집합, 오답 횟수는 큰 값, 작성 코드 · 즐겨찾기는 더 최근 것. 초기화 이후 데이터가 우선. */
-function mergeStores(a, b) {
-  if ((a.resetAt || 0) > (b.updated || 0)) return a;
-  if ((b.resetAt || 0) > (a.updated || 0)) return b;
-  const out = emptyStore();
-  [a, b].forEach((s) => {
-    Object.keys(s.solved || {}).forEach((k) => { if (s.solved[k]) out.solved[k] = true; });
-    Object.keys(s.tried || {}).forEach((k) => { out.tried[k] = Math.max(out.tried[k] || 0, s.tried[k] || 0); });
-    Object.keys(s.drafts || {}).forEach((k) => {
-      const at = (s.draftsAt && s.draftsAt[k]) || 0;
-      if (!(k in out.drafts) || at > (out.draftsAt[k] || 0)) { out.drafts[k] = s.drafts[k]; out.draftsAt[k] = at; }
-    });
-    Object.keys(s.favAt || {}).forEach((k) => {
-      const at = s.favAt[k] || 0;
-      if (!(k in out.favAt) || at > out.favAt[k]) { out.favAt[k] = at; if (s.fav && s.fav[k]) out.fav[k] = true; else delete out.fav[k]; }
-    });
-  });
-  out.favOnly = !!a.favOnly;
-  const newer = (a.updated || 0) >= (b.updated || 0) ? a : b;
-  out.last = newer.last || 1;
-  out.updated = Math.max(a.updated || 0, b.updated || 0);
-  out.resetAt = Math.max(a.resetAt || 0, b.resetAt || 0);
-  return out;
-}
 
 /* ── 계정 동기화 (가능한 환경에서만 켜짐, 아니면 이 브라우저 저장만 사용) ── */
 let cloudDoc = null, pushing = false, pushAgain = false, pushTimer = null;
@@ -858,7 +802,11 @@ function loadFiles(p) {
   }
   return o;
 }
-function keepDraft(p) { store.drafts[p.no] = Object.assign({}, files); store.draftsAt[p.no] = Date.now(); save(); }
+/** 작성 코드 저장 — 같은 내용이면 쓰지 않는다(탭 둘이 서로 저장을 주고받으며 돌지 않게) */
+function keepDraft(p) {
+  if (JSON.stringify(store.drafts[p.no]) === JSON.stringify(files)) return;
+  store.drafts[p.no] = Object.assign({}, files); store.draftsAt[p.no] = Date.now(); save();
+}
 
 /* ── 즐겨찾기 ── */
 const isFav = (no) => !!store.fav[no];
@@ -1013,10 +961,9 @@ function renderProblem() {
     });
     return;
   }
-  let tm;
   MFEditor.create($("code"), {
     key: "js", language: "javascript", value: files.js, ariaLabel: "내 코드 — React (JSX)", autoCloseTags: autoCloseOn(), jsx: true, emmet: emmetOn(),
-    onChange: (v) => { files.js = v; clearTimeout(tm); tm = setTimeout(() => keepDraft(p), 300); },
+    onChange: (v) => { files.js = v; MFBackup.draft.queue(() => keepDraft(p), 300); },
     onSubmit: runCode,
   }).then((ed) => {
     if (!ed) return;
@@ -1032,7 +979,7 @@ function renderProblem() {
     const b = $("restart");
     if (!armed) { armed = true; b.textContent = "한 번 더 누르면 지웁니다"; armTimer = setTimeout(() => { armed = false; b.textContent = "처음 코드로"; }, 3000); return; }
     clearTimeout(armTimer); armed = false; b.textContent = "처음 코드로";
-    files = startFiles(p);
+    MFBackup.draft.drop(); files = startFiles(p);
     if (editor) editor.set("js", files.js);
     keepDraft(p);
   };
@@ -1160,6 +1107,7 @@ function toggleExpl() {
   tabs.show("rpExpl");
 }
 function go(i) {
+  MFBackup.draft.flush();   // 방금 친 것을 «앞 문제»에 먼저 저장하고 넘어간다
   cur = Math.max(0, Math.min(PROBLEMS.length - 1, i));
   store.last = PROBLEMS[cur].no; save();
   renderProblem(); renderNav();
@@ -1179,115 +1127,26 @@ $("nextOpen").onclick = () => {
   const p = list.find((x) => !store.solved[x.no]) || list[0];
   go(PROBLEMS.indexOf(p));
 };
-let resetArmed = false, resetTimer;
-$("reset").onclick = () => {
-  const b = $("reset");
-  if (!resetArmed) { resetArmed = true; b.textContent = "한 번 더 누르면 초기화"; resetTimer = setTimeout(() => { resetArmed = false; b.textContent = "진행 초기화"; }, 3000); return; }
-  clearTimeout(resetTimer); resetArmed = false; b.textContent = "진행 초기화";
-  const now = Date.now();
-  store = emptyStore(); store.resetAt = now; store.updated = now; saveLocal(); schedulePush();
-  if (ready) { renderSummary(); go(0); }
-};
 
-/* ── 백업 코드 (다른 PC로 옮기기) ──
-   짧은 코드(RB1-): 푼 문제 비트열 + 즐겨찾기 비트열(16진수) + 마지막 문제 번호. 긴 코드(FRB1-): 작성 중인 코드까지.
-   다른 연습장(SQL · HTML/CSS · JS)의 코드와 다른 React 연습장의 코드는 어느 것인지 알려 주고 거절한다 */
-const CODE = "RB1", SET = "react-2", OTHER = {"RA1":"React 연습장 ①","react-1":"React 연습장 ①","RC1":"React 연습장 ③","react-3":"React 연습장 ③"};
-function bitsHex(pick) {
-  let bits = PROBLEMS.map((p) => (pick(p) ? "1" : "0")).join("");
-  while (bits.length % 4) bits += "0";
-  let hex = "";
-  for (let i = 0; i < bits.length; i += 4) hex += parseInt(bits.slice(i, i + 4), 2).toString(16);
-  return hex;
-}
-const hexBits = (hex) => hex.split("").map((c) => parseInt(c, 16).toString(2).padStart(4, "0")).join("");
-function encodeStore(full) {
-  if (!full) return CODE + "-" + bitsHex((p) => store.solved[p.no]) + "-" + bitsHex((p) => isFav(p.no)) + "-" + (store.last || 1);
-  const json = JSON.stringify({ v: 1, set: SET, solved: store.solved, tried: store.tried, drafts: store.drafts, draftsAt: store.draftsAt, fav: store.fav, favAt: store.favAt, last: store.last, updated: store.updated });
-  return "F" + CODE + "-" + btoa(unescape(encodeURIComponent(json)));
-}
-function decodeStore(code) {
-  code = code.replace(/\s+/g, "");
-  if (code.indexOf(CODE + "-") === 0) {
-    const m = /^[A-Z]+\d-([0-9a-f]+)-([0-9a-f]+)-(\d+)$/.exec(code);
-    if (!m) throw new Error("형식 오류");
-    const sb = hexBits(m[1]), fb = hexBits(m[2]);
-    if (sb.length < PROBLEMS.length || fb.length < PROBLEMS.length) throw new Error("형식 오류");
-    const s = emptyStore();
-    PROBLEMS.forEach((p, i) => { if (sb[i] === "1") s.solved[p.no] = true; if (fb[i] === "1") { s.fav[p.no] = true; s.favAt[p.no] = 1; } });
-    s.last = +m[3] || 1; s.updated = 1;
-    return s;
-  }
-  const r = /^F?(R[A-Z]\d)-/.exec(code);
-  if (r && r[1] !== CODE) throw new Error("React:" + (OTHER[r[1]] || "다른 React 연습장"));
-  if (/^(S[12]|H[12]|J2|F2)-/.test(code)) throw new Error("다른 연습장의 코드");
-  if (code.indexOf("F" + CODE + "-") !== 0) throw new Error("형식 오류");
-  const o = JSON.parse(decodeURIComponent(escape(atob(code.slice(CODE.length + 2)))));
-  if (o && o.set && o.set !== SET) throw new Error(OTHER[o.set] ? "React:" + OTHER[o.set] : "다른 연습장의 코드");
-  if (!o || o.v !== 1 || typeof o.solved !== "object") throw new Error("형식 오류");
-  return Object.assign(emptyStore(), { solved: o.solved || {}, tried: o.tried || {}, drafts: o.drafts || {}, draftsAt: o.draftsAt || {}, fav: o.fav || {}, favAt: o.favAt || {}, last: o.last || 1, updated: o.updated || 0 });
-}
-const bkCode = () => encodeStore($("bkFull").checked);
-function bkMsg(id, text, cls) { const el = $(id); el.textContent = text; el.className = "bk-msg " + (cls || ""); }
-$("backupBtn").onclick = () => {
-  const panel = $("backupPanel"), open = panel.hidden;
-  panel.hidden = !open;
-  $("backupBtn").setAttribute("aria-expanded", open);
-  if (open) { $("bkOut").value = bkCode(); bkMsg("bkCopyMsg", ""); bkMsg("bkRestoreMsg", ""); }
-};
-$("bkFull").onchange = () => { $("bkOut").value = bkCode(); bkMsg("bkCopyMsg", ""); };
-$("bkCopy").onclick = async () => {
-  const ta = $("bkOut"); ta.value = bkCode(); ta.select();
-  try { await navigator.clipboard.writeText(ta.value); bkMsg("bkCopyMsg", "복사했습니다.", "ok"); }
-  catch (e) { bkMsg("bkCopyMsg", "자동 복사가 막혀 있습니다. 위 코드를 직접 선택해 복사하세요.", "bad"); }
-};
-function restoreFrom(code) {
-  code = (code || "").trim();
-  if (!code) { bkMsg("bkRestoreMsg", "백업 코드를 붙여넣거나 파일을 선택해 주세요.", "bad"); return; }
-  try {
-    const incoming = decodeStore(code);
-    const merged = mergeStores(store, incoming);
-    merged.updated = Date.now();
-    store = merged; saveLocal(); schedulePush();
-    if (ready) { renderSummary(); renderNav(); renderProblem(); }
-    $("bkIn").value = ""; $("bkOut").value = bkCode();
-    bkMsg("bkRestoreMsg", "복원했습니다. 푼 문제 " + PROBLEMS.filter((p) => store.solved[p.no]).length + "개 · 즐겨찾기 " + favCount() + "개.", "ok");
-  } catch (e) {
-    const why = e && e.message || "";
-    bkMsg("bkRestoreMsg", why === "다른 연습장의 코드" ? "다른 연습장(SQL · HTML/CSS · JS)의 백업 코드입니다. 그 연습장에서 복원하세요." : why.indexOf("React:") === 0 ? why.slice(6) + "의 백업 코드입니다. 그 연습장에서 복원하세요." : "백업 코드를 읽을 수 없습니다. 전체를 정확히 복사했는지, 올바른 파일인지 확인하세요.", "bad");
-  }
-}
-$("bkRestore").onclick = () => restoreFrom($("bkIn").value);
-$("bkFile").onclick = () => $("bkFileIn").click();
-$("bkFileIn").onchange = async (e) => {
-  const f = e.target.files && e.target.files[0];
-  if (!f) return;
-  if (f.size > 2 * 1024 * 1024) { bkMsg("bkRestoreMsg", "파일이 너무 큽니다. 백업 파일이 맞는지 확인하세요.", "bad"); e.target.value = ""; return; }
-  try { const text = await f.text(); $("bkIn").value = text.trim(); restoreFrom(text); }
-  catch (err) { bkMsg("bkRestoreMsg", "파일을 읽지 못했습니다.", "bad"); }
-  e.target.value = "";
-};
-$("bkSave").onclick = async () => {
-  const text = bkCode(), name = SET + "-practice-" + new Date().toISOString().slice(0, 10) + ".txt";
-  if (typeof claude !== "undefined" && claude.use) {
-    try {
-      const dl = await claude.use("downloads");
-      if (!dl) { bkMsg("bkCopyMsg", "이 환경에서는 파일 저장을 쓸 수 없습니다. [코드 복사]를 사용하세요.", "bad"); return; }
-      await dl.save({ filename: name, data: text });
-      bkMsg("bkCopyMsg", "파일로 저장했습니다.", "ok");
-    } catch (e) {
-      if (e && e.code === "declined") bkMsg("bkCopyMsg", "저장을 취소했습니다.");
-      else bkMsg("bkCopyMsg", "파일 저장에 실패했습니다. [코드 복사]를 사용하세요.", "bad");
-    }
-    return;
-  }
-  try {
-    const url = URL.createObjectURL(new Blob([text], { type: "text/plain" }));
-    const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    bkMsg("bkCopyMsg", "파일 내려받기를 시작했습니다.", "ok");
-  } catch (e) { bkMsg("bkCopyMsg", "파일 저장에 실패했습니다. [코드 복사]를 사용하세요.", "bad"); }
-};
+/* ── 백업 · 복원 · 초기화 · 다른 탭과 맞추기 — 공용 ../mf-backup.js ── */
+MFBackup.attach({
+  key: KEY,
+  get: () => store,
+  set: (s) => { store = s; },
+  current: () => PROBLEMS[cur].no,
+  pushed: schedulePush,
+  /** 기록이 밖에서(복원 · 다른 탭) 바뀌었다 — draftChanged 는 지금 문제의 작성 코드가 바뀌었나 */
+  refresh(draftChanged) {
+    renderSummary();
+    if (!ready) return;
+    renderNav();
+    if (draftChanged) { renderProblem(); return; }
+    const b = $("favBtn");
+    if (b) { b.outerHTML = favButtonHtml(PROBLEMS[cur].no); $("favBtn").onclick = toggleFav; }
+    updateStepButtons(); refreshState();
+  },
+  afterReset() { renderSummary(); if (ready) go(0); },
+});
 
 /* ── 검사기(verify-practice.js)가 부르는 입구 — 훈련생 화면에는 쓰이지 않는다 ── */
 window.MF = {

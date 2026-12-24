@@ -1,0 +1,29 @@
+/* 연습장 백업 · 복원 패널 — mf-backup.js 가 그린다. 페이지에서 mf-layout.css «뒤»에 부른다.
+   🔴 짧은 클래스 이름을 맨몸으로 쓰지 않는다(Monaco 와 겹친다 · README 「편집기」). 여기 이름은 모두 bk- 로 시작한다 */
+.backup { max-height: calc(100vh - 116px); overflow: auto; background: var(--surface); border-bottom: 1px solid var(--line); }   /* 116 = 상단 바 56 + 아래 버튼 막대 52 + 8 */
+.bk-in { max-width: 1240px; margin: 0 auto; padding: 12px 16px; font-size: 13.5px; }
+.bk-in h2 { margin: 0 0 2px; font-size: 16px; }
+.bk-in h3 { margin: 0 0 6px; font-size: 14px; }
+.bk-in p { margin: 0; }
+.bk-in .bk-lead { margin: 0 0 10px; color: var(--muted); }
+.bk-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+.bk-in .actions { margin: 0 0 6px; }
+.bk-note { color: var(--muted); font-size: 13px; }
+.bk-or { display: block; margin: 4px 0; }
+.bk-list { list-style: none; margin: 0 0 8px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 2px 16px; font-size: 13px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.bk-list:empty, .bk-msg:empty { display: none; }
+.bk-list li.bad { color: var(--bad); }
+.bk-code { width: 100%; height: 56px; resize: vertical; font-family: var(--font-mono); font-size: 12px; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); word-break: break-all; }
+.bk-paste { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 6px; }
+.bk-paste .bk-code { flex: 1 1 0; min-width: 0; }
+.bk-more summary { cursor: pointer; color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+.bk-msg { font-size: 13.5px; color: var(--muted); }
+.bk-in p.bk-msg { margin: 4px 0 6px; font-weight: 600; }
+.bk-msg.ok { color: var(--ok); }
+.bk-msg.bad { color: var(--bad); }
+.bk-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.bk-ask { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.bk-ask b { color: var(--bad); font-weight: 600; }
+#resetAllYes { border-color: var(--bad); color: var(--bad); }
+@media (max-width: 1023px) { .backup { max-height: none; } #bkRestoreMsg, #bkCopyMsg, #resetAllMsg { scroll-margin-bottom: 112px; } }
+@media (max-width: 900px) { .bk-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
