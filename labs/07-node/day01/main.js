@@ -10,7 +10,7 @@
 //     npm init -y 는 "commonjs" 로 만듭니다. 안 고치면 첫 import 에서
 //       SyntaxError: Cannot use import statement outside a module
 //
-//  🔴 articles.json · 세기.js 는 이 파일과 «같은 폴더»에 두십시오.
+//  🔴 articles.json · count.js 는 이 파일과 «같은 폴더»에 두십시오.
 //     그리고 node 는 «그 폴더 안에서» 치십시오. 밖에서 치면 ENOENT 입니다.
 // ============================================================
 
@@ -40,11 +40,11 @@
 // ← 여기
 
 
-// ── [3] 내 모듈을 씁니다 — 세기.js ─────────────────────────
-//  세기.js 를 열어 «countSection(articles, section)» 함수를 채우고 export 하세요.
+// ── [3] 내 모듈을 씁니다 — count.js ─────────────────────────
+//  count.js 를 열어 «countSection(articles, section)» 함수를 채우고 export 하세요.
 //  여기서는 맨 위에 import 를 한 줄 더 넣습니다:
 //
-//    import { countSection } from "./세기.js";      ← 🔴 .js 를 빼면 ERR_MODULE_NOT_FOUND
+//    import { countSection } from "./count.js";      ← 🔴 .js 를 빼면 ERR_MODULE_NOT_FOUND
 //
 //    · 사회 · 정치 · 경제 의 기사 수를 한 줄에
 //
@@ -71,13 +71,13 @@
 
 
 // ── ★[5] 파일로 «씁니다» ───────────────────────────────────
-//  섹션별 기사 수를 객체로 만드세요 — { 정치: 115, 경제: 88, … }
+//  섹션별 기사 수를 객체 bySection 으로 만드세요 — { 정치: 115, 경제: 88, … }
 //  (JS 4일차 reduce 든, for...of 든 좋습니다)
 //
-//  그 객체를 «섹션별.json» 파일로 쓰고(writeFile), 다시 읽으세요(readFile).
+//  그 객체를 «sections.json» 파일로 쓰고(writeFile), 다시 읽으세요(readFile).
 //
-//    await writeFile("섹션별.json", JSON.stringify(객체, null, 2));
-//    const again = await readFile("섹션별.json", "utf8");   ← 🔴 "utf8" 을 빼면 글자가 아니라 «바이트»
+//    await writeFile("sections.json", JSON.stringify(bySection, null, 2));
+//    const again = await readFile("sections.json", "utf8");   ← 🔴 "utf8" 을 빼면 글자가 아니라 «바이트»
 //
 //    · 다시 읽은 것의 typeof (JSON.parse «전»)
 //    · JSON.parse 한 뒤의 섹션 수 (Object.keys)
@@ -86,7 +86,7 @@
 //  세 값을 한 줄에 찍으세요.
 //  출력 형식:  [5] ? ? ?
 //
-//  🔴 다 되면 VS Code 왼쪽 탐색기를 보세요. «섹션별.json» 이 생겨 있습니다.
+//  🔴 다 되면 VS Code 왼쪽 탐색기를 보세요. «sections.json» 이 생겨 있습니다.
 //     브라우저의 JS 는 이걸 못 합니다 — 그것이 오늘의 요점입니다.
 
 // ← 여기
