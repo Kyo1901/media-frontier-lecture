@@ -141,7 +141,7 @@ article.guide :is(p,li) code{overflow-wrap:anywhere}
 <p><strong>왼쪽 아래 <code>MySQL Installer for Windows</code>만</strong> 누르세요 (→ 1-1로 이어집니다).</p>
 <blockquote>
 <p><strong><code>MySQL Workbench</code>를 따로 받지 마세요.</strong> 통합 설치본에 이미 들어 있습니다.
-<code>Connector/Node.js</code>도 안 씁니다 — 12월 Node 과목에서는 <code>npm install mysql2</code>로 받습니다.</p>
+<code>Connector/Node.js</code>도 안 씁니다 — 12월 Node 과목에서는 <code>npm install mysql2@3.25.0</code>로 받습니다.</p>
 </blockquote>
 <hr>
 <h2 id="2-설치">2. 설치</h2>
@@ -214,19 +214,20 @@ article.guide :is(p,li) code{overflow-wrap:anywhere}
 <ul>
 <li>수업에서는 기억하기 쉬운 것으로 — <strong>예: <code>root</code></strong></li>
 <li><strong><code>Password strength: Weak</code></strong> 라고 빨갛게 떠도 <strong>괜찮습니다.</strong> 경고일 뿐 막지 않습니다</li>
-<li>🔴 <strong>반드시 메모하세요.</strong> 완전히 잊으면 재설치가 빠릅니다 (아래 참고)</li>
+<li>🔴 <strong>반드시 메모하세요.</strong> 잊었을 때 바꾸는 법은 바로 아래에 있습니다</li>
 <li><code>Add User</code>는 <strong>하지 않습니다.</strong> <code>root</code> 하나로 진행합니다</li>
 </ul>
 <blockquote>
 <p>실무에서는 절대 이렇게 하지 않습니다. 교육용 로컬 DB라서 이렇게 하는 것입니다.</p>
 </blockquote>
-<p><strong>비밀번호를 나중에 바꾸려면</strong> — 재설치할 필요 없습니다. 지금 것을 <strong>기억하고 있다면</strong> 셋 중 하나로 바꿉니다.</p>
+<p><strong>비밀번호를 나중에 바꾸려면</strong> — 재설치할 필요 없습니다. 지금 것을 <strong>기억하고 있다면</strong> 셋 중 하나로 바꿉니다. <strong>잊었어도</strong> Workbench 가 저장된 비밀번호로 열리면 아래 <code>ALTER USER</code> 로 바꿀 수 있습니다.</p>
 <pre><code class="language-sql">ALTER USER &#39;root&#39;@&#39;localhost&#39; IDENTIFIED BY &#39;새비밀번호&#39;;
 </code></pre>
 <ul>
 <li>Workbench에서 <code>Server</code> → <code>Users and Privileges</code> → <code>root</code> 선택 → 비밀번호 변경 → <code>Apply</code></li>
 <li>시작 메뉴 → <code>MySQL Installer</code> → <code>MySQL Server</code> 옆 <strong><code>Reconfigure</code></strong> → 이 화면까지 다시 진행</li>
 </ul>
+<p>바꾼 뒤 Workbench 가 비밀번호를 다시 물으면 <strong>새 비밀번호</strong>를 넣습니다.</p>
 <h3 id="2-8-windows-service--기본값">2-8. <code>Windows Service</code> — 기본값</h3>
 <p><img src="images/01_MySQL-%EC%84%A4%EC%B9%98/09_%EC%84%A4%EC%B9%98%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8.png" alt="Windows Service 화면. Configure MySQL Server as a Windows Service 체크됨, Windows Service Name은 MySQL80, Start the MySQL Server at System Startup 체크됨, Standard System Account 선택됨"></p>
 <p><strong>전부 그대로 두고 <code>Next</code>.</strong></p>
@@ -503,7 +504,7 @@ USE newsdb;
 </tr>
 <tr>
 <td><strong>비밀번호가 틀리다고 한다</strong></td>
-<td>설치 때 정한 것과 <strong>대소문자까지</strong> 확인. 모르면 재설치가 빠릅니다</td>
+<td>설치 때 정한 것과 <strong>대소문자까지</strong> 확인. 모르는데 Workbench 가 저장된 비밀번호로 열리면 §2-7 의 <code>ALTER USER</code> 로 바꿉니다. 안 열리면 강사에게 알려 주세요</td>
 </tr>
 <tr>
 <td><strong>포트 3306이 사용 중</strong></td>
